@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>תקן את זה · משחק תיקונים</title>
 <meta property="og:title" content="תקן את זה · משחק תיקונים">
-<meta property="og:description" content="מתקנים ברז מטפטף ושקע רופף בידיים, ולומדים איך עושים את זה באמת. 5 דקות משחק.">
+<meta property="og:description" content="ברז מטפטף, שקע רופף, מדף ואסלה שלא מפסיקה למלא. מתקנים בידיים ולומדים איך עושים את זה באמת.">
 <meta name="description" content="משחק תיקונים: מתקנים ברז מטפטף ושקע רופף, ולומדים איך עושים את זה באמת.">
-<meta name="theme-color" content="#AF5E25">
+<meta name="theme-color" content="#1B1F24">
 
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one narrow game column — level picker, scene, feedback, task card, toolbox at thumb height; hands-on close-up opens as a centered sheet. */
 :root{
@@ -24,7 +24,7 @@
   --wall-top:#F1EBE1; --wall-bot:#E2D9CB; --floor:#B98A5E; --floor-line:#99703F; --plate:#FBFAF6; --plate-in:#ECE9E2;
   --hole:#3A3A3A; --panel:#E8ECEE; --panel-in:#C9D0D5; --breaker:#FAFAFA; --spark:#E8A800; --tester:#E0B11E;
   --wire-brown:#7A4A25; --wire-blue:#2D6FC0; --wire-green:#2E9A4A; --wire-yellow:#E7C51C; --scorch:#5A3B22; --heater:#C9CED2;
-  --f-display:"Fredoka","Rubik",system-ui,sans-serif;
+  --f-display:"Heebo","Rubik",system-ui,sans-serif;
   --f-body:"Rubik",system-ui,"Segoe UI",Arial,sans-serif;
 }
 [hidden]{display:none!important}
@@ -44,7 +44,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:28px;line-height:1.1;m
 .chip b{color:var(--ink);font-weight:600}
 button.chip{cursor:pointer}
 .dot{width:8px;height:8px;border-radius:50%}
-.progress{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.progress{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
 .seg{height:6px;border-radius:3px;background:var(--line);transition:background .3s}
 .seg.done{background:var(--ok)} .seg.cur{background:var(--copper)}
 
@@ -209,8 +209,8 @@ button:focus-visible,.hs:focus-visible{outline:2px solid var(--water);outline-of
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== game look (single theme) ===== */
-:root{--navy:#14233F;--sun:#FFC83A;--sun-dk:#D99A00;--drop:rgba(12,24,52,.38);
-  --bg:#1E57B0;--ink:#14233F;--muted:#51607A;--line:#D5DEEA;--copper:#E2611A;--water:#1C8DE0;--ok:#178A52;--bad:#D63B40;--sel-bg:#FFF1DC;color-scheme:light}
+:root{--navy:#15191E;--sun:#F59A23;--sun-dk:#B5650A;--drop:rgba(12,24,52,.38);
+  --bg:#1E57B0;--ink:#15191E;--muted:#51607A;--line:#D5DEEA;--copper:#E2611A;--water:#1C8DE0;--ok:#178A52;--bad:#D63B40;--sel-bg:#FFF1DC;color-scheme:light}
 body{background:#1E57B0 linear-gradient(180deg,#2B74D4 0%,#1E57B0 55%,#18428C 100%);min-height:100vh;box-sizing:border-box}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
 .home,.app{animation:screenIn .35s ease-out}
@@ -360,6 +360,62 @@ body{padding-block:10px 14px}
 .rot-cap{margin:0;font-size:12.5px;color:var(--muted);line-height:1.35}
 .gcard{gap:7px;padding:14px 16px 12px}
 .ginstr{font-size:14px}
+
+/* ===== pro round: workshop look for adults ===== */
+:root{--drop:rgba(0,0,0,.34);--steel:#2B323A;--copper:#D9661A;--sel-bg:#FFF0E0;--line:#D3D8DD;--muted:#55606B}
+body{background:#1B1F24 linear-gradient(180deg,#272D34 0%,#1B1F24 55%,#14171B 100%)}
+h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
+.logo-badge{animation:none;width:64px;height:64px;filter:none}
+.logo-title{font-size:38px;font-weight:800;text-shadow:none}
+.logo-sub{color:#B9C1CA}
+.jobs-h{font-size:15px;font-weight:700;color:#B9C1CA;text-transform:none;border-bottom:1px solid #3A424B;padding-bottom:6px;margin:6px 2px -4px}
+.shop-sub{color:#9AA4AF;margin-top:-6px}
+.job,.item,.tool,.gbox,.scene,.card,.gcard,.hud-btn,.avatar,.outline,.rotbtn,.fb,.task,.scene-chip,.stats .chip,.tut-n{border-width:1.5px;border-color:#0E1114}
+.job,.item,.tool,.gbox,.scene,.hud-btn,.avatar,.outline,.fb{box-shadow:0 1px 3px var(--drop)}
+.card,.gcard{box-shadow:0 12px 40px rgba(0,0,0,.5);border-radius:14px}
+.job,.item{border-radius:12px;background:#F6F7F8}
+.scene{border-radius:12px}
+.gbox,.fb{border-radius:10px}
+.gbox::before,.fb::before{border-width:1.5px 1.5px 0 0;right:-7.5px}
+.tool{border-radius:10px;background:#F6F7F8}
+.tools.many .tool{border-radius:10px}
+.job-ic,.tool .ic,.item .job-ic{background:var(--steel);border:0;border-radius:8px}
+.tool[aria-pressed="true"]{box-shadow:0 0 0 2px var(--copper);transform:none}
+.tool[aria-pressed="true"] .ic{background:var(--copper)}
+.tool:active,.hud-btn:active,button.job:active,.outline:active{transform:none;box-shadow:0 1px 3px var(--drop)}
+.tool.suggest{box-shadow:0 0 0 3px var(--sun)}
+.job-tag{color:var(--muted);font-weight:500}
+.job-go,.primary,.buy,.rotbtn{box-shadow:none;border-radius:8px}
+.primary:active,.buy:active,.rotbtn:active{transform:none;box-shadow:none;filter:brightness(.93)}
+.rotbtn{border-color:#0E1114}
+.hud-btn{border-radius:10px;width:42px;height:42px}
+.avatar{background:#E3E6EA}
+.avatar.sad{background:#F3DAD6}
+.avatar.hop{animation:none}
+.overlay .card,.gest .gcard{animation:cardIn .2s ease-out}
+@keyframes cardIn{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.stars svg{width:44px;height:44px;animation:none}
+.coinchip{background:#0E1114;border:1px solid #3A424B;padding:5px 12px;gap:4px}
+.cur{color:var(--sun);font-weight:700}
+.home-top{justify-content:space-between;align-items:center}
+.rank{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:14px;border:1px solid #3A424B;border-radius:999px;padding:5px 12px;background:#0E1114}
+.rank i{width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.rank-next{margin:0;text-align:center;color:#9AA4AF;font-size:13px}
+.logo{gap:2px}
+.reward{font-variant-numeric:tabular-nums}
+.cost{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.5;display:grid;gap:4px}
+.cost b{font-weight:600}
+.cost .row{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.cost .when{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:5px}
+.cost .est{color:var(--muted);font-size:11.5px}
+.job.locked{background:transparent;border-color:#3A424B;color:#9AA4AF;padding:10px 14px;display:block;font-size:13.5px}
+/* level 4 */
+#tValve{transform-box:view-box;transform-origin:52px 226px;transition:transform .5s}
+#tValve.closed{transform:rotate(90deg)}
+#tankWater,#float4{transition:all .6s}
+.trickle{stroke:var(--water);fill:none;stroke-width:2;stroke-linecap:round;animation:trk 1s linear infinite}
+@keyframes trk{50%{opacity:.25}}
+.dyeF{fill:#7A4CC2}
 </style>
 </head>
 <body>
@@ -367,17 +423,18 @@ body{padding-block:10px 14px}
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="home" id="home" dir="rtl">
-  <div class="home-top"><span class="coinchip" aria-label="מטבעות"><svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#FFC83A" stroke="#D99A00" stroke-width="2"/><circle cx="10" cy="10" r="4" fill="none" stroke="#D99A00" stroke-width="1.6"/></svg><b id="homeCoins">0</b></span></div>
+  <div class="home-top"><span class="rank"><i></i><span id="rank"></span></span><span class="coinchip" aria-label="קופה"><span class="cur">₪</span><b id="homeCoins">0</b></span></div>
   <div class="logo">
-    <svg class="logo-badge" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#FFC83A" stroke="#14233F" stroke-width="3.5" stroke-linejoin="round"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></g></svg>
+    <svg class="logo-badge" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#F59A23" stroke="#15191E" stroke-width="3.5" stroke-linejoin="round"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#15191E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></g></svg>
     <h1 class="logo-title">תקן את זה</h1>
-    <p class="logo-sub">לומדים לתקן דברים בבית, קריאה אחרי קריאה</p>
+    <p class="logo-sub">לומדים לתקן בבית, ויודעים מתי להזמין איש מקצוע</p>
+    <p class="rank-next" id="rankNext"></p>
   </div>
-  <div class="mentor"><div class="avatar happy"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="34" r="18" fill="#F2C39B" stroke="#14233F" stroke-width="2"/><rect x="10" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><rect x="45" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><path d="M12 29a18 16 0 0 1 36 0z" fill="#F26B1D" stroke="#14233F" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="26" width="30" height="6" rx="3" fill="#C9500F" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><circle cx="37" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><path d="M28.5 38h3" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="1.8" fill="#14233F"/><circle cx="37" cy="38" r="1.8" fill="#14233F"/><path class="m-happy" d="M24 46q6 5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/><path class="m-sad" d="M24 49q6-5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="fb bubble">היי, אני מוטי! יש לנו קריאות פתוחות. בחר אחת ונצא לעבודה.</div></div>
+  <div class="mentor"><div class="avatar happy"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="34" r="18" fill="#F2C39B" stroke="#15191E" stroke-width="2"/><rect x="10" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><rect x="45" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><path d="M12 29a18 16 0 0 1 36 0z" fill="#F26B1D" stroke="#15191E" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="26" width="30" height="6" rx="3" fill="#C9500F" stroke="#15191E" stroke-width="2"/><circle cx="23" cy="38" r="5.5" fill="#fff" stroke="#15191E" stroke-width="2"/><circle cx="37" cy="38" r="5.5" fill="#fff" stroke="#15191E" stroke-width="2"/><path d="M28.5 38h3" stroke="#15191E" stroke-width="2"/><circle cx="23" cy="38" r="1.8" fill="#15191E"/><circle cx="37" cy="38" r="1.8" fill="#15191E"/><path class="m-happy" d="M24 46q6 5 12 0" fill="none" stroke="#15191E" stroke-width="2.2" stroke-linecap="round"/><path class="m-sad" d="M24 49q6-5 12 0" fill="none" stroke="#15191E" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="fb bubble">מוטי, שלושים שנה בתחום. יש קריאות פתוחות. בחר אחת, ואני אגיד לך כשאתה עומד לעשות שטות.</div></div>
   <h2 class="jobs-h">קריאות שירות</h2>
   <div class="jobs" id="homeLevels"></div>
   <h2 class="jobs-h">חנות הכלים</h2>
-  <p class="shop-sub">מרוויחים מטבעות בקריאות, וקונים כלים שמקלים על העבודה.</p>
+  <p class="shop-sub">כל קריאה מכניסה כסף. משקיעים אותו בכלים שמקצרים את העבודה.</p>
   <div class="shop" id="shop"></div>
   <button class="fbk-link" id="openSurveyHome" type="button">שיחקת? תן משוב קצר</button>
 </div>
@@ -389,7 +446,7 @@ body{padding-block:10px 14px}
       <button class="hud-btn" id="sound" type="button" aria-pressed="true" aria-label="צליל"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg></button>
     </div>
     <div class="hud-stars" id="hudStars"></div>
-    <span class="coinchip" aria-label="מטבעות"><svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#FFC83A" stroke="#D99A00" stroke-width="2"/><circle cx="10" cy="10" r="4" fill="none" stroke="#D99A00" stroke-width="1.6"/></svg><b id="hudCoins">0</b></span>
+    <span class="coinchip" aria-label="קופה"><span class="cur">₪</span><b id="hudCoins">0</b></span>
   </div>
   <header>
     <div>
@@ -402,7 +459,7 @@ body{padding-block:10px 14px}
   </header>
   <div class="progress" id="progress" aria-label="התקדמות"></div>
   <div class="scene" id="sceneBox"><div id="sceneHolder"></div><div id="fxLayer"></div><div class="combo" id="combo" hidden></div><div class="scene-chip" id="sceneChip"></div></div>
-  <div class="mentor guide"><div class="avatar" id="avatar"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="34" r="18" fill="#F2C39B" stroke="#14233F" stroke-width="2"/><rect x="10" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><rect x="45" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><path d="M12 29a18 16 0 0 1 36 0z" fill="#F26B1D" stroke="#14233F" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="26" width="30" height="6" rx="3" fill="#C9500F" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><circle cx="37" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><path d="M28.5 38h3" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="1.8" fill="#14233F"/><circle cx="37" cy="38" r="1.8" fill="#14233F"/><path class="m-happy" d="M24 46q6 5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/><path class="m-sad" d="M24 49q6-5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="gbox"><div class="fb" id="fb" aria-live="polite"></div>
+  <div class="mentor guide"><div class="avatar" id="avatar"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="34" r="18" fill="#F2C39B" stroke="#15191E" stroke-width="2"/><rect x="10" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><rect x="45" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><path d="M12 29a18 16 0 0 1 36 0z" fill="#F26B1D" stroke="#15191E" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="26" width="30" height="6" rx="3" fill="#C9500F" stroke="#15191E" stroke-width="2"/><circle cx="23" cy="38" r="5.5" fill="#fff" stroke="#15191E" stroke-width="2"/><circle cx="37" cy="38" r="5.5" fill="#fff" stroke="#15191E" stroke-width="2"/><path d="M28.5 38h3" stroke="#15191E" stroke-width="2"/><circle cx="23" cy="38" r="1.8" fill="#15191E"/><circle cx="37" cy="38" r="1.8" fill="#15191E"/><path class="m-happy" d="M24 46q6 5 12 0" fill="none" stroke="#15191E" stroke-width="2.2" stroke-linecap="round"/><path class="m-sad" d="M24 49q6-5 12 0" fill="none" stroke="#15191E" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="gbox"><div class="fb" id="fb" aria-live="polite"></div>
   <section class="task">
     <div class="task-top">
       <span class="task-label" id="stepLabel"></span>
@@ -422,7 +479,7 @@ body{padding-block:10px 14px}
 
 <div class="overlay" id="tut" dir="rtl" hidden>
   <div class="card tut" role="dialog" aria-labelledby="tutTitle">
-    <h2 id="tutTitle">איך משחקים?</h2>
+    <h2 id="tutTitle">איך זה עובד</h2>
     <ol class="tut-steps">
       <li><span class="tut-n">1</span><div><b>בחר את הכלי הנכון</b><span>בכל משימה המקום מסומן בתמונה בעיגול כתום. הקש על הכלי המתאים בארגז, ואז על העיגול. אפשר גם לגרור את הכלי.</span></div></li>
       <li><span class="tut-n">2</span><div><b>עבוד בידיים</b><span>בתקריב שנפתח מבצעים את הפעולה: מחזיקים כפתור סיבוב, גוררים מפסק או לוחצים ומחזיקים. שים לב לכיוון ולאזור הירוק.</span></div></li>
@@ -434,7 +491,7 @@ body{padding-block:10px 14px}
 <div class="overlay" id="leave" dir="rtl" hidden>
   <div class="card" role="dialog" aria-labelledby="leaveTitle">
     <h2 id="leaveTitle">לצאת מהקריאה?</h2>
-    <p class="sub">ההתקדמות בשלב הזה תימחק. המטבעות שצברת נשמרים.</p>
+    <p class="sub">ההתקדמות בשלב הזה תימחק. הכסף שהרווחת נשמר.</p>
     <div class="btns"><button class="primary" id="leaveStay" type="button">להישאר ולסיים</button><button class="outline" id="leaveGo" type="button">לצאת לתפריט</button></div>
   </div>
 </div>
@@ -466,14 +523,15 @@ body{padding-block:10px 14px}
     <p class="sub" id="endSub"></p>
     <p class="reward" id="endReward"></p>
     <p class="fact" id="endFact"></p>
+    <div class="cost" id="endCost"></div>
     <h3>מה למדת</h3>
     <ol id="lessons"></ol>
     <div class="btns">
       <button class="primary" id="next" type="button"></button>
-      <button class="outline" id="again" type="button">שחק שוב</button>
+      <button class="outline" id="again" type="button">בצע שוב</button>
       <button class="outline" id="endHome" type="button">לתפריט הראשי</button>
       <button class="primary" id="endSurvey" type="button" hidden>תן משוב קצר (דקה)</button>
-      <button class="ghost" id="soon" type="button" disabled>שלב 4: האסלה שלא מפסיקה למלא · בקרוב</button>
+      <button class="ghost" id="soon" type="button" disabled>קריאות נוספות בדרך</button>
     </div>
   </div>
 </div>
@@ -484,7 +542,7 @@ body{padding-block:10px 14px}
     <form id="svForm" name="survey-ui" novalidate>
       <div id="svBody" style="display:grid;gap:16px">
         <h2 id="svTitle">עזור לנו לשפר</h2>
-        <p class="sub">5 שאלות קצרות. התשובות עוזרות להחליט אם להפוך את זה לאפליקציה.</p>
+        <p class="sub">6 שאלות קצרות. התשובות עוזרות להחליט אם להפוך את זה לאפליקציה.</p>
         <fieldset><legend>כמה נהנית מהמשחק?</legend>
           <div class="opts scale">
             <label class="opt"><input type="radio" name="fun" value="1" id="fun1"><span>1</span></label>
@@ -511,6 +569,13 @@ body{padding-block:10px 14px}
         </fieldset>
         <fieldset><legend><label for="wish">מה הכי היית רוצה ללמוד לתקן?</label></legend>
           <input type="text" name="wish" id="wish" maxlength="200" placeholder="למשל: אסלה שלא מפסיקה למלא">
+        </fieldset>
+        <fieldset><legend>למי המשחק מרגיש מתאים?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="tone" value="kids" id="tone1"><span>לילדים</span></label>
+            <label class="opt"><input type="radio" name="tone" value="all" id="tone2"><span>לכל גיל</span></label>
+            <label class="opt"><input type="radio" name="tone" value="adults" id="tone3"><span>למבוגרים</span></label>
+          </div>
         </fieldset>
         <fieldset><legend>גיל</legend>
           <div class="opts">
@@ -549,6 +614,8 @@ body{padding-block:10px 14px}
   <input name="faucet_stars"><input name="faucet_mistakes"><input name="faucet_hints"><input name="faucet_secs">
   <input name="socket_stars"><input name="socket_mistakes"><input name="socket_hints"><input name="socket_secs">
   <input name="shelf_stars"><input name="shelf_mistakes"><input name="shelf_hints"><input name="shelf_secs">
+  <input name="toilet_stars"><input name="toilet_mistakes"><input name="toilet_hints"><input name="toilet_secs">
+  <input name="tone">
   <input name="fun"><input name="download"><input name="pay"><input name="wish"><input name="age">
   <textarea name="comment"></textarea><input name="bot-field">
 </form>
@@ -702,6 +769,62 @@ body{padding-block:10px 14px}
 </svg>
 </template>
 
+<!-- LEVEL 4: toilet -->
+<template id="lv4">
+<svg id="scene" viewBox="0 0 360 300" role="img" aria-label="חדר שירותים: אסלה עם מיכל הדחה, וברז ניל בקיר">
+  <defs>
+    <linearGradient id="gCer4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s-ceramic"/><stop offset="1" class="s-ceramic-in"/></linearGradient>
+    <radialGradient id="gLight4" cx=".1" cy="0" r="1"><stop offset="0" class="s-light" stop-opacity=".35"/><stop offset="1" class="s-light" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect class="tile-bg" width="360" height="260"/>
+  <path class="tile-line" stroke-width="1" d="M0 52H360M0 104H360M0 156H360M0 208H360M60 0V260M120 0V260M180 0V260M240 0V260M300 0V260"/>
+  <rect class="floor" x="0" y="258" width="360" height="42"/>
+  <path class="floor-line" stroke-width="1" d="M0 272H360M0 286H360M90 258V272M230 258V272M160 272V286M310 272V286"/>
+  <!-- supply -->
+  <path d="M60 226C96 226 100 190 128 172" stroke="var(--chrome-dk)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect class="chrome-dk" x="30" y="221" width="16" height="10" rx="2"/>
+  <circle class="chrome" cx="52" cy="226" r="10"/>
+  <g id="tValve"><rect class="waterf" x="48" y="204" width="8" height="26" rx="4"/></g>
+  <!-- bowl -->
+  <ellipse class="shadowf" cx="196" cy="259" rx="62" ry="4"/>
+  <path d="M168 232h56v26h-56z" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/>
+  <path d="M126 204c0 22 30 32 70 32s70-10 70-32z" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/>
+  <ellipse cx="196" cy="204" rx="72" ry="15" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/>
+  <ellipse class="ceramic-in" cx="196" cy="205" rx="56" ry="10"/>
+  <ellipse id="bowlWater" class="waterf" cx="196" cy="207" rx="38" ry="6" opacity=".55"/>
+  <ellipse id="bowlDye" class="dyeF gone" cx="196" cy="207" rx="38" ry="6" opacity=".7"/>
+  <path id="run4" class="trickle" d="M150 200q4 4 8 0M232 200q4 4 8 0M190 197q4 4 8 0"/>
+  <!-- tank -->
+  <rect x="166" y="170" width="60" height="24" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/>
+  <rect x="122" y="60" width="148" height="112" rx="8" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/>
+  <g id="inside" class="gone">
+    <rect class="cab-in" x="132" y="68" width="128" height="96" rx="4"/>
+    <rect id="tankWater" class="waterf" x="132" y="92" width="128" height="72" opacity=".6"/>
+    <rect id="tankDye" class="dyeF gone" x="132" y="92" width="128" height="72" opacity=".35"/>
+    <rect x="204" y="84" width="9" height="76" fill="var(--pvc)" stroke="var(--chrome-dk)" stroke-width="1"/>
+    <text class="lbl" x="232" y="82" text-anchor="middle" style="font-size:9px">גלישה</text>
+    <rect class="chrome-dk" x="146" y="76" width="7" height="84" rx="2"/>
+    <rect id="float4" x="140" y="88" width="19" height="15" rx="3" fill="var(--bad)"/>
+    <path d="M170 78L208 152" stroke="var(--chrome)" stroke-width="1.5" stroke-dasharray="2 2" fill="none"/>
+    <ellipse id="flapOld" class="washer-old" cx="190" cy="159" rx="13" ry="4.5"/>
+    <ellipse id="flapNew" class="washer-new gone" cx="190" cy="159" rx="13" ry="4.5"/>
+  </g>
+  <g id="lid4"><rect x="116" y="48" width="160" height="16" rx="6" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/></g>
+  <g id="lidFloor" class="gone"><ellipse class="shadowf" cx="322" cy="257" rx="30" ry="3"/><rect x="292" y="238" width="62" height="14" rx="5" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5" transform="rotate(-8 322 245)"/></g>
+  <rect class="chrome" x="100" y="86" width="26" height="9" rx="4"/><circle class="chrome-dk" cx="122" cy="90" r="6"/>
+  <rect width="360" height="300" fill="url(#gLight4)" pointer-events="none"/>
+  <circle id="okRing4" class="glow okring" cx="196" cy="130" r="96"/>
+  <g class="hs" data-t="lid" data-x="196" data-y="52" role="button" tabindex="0" aria-label="מכסה המיכל">
+    <circle class="hit" cx="196" cy="50" r="26"/><circle class="ring" cx="196" cy="50" r="24"/><text class="lbl" x="196" y="22" text-anchor="middle">מכסה המיכל</text></g>
+  <g class="hs" id="hsTank" data-t="tank" data-x="196" data-y="120" role="button" tabindex="0" aria-label="פנים המיכל">
+    <circle class="hit" cx="196" cy="120" r="40"/><circle class="ring" cx="196" cy="120" r="38"/><text class="lbl" x="300" y="124" text-anchor="middle">פנים המיכל</text></g>
+  <g class="hs" data-t="handle" data-x="106" data-y="90" role="button" tabindex="0" aria-label="ידית ההדחה">
+    <circle class="hit" cx="104" cy="90" r="22"/><circle class="ring" cx="104" cy="90" r="20"/><text class="lbl" x="66" y="64" text-anchor="middle">ידית ההדחה</text></g>
+  <g class="hs" data-t="valve" data-x="52" data-y="226" role="button" tabindex="0" aria-label="ברז הניל">
+    <circle class="hit" cx="52" cy="222" r="26"/><circle class="ring" cx="52" cy="222" r="24"/><text class="lbl" x="56" y="188" text-anchor="middle">ברז הניל</text></g>
+</svg>
+</template>
+
 <script>
 (function(){
 const ICONS={
@@ -743,7 +866,7 @@ const LEVELS=[
   g:{type:'rotate',part:'nut',dir:'cw',turns:1.5,torque:true}},
  {tool:'screwdriver',target:'top',goal:'הרכב את הידית בחזרה',hint:'מברג ← ראש הברז',ok:'הידית במקום.',lesson:'מרכיבים בסדר הפוך לפירוק.',
   g:{type:'rotate',part:'screw',dir:'cw',turns:2,torque:true}},
- {tool:'hand',target:'valve',goal:'החזר את המים ובדוק שהתיקון עבד',hint:'יד ← ברז הניל',ok:'המים חזרו, והטפטוף נעלם. תיקנת!',lesson:'פותחים את ברז הניל לאט ובודקים שאין דליפה.',
+ {tool:'hand',target:'valve',goal:'החזר את המים ובדוק שהתיקון עבד',hint:'יד ← ברז הניל',ok:'המים חזרו, והברז יבש. העבודה גמורה.',lesson:'פותחים את ברז הניל לאט ובודקים שאין דליפה.',
   g:{type:'rotate',part:'valve',dir:'ccw',turns:.25}}],
  fresh:()=>({drops:0,valveClosed:false,faucetOpen:false,plugged:false,handleOff:false,stemOff:false,washerNew:false}),
  apply(i,S){
@@ -798,7 +921,7 @@ const LEVELS=[
   g:{type:'rotate',part:'screw',dir:'cw',turns:1.5,torque:true}},
  {tool:'screwdriver',target:'socket',goal:'החזר את המנגנון והמסגרת',hint:'מברג ← השקע',ok:'השקע יושב יציב בקיר, בלי שום תזוזה.',lesson:'מרכיבים בסדר הפוך ומוודאים שהשקע לא זז.',
   g:{type:'rotate',part:'screw',dir:'cw',turns:1.5,torque:true}},
- {tool:'hand',target:'panel',goal:'החזר את החשמל',hint:'יד ← המפסק בלוח',ok:'החשמל חזר, השקע יציב ועובד. תיקנת!',lesson:'מחזירים חשמל רק אחרי שהכל סגור ומורכב.',
+ {tool:'hand',target:'panel',goal:'החזר את החשמל',hint:'יד ← המפסק בלוח',ok:'החשמל חזר, השקע יציב ועובד. העבודה גמורה.',lesson:'מחזירים חשמל רק אחרי שהכל סגור ומורכב.',
   g:{type:'swipe',part:'breaker',axis:'y',sign:-1,dist:52}}],
  fresh:()=>({powerOff:false,tested:false,coverOff:false,pulled:false,inspected:false,stripped:false,tightened:false,fixed:false}),
  apply(i,S){
@@ -872,15 +995,13 @@ function renderLevels(){
     const b=document.createElement('button');b.type='button';b.className='job';
     b.innerHTML='<span class="job-ic" style="--tc:'+lv.color+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[lv.icon]+'</svg></span>'+
       '<span class="job-txt"><span class="job-tag">'+lv.eyebrow+'</span><span class="job-title">'+lv.title+'</span><span class="job-msg">'+lv.call+'</span></span>'+
-      '<span class="job-side"><span class="job-stars" role="img" aria-label="'+best+' כוכבים מתוך 3">'+[0,1,2].map(k=>'<i class="'+(k<best?'on':'')+'">★</i>').join('')+'</span><span class="job-go">'+(best?'שחק שוב':'צא לקריאה')+'</span></span>';
+      '<span class="job-side"><span class="job-stars" role="img" aria-label="'+best+' כוכבים מתוך 3">'+[0,1,2].map(k=>'<i class="'+(k<best?'on':'')+'">★</i>').join('')+'</span><span class="job-go">'+(best?'בצע שוב':'צא לקריאה')+'</span></span>';
     b.addEventListener('click',()=>load(i));
     box.appendChild(b);
   });
-  const lk=document.createElement('div');lk.className='job locked';
-  lk.innerHTML='<span class="job-ic" style="--tc:#7A8699"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>'+
-    '<span class="job-txt"><span class="job-tag">שלב 4 · אינסטלציה</span><span class="job-title">האסלה שלא מפסיקה למלא</span><span class="job-msg">בקרוב: פותחים את מיכל ההדחה ומחליפים מצוף.</span></span>';
+  const lk=document.createElement('div');lk.className='job locked';lk.textContent='בדרך: סיפון סתום, תריס תקוע, מנורה מהבהבת.';
   box.appendChild(lk);
-  renderHud();renderShop();
+  renderHud();renderShop();renderRank();
 }
 
 /* drag from toolbox */
@@ -992,7 +1113,7 @@ function act(t,g){
   else if(t===st.target)msg='המקום נכון, הכלי לא. נסה כלי אחר.';
   else if(tool===st.tool)msg='הכלי נכון, אבל לא כאן.';
   else msg='זה לא מה שצריך עכשיו. קרא שוב את המשימה.';
-  S.tool=null;fb('bad','אופס.',msg);render();
+  S.tool=null;fb('bad','לא ככה.',msg);render();
 }
 function completeStep(g){
   const i=S.step,st=L.steps[i];
@@ -1001,7 +1122,7 @@ function completeStep(g){
   track.progress(L.key,S.step);
   if(S.step>=L.steps.length){S.done=true;setTimeout(()=>{replay(L.doneFx,'on');sWin();},300);setTimeout(showEnd,1700);}
   else sOk();
-  fb('ok','נכון!',st.ok);render();
+  fb('ok','נכון.',st.ok);render();
 }
 
 /* ===== hands-on close-up ===== */
@@ -1041,14 +1162,14 @@ function dialMarkup(g){
   }
   if(g.part==='level'){
     body='<rect class="plateF" x="14" y="14" width="172" height="172" rx="14"/><path class="arrow" style="stroke-dasharray:4 5;stroke-width:2;opacity:.5" d="M26 100H174"/>'+
-      '<g id="rotG" transform="rotate(-18 100 100)"><rect x="24" y="86" width="152" height="28" rx="7" class="testerF" stroke="#14233F" stroke-width="2"/><rect x="82" y="91" width="36" height="18" rx="9" fill="#DFF5E3" stroke="#14233F" stroke-width="1.5"/><path d="M93 91v18M107 91v18" stroke="#14233F" stroke-width="1"/><circle id="bub" cx="91" cy="100" r="5" fill="#fff" stroke="#178A52" stroke-width="2"/></g>';
+      '<g id="rotG" transform="rotate(-18 100 100)"><rect x="24" y="86" width="152" height="28" rx="7" class="testerF" stroke="#15191E" stroke-width="2"/><rect x="82" y="91" width="36" height="18" rx="9" fill="#DFF5E3" stroke="#15191E" stroke-width="1.5"/><path d="M93 91v18M107 91v18" stroke="#15191E" stroke-width="1"/><circle id="bub" cx="91" cy="100" r="5" fill="#fff" stroke="#178A52" stroke-width="2"/></g>';
   }else if(g.part==='scan'){
     body='<rect class="plateF" x="10" y="20" width="180" height="160" rx="10"/><rect id="pipe" class="copperF" x="126" y="20" width="14" height="160" opacity="0"/>'+
-      '<g id="det"><rect class="testerF" x="18" y="66" width="44" height="68" rx="9" stroke="#14233F" stroke-width="2"/><rect x="26" y="74" width="28" height="16" rx="3" fill="#14233F"/><circle id="lamp" class="lampOff" cx="40" cy="112" r="8" stroke="#14233F" stroke-width="2"/></g>';
+      '<g id="det"><rect class="testerF" x="18" y="66" width="44" height="68" rx="9" stroke="#15191E" stroke-width="2"/><rect x="26" y="74" width="28" height="16" rx="3" fill="#15191E"/><circle id="lamp" class="lampOff" cx="40" cy="112" r="8" stroke="#15191E" stroke-width="2"/></g>';
     arrow='<path class="arrow" d="M50 162H150" marker-end="url(#ah)"/>';
   }else if(g.part==='drill'){
-    body='<rect class="plateInF" x="118" y="14" width="68" height="172" rx="4"/><path d="M118 14V186" stroke="#14233F" stroke-width="2"/><text class="dtxt" x="152" y="34" text-anchor="middle">קיר</text><rect x="118" y="93" width="44" height="14" fill="#14233F" opacity=".12"/><path d="M162 86v28" stroke="#178A52" stroke-width="3" stroke-dasharray="3 3"/>'+
-      '<g id="bit"><rect x="2" y="78" width="60" height="44" rx="8" class="blueF" stroke="#14233F" stroke-width="2"/><rect x="62" y="92" width="14" height="16" fill="url(#dG)" stroke="#14233F" stroke-width="1.5"/><path d="M76 96h40l4 4-4 4H76z" fill="url(#dG)" stroke="#14233F" stroke-width="1.2"/></g>';
+    body='<rect class="plateInF" x="118" y="14" width="68" height="172" rx="4"/><path d="M118 14V186" stroke="#15191E" stroke-width="2"/><text class="dtxt" x="152" y="34" text-anchor="middle">קיר</text><rect x="118" y="93" width="44" height="14" fill="#15191E" opacity=".12"/><path d="M162 86v28" stroke="#178A52" stroke-width="3" stroke-dasharray="3 3"/>'+
+      '<g id="bit"><rect x="2" y="78" width="60" height="44" rx="8" class="blueF" stroke="#15191E" stroke-width="2"/><rect x="62" y="92" width="14" height="16" fill="url(#dG)" stroke="#15191E" stroke-width="1.5"/><path d="M76 96h40l4 4-4 4H76z" fill="url(#dG)" stroke="#15191E" stroke-width="1.2"/></g>';
   }
   if(g.type==='rotate'){
     arrow=g.dir==='cw'?'<path class="arrow" d="M58 34A78 78 0 0 1 142 34" marker-end="url(#ah)"/>':'<path class="arrow" d="M142 34A78 78 0 0 0 58 34" marker-end="url(#ah)"/>';
@@ -1118,7 +1239,7 @@ function gSuccess(){
   if(!G||G.done)return;
   G.done=true;G.p=Math.max(G.p,1);updateVisual();
   sClack();buzz(25);
-  gMsg(G.g.type==='hold'&&!G.g.zone?'הבודק לא נדלק. אין מתח.':'מצוין!','ok');
+  gMsg(G.g.type==='hold'&&!G.g.zone?'הבודק לא נדלק. אין מתח.':'בוצע.','ok');
   const hs=G.hs;
   setTimeout(()=>{closeGesture(true);completeStep(hs);},G.g.type==='hold'?900:550);
 }
@@ -1211,8 +1332,7 @@ function showEnd(){
   $('endSurvey').hidden=!!LEVELS[li+1]||track.sent;
   $('stars').innerHTML=[0,1,2].map(i=>'<svg style="--i:'+i+'" viewBox="0 0 42 42" class="'+(i<n?'star-on':'star-off')+'" aria-hidden="true">'+STAR+'</svg>').join('');
   $('stars').setAttribute('aria-label',n+' כוכבים מתוך 3');
-  const pro={socket:'חשמלאי בהתהוות!',shelf:'ידיים של נגר!'}[L.key]||'אינסטלטור מקצועי!';
-  $('endTitle').textContent=n===3?pro:(n===2?'עבודה טובה!':'תיקנת, עם קצת עזרה');
+    $('endTitle').textContent=n===3?'עבודה נקייה':(n===2?'עבודה טובה':'תוקן, עם קצת עזרה');
   $('endSub').textContent=(S.mistakes===0?'בלי טעויות':cnt(S.mistakes,'טעות אחת','טעויות'))+' · '+(S.hints===0?'בלי רמזים':cnt(S.hints,'רמז אחד','רמזים'))+L.endStat(S);
   $('endFact').textContent=L.fact;endReward(n);
   $('lessons').innerHTML=L.steps.map(s=>'<li>'+s.lesson+'</li>').join('');
@@ -1247,9 +1367,9 @@ const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 const fxC=$('fx'),fxX=fxC.getContext('2d');let parts=[],fxRun=false;
 function fxSize(){const d=Math.min(window.devicePixelRatio||1,2);fxC.width=innerWidth*d;fxC.height=innerHeight*d;fxX.setTransform(d,0,0,d,0,0);}
 window.addEventListener('resize',fxSize);fxSize();
-const FXCOL=['#FFC83A','#FF8A3D','#3CCB7F','#FFFFFF','#7CC4FF'];
+const FXCOL=['#F59A23','#FF8A3D','#3CCB7F','#FFFFFF','#7CC4FF'];
 function burst(x,y,n,spread,up){
-  if(REDUCED)return;
+  return;
   for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,sp=(spread||5)*(.35+Math.random());
     parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(up||2),life:1,d:.014+Math.random()*.02,r:3+Math.random()*4,c:FXCOL[k%FXCOL.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4});}
   if(!fxRun){fxRun=true;requestAnimationFrame(fxLoop);}
@@ -1264,25 +1384,27 @@ function fxLoop(){
 function confetti(){for(let k=0;k<6;k++)setTimeout(()=>burst(innerWidth*(.15+.7*Math.random()),innerHeight*(.12+.2*Math.random()),26,7,3),k*170);}
 function floatText(t,x,y){const d=document.createElement('div');d.className='float';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),950);}
 function showCombo(t){const c=$('combo');c.textContent=t;c.hidden=false;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');clearTimeout(showCombo.t);showCombo.t=setTimeout(()=>{c.hidden=true;},1300);}
-function reward(g){
-  S.miss=0;streak++;
-  const gain=10+(streak>=3?5:0);coins+=gain;saveCoins();
-  let x=innerWidth/2,y=innerHeight/3;
-  try{const r=g.getBoundingClientRect();if(r.width){x=r.left+r.width/2;y=r.top+r.height/2;}else{const q=$('sceneBox').getBoundingClientRect();x=q.left+q.width/2;y=q.top+q.height/2;}}catch(e){}
-  burst(x,y,18,5,2);floatText('+'+gain,x,y);
-  if(streak>=3){showCombo('רצף ×'+streak+'!');tone(988,.1,'triangle',.12,.08);}
-  renderHud();
+function reward(g){S.miss=0;streak++;coins+=10;S.earned=(S.earned||0)+10;saveCoins();renderHud();}
+const RANKS=[[0,'מתלמד'],[3,'שוליה'],[6,'טכנאי'],[9,'בעל מקצוע'],[12,'מאסטר']];
+function rankInfo(){
+  const t=LEVELS.reduce((a,l)=>a+getBest(l.key),0);let k=0;
+  RANKS.forEach((r,i)=>{if(t>=r[0])k=i;});
+  return {total:t,name:RANKS[k][1],next:RANKS[k+1]||null};
+}
+function renderRank(){
+  const r=rankInfo(),a=$('rank'),b=$('rankNext');
+  if(a)a.textContent='דרגה: '+r.name;
+  if(b)b.textContent=r.next?'עוד '+cnt(r.next[0]-r.total,'כוכב אחד','כוכבים')+' לדרגת '+r.next[1]:'הגעת לדרגה הגבוהה ביותר';
 }
 function endReward(n){
-  const bonus=n*20;coins+=bonus;saveCoins();renderHud();
-  $('endReward').innerHTML='';
-  const sp=document.createElement('span');sp.className='coinchip';sp.innerHTML=COINSVG+'<b>+'+bonus+'</b>';
-  $('endReward').appendChild(sp);
-  $('endReward').appendChild(document.createTextNode(' בונוס סיום · בקופה '+coins));
-  confetti();
+  const bonus=n*20;coins+=bonus;S.earned=(S.earned||0)+bonus;saveCoins();renderHud();
+  const r=rankInfo();
+  $('endReward').textContent='שכר הקריאה: '+S.earned+' ₪ · בקופה '+coins+' ₪ · דרגה: '+r.name;
+  const c=L.pro,box=$('endCost'),ltr=t=>t.replace(/\d+–\d+/,m=>'<bdi dir="ltr">'+m+'</bdi>');box.hidden=!c;
+  if(c)box.innerHTML='<div class="row"><b>איש מקצוע</b><span>'+ltr(c.cost)+'</span></div><div class="row"><b>לבד</b><span>'+ltr(c.diy)+'</span></div><div class="est">הערכה בלבד, המחירים משתנים לפי אזור ודחיפות.</div><div class="when"><b>מתי להזמין איש מקצוע:</b> '+c.when+'</div>';
   for(let k=0;k<n;k++)setTimeout(()=>tone(700+k*180,.16,'triangle',0,.09),250+k*250);
 }
-const COINSVG='<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#FFC83A" stroke="#D99A00" stroke-width="2"/><circle cx="10" cy="10" r="4" fill="none" stroke="#D99A00" stroke-width="1.6"/></svg>';
+const COINSVG='<span class="cur">₪</span>';
 
 
 /* ===== faucet diagnosis + level 3 ===== */
@@ -1324,7 +1446,7 @@ const PARTS=['washer','oring','cartridge'];let lastFault=null;
     return special0(tool,t,S,i);
   };
   F.view=S=>{view0(S);cls('handle','wobble',S.fault==='cartridge'&&!S.washerNew&&!S.handleOff);};
-  F.fact='שלוש התקלות הנפוצות בברז: טפטוף מהפייה (אטם), דליפה ליד הידית (טבעת O) וידית רופפת (מנגנון). שחק שוב כדי לפגוש תקלה אחרת.';
+  F.fact='שלוש התקלות הנפוצות בברז: טפטוף מהפייה (אטם), דליפה ליד הידית (טבעת O) וידית רופפת (מנגנון). בצע את הקריאה שוב כדי לפגוש תקלה אחרת.';
 })();
 Object.assign(TOOLCOL,{oring:'#0E8F6E',cartridge:'#5B6CC9',pencil:'#C28A00',detector:'#D6453D',level:'#3A8F3A',drill:'#2F7FD6',dowel:'#E5863A'});
 
@@ -1347,8 +1469,8 @@ LEVELS.push({key:'shelf',short:'מדף',eyebrow:'שלב 3 · נגרות',title:'
  {tool:'screwdriver',target:'wall',goal:'הברג את הזוויתנים לקיר',hint:'מברג ← מקום המדף',ok:'הזוויתנים צמודים לקיר ולא זזים.',lesson:'מהדקים עד שהזוויתן צמוד. הידוק יתר מסובב את הדיבל בתוך הקיר.',
   g:{type:'rotate',part:'screw',dir:'cw',turns:2,torque:true}},
  {tool:'hand',target:'board',goal:'הנח את המדף על הזוויתנים',hint:'יד ← המדף',ok:'המדף במקום.',lesson:'מניחים את המדף רק אחרי ששני הזוויתנים מהודקים.'},
- {tool:'level',target:'wall',goal:'בדוק שהמדף יצא ישר',hint:'פלס ← מקום המדף',ok:'הבועה בדיוק במרכז. מדף ישר!',lesson:'בודקים שוב עם פלס לפני שמעמיסים.'},
- {tool:'hand',target:'books',goal:'העמס את הספרים ובדוק שהמדף יציב',hint:'יד ← הספרים',ok:'הספרים על המדף, והוא לא זז. עבודה נקייה!',lesson:'מעמיסים בהדרגה ובודקים שהמדף יציב.'}],
+ {tool:'level',target:'wall',goal:'בדוק שהמדף יצא ישר',hint:'פלס ← מקום המדף',ok:'הבועה בדיוק במרכז. המדף ישר.',lesson:'בודקים שוב עם פלס לפני שמעמיסים.'},
+ {tool:'hand',target:'books',goal:'העמס את הספרים ובדוק שהמדף יציב',hint:'יד ← הספרים',ok:'הספרים על המדף, והוא לא זז. עבודה נקייה.',lesson:'מעמיסים בהדרגה ובודקים שהמדף יציב.'}],
  fresh:()=>({scanned:false,mk1:false,mk2:false,drilled:false,dowels:false,brackets:false,mounted:false,checked:false,loaded:false}),
  apply(i,S){['scanned','mk1','mk2','drilled','dowels','brackets','mounted','checked','loaded'].forEach((k,n)=>{if(n===i)S[k]=true;});},
  view(S){
@@ -1372,6 +1494,88 @@ LEVELS.push({key:'shelf',short:'מדף',eyebrow:'שלב 3 · נגרות',title:'
  endStat:()=>''
 });
 
+
+/* ===== level 4: running toilet (two possible faults) ===== */
+Object.assign(ICONS,{
+  dye:'<path d="M9 3h6v4l2 3v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9l2-3zM9 7h6"/><path d="M12 12.5c1.4 1.6 2 2.5 2 3.4a2 2 0 0 1-4 0c0-.9.6-1.8 2-3.4z"/>',
+  flapper:'<ellipse cx="12" cy="15" rx="8" ry="4.5"/><path d="M12 10.5V5M9 5h6"/>',
+  toilet:'<path d="M7 3h10v8H7zM4 12h16c0 4-3 6-8 6s-8-2-8-6zM9 18v3h6v-3"/>'
+});
+Object.assign(TOOLNAMES,{dye:'צבע מאכל',flapper:'גומיית אטימה'});
+const TFAULTS={
+ flapper:{complaint:'המיכל מתמלא לבד כל כמה דקות',call:'״כל כמה דקות שומעים את המיכל מתמלא, גם כשאף אחד לא הדיח.״'},
+ float:{complaint:'מים זורמים בלי הפסקה',call:'״יש רעש של מים זורמים באסלה כל הזמן, וחשבון המים קפץ.״'}
+};
+let lastT=null;
+const VCLOSE={type:'rotate',part:'valve',dir:'cw',turns:.25},VOPEN={type:'rotate',part:'valve',dir:'ccw',turns:.25};
+const TSTEPS={
+ flapper:[
+  {tool:'hand',target:'lid',goal:'הסר את מכסה המיכל',hint:'יד ← מכסה המיכל',ok:'המכסה על הרצפה, בצד. הוא מחרס, אז מניחים ולא זורקים.',lesson:'מכסה המיכל מחרס. מורידים בשתי ידיים ומניחים במקום בטוח.',do:S=>{S.lidOff=true;}},
+  {tool:'flashlight',target:'tank',goal:'בדוק את גובה המים במיכל',hint:'פנס ← פנים המיכל',ok:'המים כשני סנטימטרים מתחת לצינור הגלישה. הגובה תקין, אז המים בורחים ממקום אחר.',lesson:'קודם מסתכלים על גובה המים: מתחת לצינור הגלישה זה תקין.',do:S=>{S.looked=true;}},
+  {tool:'dye',target:'tank',goal:'טפטף צבע מאכל למיכל, ואל תדיח',hint:'צבע מאכל ← פנים המיכל',ok:'אחרי עשר דקות המים באסלה נצבעו, בלי שהדחת. המים דולפים דרך גומיית האטימה שבתחתית המיכל.',lesson:'צבע מאכל במיכל: אם האסלה נצבעת בלי הדחה, גומיית האטימה דולפת.',do:S=>{S.dyed=true;}},
+  {tool:'hand',target:'valve',goal:'סגור את ברז הניל של האסלה',hint:'יד ← ברז הניל בקיר',ok:'ברז הניל סגור. המיכל לא יתמלא מחדש.',lesson:'לפני שמפרקים משהו במיכל סוגרים את ברז הניל.',g:VCLOSE,do:S=>{S.valveClosed=true;}},
+  {tool:'hand',target:'handle',goal:'הדח כדי לרוקן את המיכל',hint:'יד ← ידית ההדחה',ok:'המיכל ריק. עכשיו אפשר להגיע לגומייה.',lesson:'מדיחים אחרי הסגירה כדי לעבוד במיכל ריק.',do:S=>{S.drained=true;}},
+  {tool:'hand',target:'tank',goal:'שחרר את הגומייה הישנה והוצא אותה',hint:'יד ← פנים המיכל',ok:'הגומייה הישנה קשה ומעוותת. לוקחים אותה לחנות, כי יש כמה מידות.',lesson:'לוקחים את הגומייה הישנה לחנות כדי לקנות אותה מידה בדיוק.',do:S=>{S.oldOut=true;}},
+  {tool:'flapper',target:'tank',goal:'הרכב גומיית אטימה חדשה',hint:'גומיית אטימה ← פנים המיכל',ok:'הגומייה החדשה יושבת על הפתח, והשרשרת מחוברת עם מעט רפיון.',lesson:'משאירים לשרשרת מעט רפיון. שרשרת מתוחה לא נותנת לגומייה לאטום.',do:S=>{S.newIn=true;}},
+  {tool:'hand',target:'valve',goal:'פתח את ברז הניל ותן למיכל להתמלא',hint:'יד ← ברז הניל',ok:'המיכל התמלא ונעצר. המים באסלה שקטים.',lesson:'פותחים את המים ומחכים: המילוי צריך להיעצר לבד.',g:VOPEN,do:S=>{S.valveClosed=false;S.drained=false;S.dyed=false;}},
+  {tool:'hand',target:'lid',goal:'החזר את המכסה למקום',hint:'יד ← מכסה המיכל',ok:'המכסה במקום, והאסלה שקטה. העבודה גמורה.',lesson:'מחזירים את המכסה רק אחרי שרואים שהמילוי נעצר.',do:S=>{S.lidOff=false;}}],
+ float:[
+  {tool:'hand',target:'lid',goal:'הסר את מכסה המיכל',hint:'יד ← מכסה המיכל',ok:'המכסה על הרצפה, בצד. הוא מחרס, אז מניחים ולא זורקים.',lesson:'מכסה המיכל מחרס. מורידים בשתי ידיים ומניחים במקום בטוח.',do:S=>{S.lidOff=true;}},
+  {tool:'flashlight',target:'tank',goal:'בדוק את גובה המים במיכל',hint:'פנס ← פנים המיכל',ok:'המים מגיעים עד שפת צינור הגלישה ונשפכים לתוכו. המצוף מכוון גבוה מדי, ולכן המילוי לא נעצר.',lesson:'מים שנשפכים לצינור הגלישה: המצוף מכוון גבוה מדי.',do:S=>{S.looked=true;}},
+  {tool:'screwdriver',target:'tank',goal:'הנמך את המצוף בבורג הכיוונון',hint:'מברג ← פנים המיכל',ok:'המצוף ירד. עכשיו בודקים איפה המים נעצרים.',lesson:'גובה המים נקבע בבורג הכיוונון של המצוף, בלי להחליף שום חלק.',
+   g:{type:'rotate',part:'screw',dir:'ccw',turns:1.5,instr:'סובב את בורג הכיוונון נגד כיוון השעון. במנגנון הזה זה מנמיך את המצוף.',msgWrong:'בכיוון הזה המצוף עולה, והמים יגלשו עוד יותר.'},do:S=>{S.adjusted=true;}},
+  {tool:'hand',target:'handle',goal:'הדח ובדוק איפה המילוי נעצר',hint:'יד ← ידית ההדחה',ok:'המילוי נעצר כשני סנטימטרים מתחת לצינור הגלישה. שם הוא צריך להיות.',lesson:'אחרי כיוונון מדיחים ובודקים: המים נעצרים כשני סנטימטרים מתחת לגלישה.',do:S=>{S.flushed=true;}},
+  {tool:'dye',target:'tank',goal:'ודא עם צבע מאכל שאין גם דליפה לאסלה',hint:'צבע מאכל ← פנים המיכל',ok:'אחרי עשר דקות המים באסלה נשארו נקיים. הגומייה אוטמת.',lesson:'בדיקת צבע מאכל שוללת דליפה נוספת דרך גומיית האטימה.',do:S=>{S.dyed=true;}},
+  {tool:'hand',target:'lid',goal:'החזר את המכסה למקום',hint:'יד ← מכסה המיכל',ok:'המכסה במקום, והאסלה שקטה. העבודה גמורה.',lesson:'מחזירים את המכסה רק אחרי שרואים שהמילוי נעצר.',do:S=>{S.lidOff=false;}}]
+};
+LEVELS.push({key:'toilet',short:'אסלה',eyebrow:'שלב 4 · אינסטלציה',title:'האסלה שלא מפסיקה למלא',tpl:'lv4',
+ color:'#2F7FD6',icon:'toilet',call:'״האסלה לא מפסיקה להתמלא. זה נשמע כמו כסף שנשפך לביוב.״',
+ tools:['hand','flashlight','dye','flapper','screwdriver','wrench','hammer'],
+ names:{lid:'מכסה המיכל',tank:'פנים המיכל',handle:'ידית ההדחה',valve:'ברז הניל'},
+ intro:'',fact:'אסלה דולפת יכולה לבזבז מאות ליטרים ביום, ולרוב בשקט. בדיקת צבע מאכל לוקחת עשר דקות ומגלה את זה. בצע את הקריאה שוב כדי לפגוש תקלה אחרת.',
+ doneFx:'okRing4',steps:TSTEPS.flapper,
+ fresh:()=>{let k;do{k=Math.random()<.5?'flapper':'float';}while(k===lastT&&Math.random()<.85);lastT=k;
+  return {fault:k,lidOff:false,looked:false,dyed:false,valveClosed:false,drained:false,oldOut:false,newIn:false,adjusted:false,flushed:false};},
+ setup(S){if(!TFAULTS[S.fault])S.fault='flapper';this.steps=TSTEPS[S.fault];this.intro='הלקוח: '+TFAULTS[S.fault].call+' מצא למה, ותקן.';},
+ apply(i,S){this.steps[i].do(S);},
+ view(S){
+  cls('lid4','gone',S.lidOff);cls('lidFloor','gone',!S.lidOff);cls('inside','gone',!S.lidOff);cls('hsTank','gone',!S.lidOff);
+  cls('tValve','closed',S.valveClosed);
+  const high=S.fault==='float'&&!S.flushed,y=S.drained?156:(high?82:94);
+  const w=$('tankWater'),d=$('tankDye'),f=$('float4');
+  [w,d].forEach(e=>{if(e){e.setAttribute('y',y);e.setAttribute('height',164-y);}});
+  if(f)f.setAttribute('y',S.drained?140:(S.fault==='float'&&!S.adjusted?78:(high?82:88)));
+  cls('tankDye','gone',!S.dyed||S.drained);
+  cls('bowlDye','gone',!(S.fault==='flapper'&&S.dyed&&!S.drained));
+  cls('flapOld','gone',S.oldOut);cls('flapNew','gone',!S.newIn);
+  const running=S.fault==='flapper'?(!S.newIn&&!S.valveClosed):!S.flushed;
+  cls('run4','gone',!running);
+ },
+ special(tool,t,S,i){
+  if(tool==='hammer')return{msg:'פטיש ומיכל חרס. אין לי מה להוסיף.'};
+  if(tool==='wrench')return{msg:'אין כאן מה לפתוח במפתח. החלקים במיכל נפתחים ביד, ופלסטיק נשבר מכוח.'};
+  if(t==='tank'&&!S.lidOff)return{msg:'המכסה עדיין במקום. קודם מורידים אותו.'};
+  if(!S.looked&&S.lidOff&&(tool==='flapper'||tool==='screwdriver'||tool==='dye'))return{msg:'מה בדיוק אתה מתקן? קודם מסתכלים על גובה המים.'};
+  if(S.fault==='flapper'){
+   if(tool==='screwdriver'&&t==='tank')return{msg:'גובה המים תקין, אז המצוף בסדר. הבעיה במקום אחר.'};
+   if(tool==='flapper'&&!S.dyed)return{msg:'להחליף חלק בלי לבדוק? קודם מוודאים עם צבע מאכל שהגומייה באמת דולפת.'};
+   if((tool==='flapper'||(tool==='hand'&&t==='tank'))&&!S.drained)return{msg:'לעבוד במיכל מלא? קודם סוגרים את ברז הניל ומדיחים.'};
+   if(tool==='hand'&&t==='handle'&&S.dyed&&!S.valveClosed)return{msg:'אם תדיח עכשיו המיכל פשוט יתמלא שוב. קודם סוגרים את ברז הניל.'};
+   if(tool==='hand'&&t==='valve'&&S.valveClosed&&!S.newIn)return{msg:'לא פותחים את המים לפני שהגומייה החדשה במקום.'};
+  }else{
+   if(tool==='flapper')return{msg:'הגומייה לא הבעיה כאן. המים נשפכים לגלישה מלמעלה, אז מטפלים בגובה המים.'};
+   if(tool==='hand'&&t==='valve')return{msg:'אין צורך לסגור מים בשביל לכוון מצוף. צריך דווקא לראות את המים.'};
+  }
+  return null;
+ },
+ pro:{cost:'250–450 ₪',diy:'0–60 ₪ (כיוונון או גומייה)',when:'מיכל סמוי בתוך הקיר, סדק בחרס, או דליפה מהחיבור לרצפה.'},
+ chip:S=>({label:'תלונה',value:(TFAULTS[S.fault]||TFAULTS.flapper).complaint,color:'var(--water)'}),
+ endStat:()=>''
+});
+LEVELS[0].pro={cost:'250–400 ₪',diy:'5–80 ₪ (אטם, טבעת או מנגנון)',when:'ברז הניל עצמו דולף או תקוע, או רטיבות בתוך הקיר.'};
+LEVELS[1].pro={cost:'200–350 ₪',diy:'לא מומלץ',when:'תמיד בחשמל. התפקיד שלך הוא לזהות סימן שחור, ריח שרוף או שקע חם, לנתק את המפסק ולהזמין חשמלאי מוסמך.'};
+LEVELS[2].pro={cost:'150–250 ₪',diy:'20–40 ₪ (דיבלים וברגים)',when:'קיר גבס עם עומס כבד, או כשהגלאי מצפצף בכל מקום שמנסים.'};
+Object.assign(TOOLCOL,{dye:'#7A4CC2',flapper:'#B5452F'});
 
 /* ===== hold-to-rotate buttons ===== */
 (function(){
