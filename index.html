@@ -542,7 +542,7 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
     <form id="svForm" name="survey-ui" novalidate>
       <div id="svBody" style="display:grid;gap:16px">
         <h2 id="svTitle">עזור לנו לשפר</h2>
-        <p class="sub">6 שאלות קצרות. התשובות עוזרות להחליט אם להפוך את זה לאפליקציה.</p>
+        <p class="sub">לוקח בערך דקה. התשובות עוזרות להחליט אם להפוך את זה לאפליקציה.</p>
         <fieldset><legend>כמה נהנית מהמשחק?</legend>
           <div class="opts scale">
             <label class="opt"><input type="radio" name="fun" value="1" id="fun1"><span>1</span></label>
@@ -569,6 +569,13 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
         </fieldset>
         <fieldset><legend><label for="wish">מה הכי היית רוצה ללמוד לתקן?</label></legend>
           <input type="text" name="wish" id="wish" maxlength="200" placeholder="למשל: אסלה שלא מפסיקה למלא">
+        </fieldset>
+        <fieldset><legend>למדת משהו שלא ידעת קודם?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="learned" value="yes" id="lrn1"><span>כן</span></label>
+            <label class="opt"><input type="radio" name="learned" value="some" id="lrn2"><span>קצת</span></label>
+            <label class="opt"><input type="radio" name="learned" value="no" id="lrn3"><span>לא</span></label>
+          </div>
         </fieldset>
         <fieldset><legend>למי המשחק מרגיש מתאים?</legend>
           <div class="opts">
@@ -615,7 +622,9 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
   <input name="socket_stars"><input name="socket_mistakes"><input name="socket_hints"><input name="socket_secs">
   <input name="shelf_stars"><input name="shelf_mistakes"><input name="shelf_hints"><input name="shelf_secs">
   <input name="toilet_stars"><input name="toilet_mistakes"><input name="toilet_hints"><input name="toilet_secs">
-  <input name="tone">
+  <input name="tone"><input name="learned"><input name="total_secs"><input name="plays">
+  <input name="faucet_fault"><input name="toilet_fault">
+  <input name="faucet_errs"><input name="socket_errs"><input name="shelf_errs"><input name="toilet_errs">
   <input name="fun"><input name="download"><input name="pay"><input name="wish"><input name="age">
   <textarea name="comment"></textarea><input name="bot-field">
 </form>
@@ -1044,7 +1053,7 @@ function load(i,data){
   $('home').hidden=true;$('game').hidden=false;window.scrollTo(0,0);streak=0;
   li=i;L=LEVELS[i];
   S=Object.assign(base(),L.fresh(),data||{});
-  track.levelStart(L.key);
+  track.levelStart(L.key,S.fault);
   if(L.setup)L.setup(S);
   const holder=$('sceneHolder');holder.innerHTML='';holder.appendChild($(L.tpl).content.cloneNode(true));
   holder.querySelectorAll('.hs').forEach(g=>{
@@ -1095,7 +1104,7 @@ function fxTool(g,tool){
 }
 setInterval(()=>{if(L&&L.tick&&!$('game').hidden&&!S.done&&L.tick(S))renderChips();},1150);
 
-function mistake(){S.mistakes++;streak=0;sBad();buzz([30,40,30]);renderChips();const sc=$('sceneBox');sc.classList.remove('quake');void sc.offsetWidth;sc.classList.add('quake');}
+function mistake(){track.miss(L.key,S.step);S.mistakes++;streak=0;sBad();buzz([30,40,30]);renderChips();const sc=$('sceneBox');sc.classList.remove('quake');void sc.offsetWidth;sc.classList.add('quake');}
 
 function act(t,g){
   if(S.done||G)return;
@@ -1105,7 +1114,7 @@ function act(t,g){
     if(st.g){openGesture(st,g);return;}
     completeStep(g);return;
   }
-  mistake();
+  track.next=tool+'>'+t;mistake();
   S.miss=(S.miss||0)+1;if(S.miss>=2&&!S.hintShown){S.hintShown=true;}
   g.classList.remove('shake');void g.getBoundingClientRect();g.classList.add('shake');
   const sp=L.special(tool,t,S,i);let msg;
@@ -1665,24 +1674,30 @@ $('endHome').addEventListener('click',showHome);
 const ONLINE=/netlify\.app$|^fixit/i.test(location.hostname)||location.search.indexOf('forms=1')>=0;
 const track={
   session:(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
-  t0:{},res:{},furthest:{},sent:false,leaveSent:false,
-  levelStart(k){this.t0[k]=Date.now();},
+  t0:{},res:{},furthest:{},errs:{},fault:{},plays:{},first:0,next:'',lastLeave:'',sent:false,
+  levelStart(k,f){this.t0[k]=Date.now();if(!this.first)this.first=Date.now();this.plays[k]=(this.plays[k]||0)+1;if(f&&!this.res[k])this.fault[k]=f;},
+  miss(k,step){const d=this.next||'gesture';this.next='';if(this.res[k])return;(this.errs[k]=this.errs[k]||[]).push((step+1)+':'+d);},
   progress(k,step){this.furthest[k]=Math.max(this.furthest[k]||0,step);},
-  levelDone(k,stars,m,h){this.res[k]={stars,m,h,secs:Math.round((Date.now()-(this.t0[k]||Date.now()))/1000)};},
+  levelDone(k,stars,m,h){if(this.res[k])return;this.res[k]={stars,m,h,secs:Math.round((Date.now()-(this.t0[k]||Date.now()))/1000)};},
   device(){const u=navigator.userAgent;return /iPhone|iPad/.test(u)?'iOS':(/Android/.test(u)?'Android':'desktop');},
   params(trigger,extra){
     const p=new URLSearchParams();
     p.set('form-name','playtest');p.set('trigger',trigger);p.set('session',this.session);p.set('device',this.device());
     p.set('levels_done',String(Object.keys(this.res).length));
     p.set('furthest',LEVELS.map(l=>l.key+':'+(this.furthest[l.key]||0)+'/'+l.steps.length).join(' '));
+    p.set('total_secs',String(this.first?Math.round((Date.now()-this.first)/1000):0));
+    p.set('plays',Object.keys(this.plays).map(k=>k+':'+this.plays[k]).join(' '));
+    ['faucet','toilet'].forEach(k=>{if(this.fault[k])p.set(k+'_fault',this.fault[k]);});
+    LEVELS.forEach(l=>{const e=this.errs[l.key];if(e&&e.length)p.set(l.key+'_errs',e.slice(0,40).join(' '));});
     LEVELS.forEach(l=>{const r=this.res[l.key];if(r){p.set(l.key+'_stars',r.stars);p.set(l.key+'_mistakes',r.m);p.set(l.key+'_hints',r.h);p.set(l.key+'_secs',r.secs);}});
     if(extra)extra.forEach((v,k)=>{if(k!=='form-name')p.set(k,v);});
     return p;
   },
-  played(){return Object.keys(this.furthest).length>0;},
+  played(){return this.first>0;},
   leave(){
-    if(!ONLINE||this.sent||this.leaveSent||!this.played())return;
-    this.leaveSent=true;
+    if(!ONLINE||this.sent||!this.played())return;
+    const snap=JSON.stringify([this.furthest,this.res,this.plays,this.errs]);
+    if(snap===this.lastLeave)return;this.lastLeave=snap;
     try{navigator.sendBeacon('/',new Blob([this.params('leave').toString()],{type:'application/x-www-form-urlencoded'}));}catch(e){}
   }
 };
