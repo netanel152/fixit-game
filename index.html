@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>תקן את זה · משחק תיקונים</title>
+<meta property="og:title" content="תקן את זה · משחק תיקונים">
+<meta property="og:description" content="מתקנים ברז מטפטף ושקע רופף בידיים, ולומדים איך עושים את זה באמת. 5 דקות משחק.">
+<meta name="description" content="משחק תיקונים: מתקנים ברז מטפטף ושקע רופף, ולומדים איך עושים את זה באמת.">
+<meta name="theme-color" content="#AF5E25">
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one narrow game column — level picker, scene, feedback, task card, toolbox at thumb height; hands-on close-up opens as a centered sheet. */
+:root{
+  --bg:#E6ECEF; --surface:#FFFFFF; --ink:#16232B; --muted:#56666F; --line:#CCD6DB;
+  --copper:#AF5E25; --water:#1C78B8; --ok:#1C7F49; --bad:#BA3A26;
+  --ok-bg:#E3F3EA; --bad-bg:#FBE6E2; --info-bg:#E5EFF7; --sel-bg:#FBF0E7;
+  --tile:#DDE5E9; --tile-line:#C5D1D7; --counter:#D6C7B1; --counter-edge:#B9A68B;
+  --cabinet:#3B4B53; --cab-in:#24323A; --chrome:#98A6AE; --chrome-hi:#EEF2F4; --chrome-dk:#5F6D75;
+  --ceramic:#FAFCFD; --ceramic-in:#DCE3E7; --pvc:#C7CED2; --rubber:#B5452F; --rubber-old:#2B2B2B;
+  --tray:#8C6A4A; --scrim:rgba(14,22,27,.55); --shadow:rgba(20,30,36,.18); --light:#FFFFFF;
+  --wall-top:#F1EBE1; --wall-bot:#E2D9CB; --floor:#B98A5E; --floor-line:#99703F; --plate:#FBFAF6; --plate-in:#ECE9E2;
+  --hole:#3A3A3A; --panel:#E8ECEE; --panel-in:#C9D0D5; --breaker:#FAFAFA; --spark:#E8A800; --tester:#E0B11E;
+  --wire-brown:#7A4A25; --wire-blue:#2D6FC0; --wire-green:#2E9A4A; --wire-yellow:#E7C51C; --scorch:#5A3B22; --heater:#C9CED2;
+  --f-display:"Fredoka","Rubik",system-ui,sans-serif;
+  --f-body:"Rubik",system-ui,"Segoe UI",Arial,sans-serif;
+}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 32px}
+.app{max-width:520px;margin:0 auto;display:grid;gap:12px}
+.levels{display:flex;gap:6px;overflow-x:auto}
+.lvl{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:7px 10px;font:500 13.5px var(--f-body);cursor:pointer;display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.lvl[aria-pressed="true"]{border-color:var(--copper);color:var(--ink);background:var(--sel-bg)}
+.lvl .st{color:var(--copper);letter-spacing:1px}
+.lvl:disabled{opacity:.55;cursor:default;border-style:dashed}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.eyebrow{font-size:12px;font-weight:600;color:var(--copper);letter-spacing:.04em;margin:0 0 2px}
+h1{font-family:var(--f-display);font-weight:700;font-size:28px;line-height:1.1;margin:0;text-wrap:balance}
+.stats{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font:13px var(--f-body);font-variant-numeric:tabular-nums;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:600}
+button.chip{cursor:pointer}
+.dot{width:8px;height:8px;border-radius:50%}
+.progress{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.seg{height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.seg.done{background:var(--ok)} .seg.cur{background:var(--copper)}
+
+.scene{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.fx-tool{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;color:var(--copper);background:var(--surface);border:2px solid var(--copper);border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 14px var(--shadow)}
+.fx-tool svg,.ghost-tool svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fx-tool.press{animation:tpress .8s ease-out forwards}
+@keyframes tpress{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.1)}45%{transform:scale(.9)}65%{transform:scale(1)}100%{opacity:0}}
+.ghost-tool{position:fixed;z-index:30;width:58px;height:58px;margin:-29px 0 0 -29px;pointer-events:none;color:var(--copper);background:var(--surface);border:2px solid var(--copper);border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px var(--shadow);transform:translateY(-34px) rotate(-12deg)}
+
+.fb{min-height:50px;border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.45;background:var(--info-bg);border-inline-start:4px solid var(--water)}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok)}
+.fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong{font-weight:700}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:grid;gap:4px}
+.task-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.task-label{font-size:12px;color:var(--muted);font-weight:500}
+.goal{font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+.hint-btn{background:none;border:1px solid var(--line);color:var(--copper);font:600 13px var(--f-body);border-radius:999px;padding:4px 12px;cursor:pointer}
+.hint-btn:disabled{opacity:.5;cursor:default}
+.hint{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.toolbox h2{font-size:13px;color:var(--muted);font-weight:600;margin:2px 2px 8px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tool{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 4px 8px;display:grid;justify-items:center;gap:4px;color:var(--ink);font:500 13.5px var(--f-body);cursor:grab;transition:transform .15s,border-color .15s,background .15s;touch-action:none;user-select:none;-webkit-user-select:none}
+.tool svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tool[aria-pressed="true"]{border-color:var(--copper);background:var(--sel-bg);color:var(--copper);transform:translateY(-2px)}
+.note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+button:focus-visible,.hs:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+
+/* shared scene paint */
+.gone{display:none}
+.shadowf{fill:var(--shadow)}
+.s-chrome{stop-color:var(--chrome)} .s-chrome-hi{stop-color:var(--chrome-hi)} .s-chrome-dk{stop-color:var(--chrome-dk)}
+.s-ceramic{stop-color:var(--ceramic)} .s-ceramic-in{stop-color:var(--ceramic-in)}
+.s-wall-top{stop-color:var(--wall-top)} .s-wall-bot{stop-color:var(--wall-bot)}
+.s-plate{stop-color:var(--plate)} .s-plate-in{stop-color:var(--plate-in)}
+.s-scorch{stop-color:var(--scorch)} .s-beam{stop-color:var(--spark)} .s-light{stop-color:var(--light)}
+.chrome{fill:var(--chrome)} .chrome-hi{fill:var(--chrome-hi)} .chrome-dk{fill:var(--chrome-dk)}
+.waterf{fill:var(--water)} .water-s{stroke:var(--water);fill:none}
+.hs{cursor:pointer}
+.hs .hit{fill:transparent}
+.hs .ring{fill:none;stroke:var(--water);stroke-width:1.5;stroke-dasharray:4 4;opacity:.45;transition:opacity .2s}
+.armed .hs .ring{opacity:1;animation:pulse 1.4s ease-in-out infinite}
+.hs.over .ring{stroke:var(--copper);stroke-width:4;stroke-dasharray:none;opacity:1}
+@keyframes pulse{50%{stroke-width:3}}
+.hs.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.lbl{font:600 10.5px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.burst{opacity:0;transform-box:view-box}
+.burst.on{animation:burst 1.3s ease-out}
+@keyframes burst{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.3)}}
+.glow{opacity:0}
+.glow.on{animation:glow 1.6s ease-out}
+@keyframes glow{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+
+/* level 1 */
+.tile-bg{fill:var(--tile)} .tile-line{stroke:var(--tile-line);fill:none}
+.counter{fill:var(--counter)} .counter-edge{fill:var(--counter-edge)}
+.cabinet{fill:var(--cabinet)} .cab-in{fill:var(--cab-in)}
+.copper-s{stroke:var(--copper);fill:none} .pvc-s{stroke:var(--pvc);fill:none}
+.ceramic-in{fill:var(--ceramic-in)}
+.tray{fill:var(--tray)} .washer-old{fill:var(--rubber-old)} .washer-new{fill:var(--water)}
+.drain{fill:var(--chrome-dk);transition:fill .3s} .drain.plugged{fill:var(--rubber)}
+#valveH{transform-box:view-box;transform-origin:290px 240px;transform:rotate(90deg);transition:transform .5s}
+#valveH.closed{transform:rotate(0deg)}
+#handle{transform-box:view-box;transform-origin:290px 62px;transition:transform .4s}
+#handle.open{transform:rotate(-22deg)}
+.drop{opacity:0}
+.drop.fall{animation:fall .9s ease-in forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0)}85%{opacity:1;transform:translateY(16px)}100%{opacity:0;transform:translateY(18px)}}
+#spray{transform-origin:290px 70px}
+
+/* level 2 */
+.floor{fill:var(--floor)} .floor-line{stroke:var(--floor-line);fill:none}
+.base{fill:var(--plate-in)}
+.panel{fill:var(--panel)} .panel-in{fill:var(--panel-in)} .breaker{fill:var(--breaker)} .toggle{fill:var(--chrome-dk)}
+.tape{fill:var(--plate)} .test-btn{fill:var(--water)}
+#brkT{transition:transform .35s} #brkT.off{transform:translateY(22px)}
+.plate-in{fill:var(--plate-in)} .hole{fill:var(--hole)} .screw{fill:var(--chrome)}
+.plate-edge{stroke:var(--panel-in);stroke-width:.8}
+#plate{transform-box:view-box;transform-origin:135px 159px;transition:transform .5s}
+#plate.loose{transform:rotate(-6deg)}
+.wallbox{fill:var(--cab-in)} .mech{fill:var(--plate-in);stroke:var(--panel-in)}
+.w-brown{stroke:var(--wire-brown)} .w-blue{stroke:var(--wire-blue)} .w-green{stroke:var(--wire-green)} .w-yellow{stroke:var(--wire-yellow)}
+.wire{fill:none;stroke-width:5;stroke-linecap:round}
+.burnt{fill:#1b1410} .copperend{fill:var(--copper)}
+.term.tight{fill:var(--ok)}
+.mark{fill:none;stroke:var(--bad);stroke-width:2;stroke-dasharray:3 3}
+.okring{fill:none;stroke:var(--ok);stroke-width:3}
+.spark-s{stroke:var(--spark);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#spark{transform-origin:135px 159px}
+.heater{fill:var(--heater)} .cord{stroke:var(--ink);fill:none;stroke-width:2;opacity:.6}
+
+/* hands-on close-up */
+.gest{position:fixed;inset:0;z-index:25;background:var(--scrim);display:grid;place-items:center;
+  padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.gcard{background:var(--surface);color:var(--ink);border-radius:20px;width:100%;max-width:440px;max-height:100%;overflow:auto;padding:16px 18px 14px;display:grid;gap:8px;justify-items:center;text-align:center}
+.gtag{font-size:12px;font-weight:600;color:var(--copper);margin:0}
+.gtitle{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0;text-wrap:balance}
+.ginstr{margin:0;font-size:14.5px;color:var(--muted);line-height:1.4;max-width:34ch}
+.dialwrap{width:min(68vw,250px);aspect-ratio:1;max-width:100%}
+#dial{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#dial:active{cursor:grabbing}
+.gmeterbox{width:100%;max-width:300px;display:grid;gap:4px}
+.gmeterbox span{font-size:12px;color:var(--muted)}
+.gmeter{position:relative;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.gmeter .zone{position:absolute;top:0;bottom:0;left:73%;width:13%;background:var(--ok);opacity:.35}
+.gmeter .fill{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--copper);transition:background .2s}
+.gmeter .fill.inzone{background:var(--ok)}
+.gmeter .fill.over{background:var(--bad)}
+.gstat{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.gmsg{margin:0;min-height:20px;font-size:14px;line-height:1.4}
+.gmsg.bad{color:var(--bad)} .gmsg.ok{color:var(--ok)}
+.gcancel{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 16px;font:500 13.5px var(--f-body);cursor:pointer}
+.progbg{fill:none;stroke:var(--line);stroke-width:5}
+.progfg{fill:none;stroke:var(--ok);stroke-width:5;stroke-linecap:round}
+.arrow{fill:none;stroke:var(--copper);stroke-width:4;stroke-linecap:round}
+.ahf{fill:var(--copper)}
+.slot{fill:var(--chrome-dk)} .copperF{fill:var(--copper)} .wbrownF{fill:var(--wire-brown)} .breakerF{fill:var(--breaker);stroke:var(--panel-in)}
+.panelInF{fill:var(--panel-in)} .toggleF{fill:var(--chrome-dk)} .plateF{fill:var(--plate);stroke:var(--panel-in)} .plateInF{fill:var(--plate-in)}
+.holeF{fill:var(--hole)} .testerF{fill:var(--tester)} .lampOff{fill:var(--line)} .blueF{fill:var(--water)}
+.dtxt{font:600 11px var(--f-body);fill:var(--muted)}
+
+/* end screen */
+.overlay{position:fixed;inset:0;background:var(--scrim);display:grid;place-items:center;z-index:20;
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.card{background:var(--surface);color:var(--ink);border-radius:20px;width:100%;max-width:440px;max-height:100%;overflow:auto;padding:22px 20px;display:grid;gap:10px}
+.stars{display:flex;justify-content:center;gap:8px}
+.stars svg{width:42px;height:42px}
+.star-on{fill:var(--copper)} .star-off{fill:var(--line)}
+.card h2{font-family:var(--f-display);font-size:26px;margin:0;text-align:center;text-wrap:balance}
+.sub{margin:0;text-align:center;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.fact{margin:0;font-size:14px;background:var(--info-bg);border-radius:10px;padding:8px 12px;line-height:1.45}
+.card h3{font-size:14px;margin:6px 0 0}
+.card ol{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:14px;line-height:1.4}
+.btns{display:grid;gap:8px;margin-top:6px}
+.primary{background:var(--copper);color:#fff;border:0;border-radius:12px;padding:12px;font:600 16px var(--f-body);cursor:pointer}
+.outline{background:none;color:var(--copper);border:1.5px solid var(--copper);border-radius:12px;padding:10px;font:600 15px var(--f-body);cursor:pointer}
+.ghost{background:none;border:1px dashed var(--line);color:var(--muted);border-radius:12px;padding:10px;font:500 14px var(--f-body)}
+
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.beta{display:inline-block;font-size:11px;font-weight:600;color:var(--water);border:1px solid var(--water);border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}
+.fbk-link{justify-self:center;background:none;border:0;color:var(--copper);font:600 14px var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.survey{gap:14px}
+.survey fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.survey legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{position:relative;display:block}
+.opts.scale{display:grid;grid-template-columns:repeat(5,1fr)}
+.opts.scale .opt span{display:block;min-width:0}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:inline-block;min-width:44px;text-align:center;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14.5px;background:var(--surface);color:var(--ink)}
+.opt input:checked+span{background:var(--copper);border-color:var(--copper);color:#fff}
+.opt input:focus-visible+span{outline:2px solid var(--water);outline-offset:2px}
+.survey input[type=text],.survey textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font:15px var(--f-body);background:var(--surface);color:var(--ink)}
+.survey textarea{min-height:70px;resize:vertical}
+.scale-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.sv-status{margin:0;font-size:14px;min-height:20px}
+.sv-status.bad{color:var(--bad)}
+.thanks{text-align:center;display:grid;gap:8px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== game look (single theme) ===== */
+:root{--navy:#14233F;--sun:#FFC83A;--sun-dk:#D99A00;--drop:rgba(12,24,52,.38);
+  --bg:#1E57B0;--ink:#14233F;--muted:#51607A;--line:#D5DEEA;--copper:#E2611A;--water:#1C8DE0;--ok:#178A52;--bad:#D63B40;--sel-bg:#FFF1DC;color-scheme:light}
+body{background:#1E57B0 linear-gradient(180deg,#2B74D4 0%,#1E57B0 55%,#18428C 100%);min-height:100vh;box-sizing:border-box}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+.home,.app{animation:screenIn .35s ease-out}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.home{max-width:520px;margin:0 auto;display:grid;gap:16px}
+.home-top{display:flex;justify-content:flex-end}
+.logo{display:grid;justify-items:center;gap:4px;text-align:center}
+.logo-badge{width:88px;height:88px;filter:drop-shadow(0 5px 0 var(--drop));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.logo-title{font-size:46px;color:#fff;text-shadow:0 4px 0 var(--navy);letter-spacing:.01em}
+.logo-sub{margin:0;color:#E4EFFF;font-size:15px}
+.jobs-h{font-family:var(--f-display);font-size:19px;color:#fff;margin:4px 2px -6px}
+.jobs{display:grid;gap:14px}
+.job{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;text-align:start;background:#fff;border:2.5px solid var(--navy);border-radius:20px;padding:14px;box-shadow:0 5px 0 var(--drop);cursor:pointer;font-family:var(--f-body);color:var(--ink);transition:transform .1s,box-shadow .1s}
+button.job:active{transform:translateY(3px);box-shadow:0 2px 0 var(--drop)}
+.job-ic{width:56px;height:56px;border-radius:16px;background:var(--tc);display:grid;place-items:center;color:#fff;border:2px solid var(--navy)}
+.job-ic svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.job-txt{display:grid;gap:2px;min-width:0}
+.job-tag{font-size:12px;font-weight:600;color:var(--copper)}
+.job-title{font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.15}
+.job-msg{font-size:14px;color:var(--muted);line-height:1.35}
+.job-side{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.job-stars i{font-style:normal;font-size:24px;color:var(--line);-webkit-text-stroke:1px #B9C4D4}
+.job-stars i.on{color:var(--sun);-webkit-text-stroke:1px var(--sun-dk)}
+.job-go{background:var(--sun);color:var(--navy);font-weight:700;border-radius:12px;padding:8px 20px;box-shadow:0 3px 0 var(--sun-dk)}
+.job.locked{cursor:default;border-style:dashed;box-shadow:none;background:rgba(255,255,255,.82)}
+.coinchip{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:999px;padding:5px 12px 5px 8px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;vertical-align:middle}
+.coin{width:20px;height:20px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hud-btn{width:44px;height:44px;border-radius:14px;background:#fff;border:2.5px solid var(--navy);box-shadow:0 3px 0 var(--drop);display:grid;place-items:center;cursor:pointer;color:var(--navy)}
+.hud-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--drop)}
+.hud-btn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hud-stars{display:flex;gap:4px}
+.hud-stars svg{width:30px;height:30px;stroke:var(--navy);stroke-width:2.5;stroke-linejoin:round;transition:fill .3s}
+.star-on{fill:var(--sun)} .star-off{fill:rgba(255,255,255,.28)}
+.eyebrow{color:#FFE08A} h1{color:#fff;text-shadow:0 3px 0 var(--navy)}
+.beta{color:#fff;border-color:rgba(255,255,255,.7)}
+.toolbox h2,.note{color:#E4EFFF}
+.fbk-link{color:#fff}
+.seg{height:10px;border-radius:5px;background:rgba(255,255,255,.3)} .seg.done{background:var(--sun)} .seg.cur{background:#fff}
+.scene{border:3px solid var(--navy);border-radius:22px;box-shadow:0 6px 0 var(--drop)}
+.scene.quake{animation:shake .4s}
+.combo{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--sun);color:var(--navy);border:2.5px solid var(--navy);border-radius:999px;padding:4px 16px;font:700 18px var(--f-display);box-shadow:0 3px 0 var(--drop);white-space:nowrap;pointer-events:none}
+.combo.pop{animation:comboPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes comboPop{from{transform:translateX(-50%) scale(.3)}to{transform:translateX(-50%) scale(1)}}
+.float{direction:ltr;unicode-bidi:isolate;position:fixed;z-index:40;pointer-events:none;font:700 24px var(--f-display);color:var(--sun);text-shadow:0 2px 0 var(--navy),0 0 4px var(--navy);transform:translate(-50%,-50%);animation:floatUp .9s ease-out forwards}
+@keyframes floatUp{to{transform:translate(-50%,-260%);opacity:0}}
+.mentor{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}
+.avatar{width:56px;height:56px;border-radius:50%;background:#CFE6FF;border:2.5px solid var(--navy);box-shadow:0 3px 0 var(--drop);overflow:hidden}
+.avatar svg{display:block;width:100%;height:100%}
+.avatar .m-sad{display:none} .avatar.sad .m-sad{display:inline} .avatar.sad .m-happy{display:none}
+.avatar.sad{background:#FFD9D6}
+.avatar.hop{animation:hop .45s ease-out}
+@keyframes hop{30%{transform:translateY(-8px)}60%{transform:translateY(0)}80%{transform:translateY(-3px)}}
+.fb{position:relative;background:#fff;border:2.5px solid var(--navy);border-radius:16px;box-shadow:0 3px 0 var(--drop);color:var(--ink)}
+.fb::before{content:"";position:absolute;right:-8.5px;top:18px;width:12px;height:12px;background:inherit;border:solid var(--navy);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.fb.ok{background:#E2F6EA} .fb.bad{background:#FFE7E4}
+.bubble{padding:12px 14px;font-size:15px;line-height:1.45;min-height:0}
+.task{border:2.5px solid var(--navy);box-shadow:0 4px 0 var(--drop)}
+.tool{border:2.5px solid var(--navy);border-radius:16px;box-shadow:0 4px 0 var(--drop);font-weight:600;padding:8px 4px}
+.tool .ic{width:46px;height:46px;border-radius:14px;background:var(--tc);display:grid;place-items:center;color:#fff}
+.tool .ic svg{width:28px;height:28px}
+.tool:active{transform:translateY(2px);box-shadow:0 2px 0 var(--drop)}
+.tool[aria-pressed="true"]{background:var(--sel-bg);border-color:var(--copper);color:var(--ink);transform:translateY(-3px);box-shadow:0 7px 0 var(--drop)}
+.card,.gcard{border:3px solid var(--navy);box-shadow:0 8px 0 var(--drop)}
+.overlay .card,.gest .gcard{animation:cardIn .3s cubic-bezier(.3,1.4,.5,1)}
+@keyframes cardIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.primary{background:var(--sun);color:var(--navy);font-weight:700;box-shadow:0 4px 0 var(--sun-dk);transition:transform .08s,box-shadow .08s}
+.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sun-dk)}
+.outline{border:2.5px solid var(--navy);color:var(--navy);background:#fff;box-shadow:0 3px 0 var(--drop)}
+.outline:active{transform:translateY(2px);box-shadow:0 1px 0 var(--drop)}
+.stars svg{width:56px;height:56px;stroke:var(--navy);stroke-width:2;stroke-linejoin:round;overflow:visible;animation:starPop .5s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.25s + var(--i,0)*.25s)}
+.stars .star-off{fill:var(--line)}
+@keyframes starPop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+.reward{margin:0;text-align:center;font-weight:600;font-size:15px}
+.gmeter .fill{background:var(--copper)}
+
+/* ===== polish round ===== */
+.hud-left{display:flex;gap:8px}
+.hud-btn .mute{display:none} .hud-btn.off .mute{display:inline} .hud-btn.off .waves{display:none} .hud-btn.off{background:#E3E8F0}
+.stats .chip{border:2px solid var(--navy);font-weight:500}
+.hs.target .ring{stroke:var(--copper);stroke-width:4.5;stroke-dasharray:none;opacity:1;animation:pulse 1s ease-in-out infinite}
+.tool.suggest{border-color:var(--copper);box-shadow:0 0 0 4px var(--sun),0 4px 0 var(--drop)}
+.goal{font-size:21px}
+.hint{font-weight:500;color:var(--copper)}
+.shop-sub{margin:-8px 2px 0;color:#E4EFFF;font-size:14px}
+.shop{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;background:#fff;border:2.5px solid var(--navy);border-radius:18px;padding:12px;box-shadow:0 4px 0 var(--drop);color:var(--ink)}
+.item .job-ic{width:48px;height:48px;border-radius:14px}
+.item .job-ic svg{width:28px;height:28px}
+.item-name{font-family:var(--f-display);font-weight:600;font-size:18px}
+.buy{grid-column:1/-1;justify-self:end;display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:var(--navy);border:0;border-radius:12px;padding:8px 16px;font:700 14.5px var(--f-body);box-shadow:0 3px 0 var(--sun-dk);cursor:pointer;font-variant-numeric:tabular-nums}
+.buy:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sun-dk)}
+.buy:disabled{background:#E3E8F0;color:var(--muted);box-shadow:none;cursor:default}
+.buy.got{background:#E2F6EA;color:var(--ok)}
+.item.owned{border-color:var(--ok)}
+.tut-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tut-steps li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.tut-n{width:34px;height:34px;border-radius:50%;background:var(--sun);border:2.5px solid var(--navy);display:grid;place-items:center;font:700 17px var(--f-display);color:var(--navy)}
+.tut-steps b{display:block;font-size:16px;margin-bottom:2px}
+.tut-steps span{font-size:14.5px;line-height:1.45;color:var(--muted)}
+.tut-steps .tut-n{color:var(--navy)}
+#tut,#leave{z-index:28}
+
+/* ===== depth round ===== */
+.tools.many{grid-template-columns:repeat(4,1fr);gap:7px}
+.tools.many .tool{font-size:12.5px;padding:7px 2px 6px;border-radius:14px}
+.tools.many .tool .ic{width:40px;height:40px;border-radius:12px}
+.tools.many .tool .ic svg{width:25px;height:25px}
+#handle.wobble{animation:wob .9s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg)}65%{transform:rotate(7deg)}}
+.lampOn{fill:var(--bad)}
+</style>
+</head>
+<body>
+
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="home" id="home" dir="rtl">
+  <div class="home-top"><span class="coinchip" aria-label="מטבעות"><svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#FFC83A" stroke="#D99A00" stroke-width="2"/><circle cx="10" cy="10" r="4" fill="none" stroke="#D99A00" stroke-width="1.6"/></svg><b id="homeCoins">0</b></span></div>
+  <div class="logo">
+    <svg class="logo-badge" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#FFC83A" stroke="#14233F" stroke-width="3.5" stroke-linejoin="round"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></g></svg>
+    <h1 class="logo-title">תקן את זה</h1>
+    <p class="logo-sub">לומדים לתקן דברים בבית, קריאה אחרי קריאה</p>
+  </div>
+  <div class="mentor"><div class="avatar happy"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="34" r="18" fill="#F2C39B" stroke="#14233F" stroke-width="2"/><rect x="10" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><rect x="45" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><path d="M12 29a18 16 0 0 1 36 0z" fill="#F26B1D" stroke="#14233F" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="26" width="30" height="6" rx="3" fill="#C9500F" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><circle cx="37" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><path d="M28.5 38h3" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="1.8" fill="#14233F"/><circle cx="37" cy="38" r="1.8" fill="#14233F"/><path class="m-happy" d="M24 46q6 5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/><path class="m-sad" d="M24 49q6-5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="fb bubble">היי, אני מוטי! יש לנו קריאות פתוחות. בחר אחת ונצא לעבודה.</div></div>
+  <h2 class="jobs-h">קריאות שירות</h2>
+  <div class="jobs" id="homeLevels"></div>
+  <h2 class="jobs-h">חנות הכלים</h2>
+  <p class="shop-sub">מרוויחים מטבעות בקריאות, וקונים כלים שמקלים על העבודה.</p>
+  <div class="shop" id="shop"></div>
+  <button class="fbk-link" id="openSurveyHome" type="button">שיחקת? תן משוב קצר</button>
+</div>
+<div class="app" dir="rtl" id="game" hidden>
+  <div class="hud">
+    <div class="hud-left">
+      <button class="hud-btn" id="homeBtn" type="button" aria-label="חזרה לתפריט הראשי"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v9h4v-5h4v5h4v-9"/></svg></button>
+      <button class="hud-btn" id="helpBtn" type="button" aria-label="איך משחקים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 18v.5"/></svg></button>
+      <button class="hud-btn" id="sound" type="button" aria-pressed="true" aria-label="צליל"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+    </div>
+    <div class="hud-stars" id="hudStars"></div>
+    <span class="coinchip" aria-label="מטבעות"><svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#FFC83A" stroke="#D99A00" stroke-width="2"/><circle cx="10" cy="10" r="4" fill="none" stroke="#D99A00" stroke-width="1.6"/></svg><b id="hudCoins">0</b></span>
+  </div>
+  <header>
+    <div>
+      <p class="eyebrow"><span id="eyebrow"></span><span class="beta">גרסת ניסיון</span></p>
+      <h1 id="title"></h1>
+    </div>
+    <div class="stats">
+      <span class="chip"><span class="dot" id="c2dot"></span><span id="c2lbl"></span> <b id="c2val"></b></span>
+    </div>
+  </header>
+  <div class="progress" id="progress" aria-label="התקדמות"></div>
+  <div class="scene" id="sceneBox"><div id="sceneHolder"></div><div id="fxLayer"></div><div class="combo" id="combo" hidden></div></div>
+  <div class="mentor"><div class="avatar" id="avatar"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="34" r="18" fill="#F2C39B" stroke="#14233F" stroke-width="2"/><rect x="10" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><rect x="45" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><path d="M12 29a18 16 0 0 1 36 0z" fill="#F26B1D" stroke="#14233F" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="26" width="30" height="6" rx="3" fill="#C9500F" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><circle cx="37" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><path d="M28.5 38h3" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="1.8" fill="#14233F"/><circle cx="37" cy="38" r="1.8" fill="#14233F"/><path class="m-happy" d="M24 46q6 5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/><path class="m-sad" d="M24 49q6-5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="fb" id="fb" aria-live="polite"></div></div>
+  <section class="task">
+    <div class="task-top">
+      <span class="task-label" id="stepLabel"></span>
+      <button class="hint-btn" id="hintBtn" type="button">רמז</button>
+    </div>
+    <p class="goal" id="goal"></p>
+    <p class="hint" id="hint" hidden></p>
+  </section>
+  <section class="toolbox">
+    <h2>ארגז הכלים · גרור כלי אל החלק בתמונה</h2>
+    <div class="tools" id="tools"></div>
+  </section>
+  <p class="note" id="note" hidden></p>
+  <button class="fbk-link" id="openSurvey" type="button">סיימתי לשחק · תן משוב קצר</button>
+</div>
+
+<div class="overlay" id="tut" dir="rtl" hidden>
+  <div class="card tut" role="dialog" aria-labelledby="tutTitle">
+    <h2 id="tutTitle">איך משחקים?</h2>
+    <ol class="tut-steps">
+      <li><span class="tut-n">1</span><div><b>בחר כלי וגרור אותו לחלק</b><span>קרא את המשימה, ואז גרור כלי מהארגז אל החלק המתאים בתמונה. אפשר גם להקיש על הכלי ואז על החלק.</span></div></li>
+      <li><span class="tut-n">2</span><div><b>עבוד בידיים</b><span>בתקריב שנפתח, בצע את הפעולה באצבע: סובב בורג, גרור מפסק או החזק בודק. החץ מראה את הכיוון.</span></div></li>
+      <li><span class="tut-n">3</span><div><b>שמור על הכוכבים</b><span>טעויות ורמזים מורידים כוכבים. נתקעת? לחץ על ״רמז״, והכלי והחלק הנכונים יסומנו.</span></div></li>
+    </ol>
+    <div class="btns"><button class="primary" id="tutOk" type="button">הבנתי, מתחילים</button></div>
+  </div>
+</div>
+<div class="overlay" id="leave" dir="rtl" hidden>
+  <div class="card" role="dialog" aria-labelledby="leaveTitle">
+    <h2 id="leaveTitle">לצאת מהקריאה?</h2>
+    <p class="sub">ההתקדמות בשלב הזה תימחק. המטבעות שצברת נשמרים.</p>
+    <div class="btns"><button class="primary" id="leaveStay" type="button">להישאר ולסיים</button><button class="outline" id="leaveGo" type="button">לצאת לתפריט</button></div>
+  </div>
+</div>
+<div class="gest" id="gest" dir="rtl" hidden>
+  <div class="gcard" role="dialog" aria-labelledby="gTitle">
+    <p class="gtag" id="gTag">עבודת ידיים</p>
+    <p class="gtitle" id="gTitle"></p>
+    <p class="ginstr" id="gInstr"></p>
+    <div class="dialwrap"><svg id="dial" viewBox="0 0 200 200" aria-label="תקריב של החלק. גרור באצבע לביצוע הפעולה"></svg></div>
+    <div class="gmeterbox" id="gMeterBox" hidden>
+      <span id="gMeterLbl">מומנט הידוק · עצור באזור הירוק</span>
+      <div class="gmeter" dir="ltr"><div class="zone" id="gZone"></div><div class="fill" id="gFill"></div></div>
+    </div>
+    <p class="gstat" id="gStat"></p>
+    <p class="gmsg" id="gMsg" aria-live="polite"></p>
+    <button class="gcancel" id="gCancel" type="button">ביטול</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" dir="rtl" hidden>
+  <div class="card" role="dialog" aria-labelledby="endTitle">
+    <div class="stars" id="stars"></div>
+    <h2 id="endTitle"></h2>
+    <p class="sub" id="endSub"></p>
+    <p class="reward" id="endReward"></p>
+    <p class="fact" id="endFact"></p>
+    <h3>מה למדת</h3>
+    <ol id="lessons"></ol>
+    <div class="btns">
+      <button class="primary" id="next" type="button"></button>
+      <button class="outline" id="again" type="button">שחק שוב</button>
+      <button class="outline" id="endHome" type="button">לתפריט הראשי</button>
+      <button class="primary" id="endSurvey" type="button" hidden>תן משוב קצר (דקה)</button>
+      <button class="ghost" id="soon" type="button" disabled>שלב 4: האסלה שלא מפסיקה למלא · בקרוב</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="overlay" id="survey" style="z-index:29" dir="rtl" hidden>
+  <div class="card survey" role="dialog" aria-labelledby="svTitle">
+    <form id="svForm" name="survey-ui" novalidate>
+      <div id="svBody" style="display:grid;gap:16px">
+        <h2 id="svTitle">עזור לנו לשפר</h2>
+        <p class="sub">5 שאלות קצרות. התשובות עוזרות להחליט אם להפוך את זה לאפליקציה.</p>
+        <fieldset><legend>כמה נהנית מהמשחק?</legend>
+          <div class="opts scale">
+            <label class="opt"><input type="radio" name="fun" value="1" id="fun1"><span>1</span></label>
+            <label class="opt"><input type="radio" name="fun" value="2" id="fun2"><span>2</span></label>
+            <label class="opt"><input type="radio" name="fun" value="3" id="fun3"><span>3</span></label>
+            <label class="opt"><input type="radio" name="fun" value="4" id="fun4"><span>4</span></label>
+            <label class="opt"><input type="radio" name="fun" value="5" id="fun5"><span>5</span></label>
+          </div>
+          <div class="scale-lbl"><span>בכלל לא</span><span>מאוד</span></div>
+        </fieldset>
+        <fieldset><legend>היית מוריד אפליקציה כזו לטלפון?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="download" value="yes" id="dl1"><span>כן</span></label>
+            <label class="opt"><input type="radio" name="download" value="maybe" id="dl2"><span>אולי</span></label>
+            <label class="opt"><input type="radio" name="download" value="no" id="dl3"><span>לא</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>היית משלם 20 ₪ על חבילה של 10 תיקונים נוספים?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="pay" value="yes" id="pay1"><span>כן</span></label>
+            <label class="opt"><input type="radio" name="pay" value="maybe" id="pay2"><span>אולי</span></label>
+            <label class="opt"><input type="radio" name="pay" value="no" id="pay3"><span>לא</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend><label for="wish">מה הכי היית רוצה ללמוד לתקן?</label></legend>
+          <input type="text" name="wish" id="wish" maxlength="200" placeholder="למשל: אסלה שלא מפסיקה למלא">
+        </fieldset>
+        <fieldset><legend>גיל</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="age" value="u18" id="age0"><span>עד 17</span></label>
+            <label class="opt"><input type="radio" name="age" value="18-24" id="age1"><span dir="ltr">18–24</span></label>
+            <label class="opt"><input type="radio" name="age" value="25-34" id="age2"><span dir="ltr">25–34</span></label>
+            <label class="opt"><input type="radio" name="age" value="35-49" id="age3"><span dir="ltr">35–49</span></label>
+            <label class="opt"><input type="radio" name="age" value="50+" id="age4"><span dir="ltr">50+</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend><label for="comment">עוד משהו? מה היה מבלבל או מה חסר</label></legend>
+          <textarea name="comment" id="comment" maxlength="1000"></textarea>
+        </fieldset>
+        <fieldset><legend><label for="tname">שם (לא חובה)</label></legend>
+          <input type="text" name="tname" id="tname" maxlength="60">
+        </fieldset>
+        <p hidden><label>Leave empty <input name="bot-field" id="botf"></label></p>
+        <p class="sv-status" id="svStatus" aria-live="polite"></p>
+        <div class="btns">
+          <button class="primary" id="svSend" type="submit">שלח משוב</button>
+          <button class="outline" id="svClose" type="button">חזרה למשחק</button>
+        </div>
+      </div>
+      <div class="thanks" id="svThanks" hidden>
+        <h2>תודה רבה!</h2>
+        <p class="sub">המשוב התקבל. אם יש לך עוד חבר שאוהב לתקן דברים, שלח לו את הקישור.</p>
+        <div class="btns"><button class="outline" id="svDone" type="button">חזרה למשחק</button></div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<form name="playtest" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="trigger"><input name="session"><input name="device"><input name="tname">
+  <input name="levels_done"><input name="furthest">
+  <input name="faucet_stars"><input name="faucet_mistakes"><input name="faucet_hints"><input name="faucet_secs">
+  <input name="socket_stars"><input name="socket_mistakes"><input name="socket_hints"><input name="socket_secs">
+  <input name="shelf_stars"><input name="shelf_mistakes"><input name="shelf_hints"><input name="shelf_secs">
+  <input name="fun"><input name="download"><input name="pay"><input name="wish"><input name="age">
+  <textarea name="comment"></textarea><input name="bot-field">
+</form>
+
+<!-- LEVEL 1: faucet -->
+<template id="lv1">
+<svg id="scene" viewBox="0 0 360 300" role="img" aria-label="כיור עם ברז מטפטף, ארון מתחת עם ברז ניל">
+  <defs>
+    <pattern id="tiles" width="30" height="30" patternUnits="userSpaceOnUse">
+      <rect class="tile-bg" width="30" height="30"/><path class="tile-line" d="M30 0V30M0 30H30" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="gChromeX" x1="0" x2="1"><stop offset="0" class="s-chrome-dk"/><stop offset=".35" class="s-chrome-hi"/><stop offset=".7" class="s-chrome"/><stop offset="1" class="s-chrome-dk"/></linearGradient>
+    <linearGradient id="gChromeY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-chrome-hi"/><stop offset=".6" class="s-chrome"/><stop offset="1" class="s-chrome-dk"/></linearGradient>
+    <linearGradient id="gBowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-ceramic"/><stop offset="1" class="s-ceramic-in"/></linearGradient>
+    <radialGradient id="gLight1" cx=".2" cy="0" r=".9"><stop offset="0" class="s-light" stop-opacity=".35"/><stop offset="1" class="s-light" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="360" height="170" fill="url(#tiles)"/>
+  <rect class="cabinet" x="0" y="178" width="360" height="122"/>
+  <rect class="cab-in" x="28" y="188" width="304" height="112" rx="4"/>
+  <path class="copper-s" d="M290 178V300" stroke-width="8"/>
+  <path class="pvc-s" d="M180 178V244Q180 266 200 266Q220 266 220 246V236H332" stroke-width="12" stroke-linecap="round"/>
+  <rect x="279" y="229" width="22" height="22" rx="4" fill="url(#gChromeX)"/>
+  <g id="valveH"><rect class="waterf" x="266" y="236" width="48" height="8" rx="4"/><circle class="chrome-hi" cx="290" cy="240" r="4"/></g>
+  <rect class="counter" x="0" y="164" width="360" height="14"/>
+  <rect class="counter-edge" x="0" y="175" width="360" height="3"/>
+  <ellipse class="shadowf" cx="180" cy="166" rx="78" ry="3.5"/>
+  <rect class="tray" x="16" y="156" width="80" height="8" rx="3"/>
+  <g id="trayHandle" class="gone"><rect class="chrome-hi" x="22" y="148" width="36" height="8" rx="4"/><circle class="chrome" cx="40" cy="152" r="6"/><circle class="waterf" cx="40" cy="152" r="2.5"/></g>
+  <g id="trayStem" class="gone"><rect x="70" y="132" width="12" height="18" rx="2" fill="url(#gChromeX)"/><rect class="chrome-dk" x="68" y="136" width="16" height="3"/><rect id="washer" class="washer-old" x="67" y="150" width="18" height="5" rx="2"/></g>
+  <path d="M106 122Q110 166 180 166Q250 166 254 122Z" fill="url(#gBowl)"/>
+  <ellipse class="ceramic-in" cx="180" cy="122" rx="74" ry="10"/>
+  <ellipse id="drain" class="drain" cx="180" cy="124" rx="10" ry="3.5"/>
+  <ellipse class="shadowf" cx="290" cy="166" rx="16" ry="2.5"/>
+  <rect x="277" y="156" width="26" height="10" rx="3" fill="url(#gChromeX)"/>
+  <rect x="283" y="82" width="14" height="76" rx="3" fill="url(#gChromeX)"/>
+  <path d="M290 90H202Q194 90 194 98V100" stroke="url(#gChromeY)" fill="none" stroke-width="10" stroke-linecap="round"/>
+  <g id="stem"><rect x="284" y="66" width="12" height="18" rx="2" fill="url(#gChromeX)"/><rect class="chrome-dk" x="282" y="70" width="16" height="3"/></g>
+  <g id="handle"><rect x="262" y="57" width="44" height="9" rx="4.5" fill="url(#gChromeY)"/><circle cx="290" cy="62" r="8" fill="url(#gChromeX)"/><circle class="waterf" cx="290" cy="62" r="3"/></g>
+  <circle id="drop" class="drop waterf" cx="194" cy="106" r="3.2"/>
+  <circle id="drop2" class="drop waterf" cx="301" cy="86" r="3"/>
+  <rect width="360" height="300" fill="url(#gLight1)" pointer-events="none"/>
+  <g id="spray" class="burst water-s" stroke-width="3" stroke-linecap="round"><path d="M290 52V34M276 56L264 42M304 56L316 42M270 66H252M310 66H328M280 46L274 30M300 46L306 30"/></g>
+  <g id="shine" class="glow water-s" stroke-width="2" stroke-linecap="round"><path d="M194 112V122M184 114L178 120M204 114L210 120"/></g>
+  <g class="hs" data-t="top" data-x="290" data-y="66" role="button" tabindex="0" aria-label="ראש הברז">
+    <circle class="hit" cx="290" cy="66" r="28"/><circle class="ring" cx="290" cy="66" r="26"/><text class="lbl" x="290" y="30" text-anchor="middle">ראש הברז</text></g>
+  <g class="hs" data-t="drain" data-x="180" data-y="124" role="button" tabindex="0" aria-label="חור הניקוז">
+    <circle class="hit" cx="180" cy="126" r="22"/><circle class="ring" cx="180" cy="126" r="18"/><text class="lbl" x="180" y="154" text-anchor="middle">ניקוז</text></g>
+  <g class="hs" data-t="tray" data-x="56" data-y="146" role="button" tabindex="0" aria-label="מגש החלקים">
+    <circle class="hit" cx="56" cy="146" r="32"/><circle class="ring" cx="56" cy="146" r="30"/><text class="lbl" x="56" y="108" text-anchor="middle">מגש חלקים</text></g>
+  <g class="hs" data-t="valve" data-x="290" data-y="240" role="button" tabindex="0" aria-label="ברז הניל">
+    <circle class="hit" cx="290" cy="240" r="30"/><circle class="ring" cx="290" cy="240" r="28"/><text class="lbl" x="290" y="284" text-anchor="middle">ברז ניל</text></g>
+</svg>
+</template>
+
+<!-- LEVEL 2: loose socket -->
+<template id="lv2">
+<svg id="scene" viewBox="0 0 360 300" role="img" aria-label="קיר בסלון עם שקע רופף ומוחשך, לוח חשמל ותנור מנותק">
+  <defs>
+    <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-wall-top"/><stop offset="1" class="s-wall-bot"/></linearGradient>
+    <linearGradient id="gPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s-plate"/><stop offset="1" class="s-plate-in"/></linearGradient>
+    <radialGradient id="gScorch"><stop offset="0" class="s-scorch" stop-opacity=".75"/><stop offset="1" class="s-scorch" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gBeam"><stop offset="0" class="s-beam" stop-opacity=".85"/><stop offset="1" class="s-beam" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gChromeX2" x1="0" x2="1"><stop offset="0" class="s-chrome-dk"/><stop offset=".4" class="s-chrome-hi"/><stop offset="1" class="s-chrome"/></linearGradient>
+    <radialGradient id="gLight2" cx=".1" cy="0" r="1"><stop offset="0" class="s-light" stop-opacity=".3"/><stop offset="1" class="s-light" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="360" height="260" fill="url(#gWall)"/>
+  <rect class="floor" x="0" y="258" width="360" height="42"/>
+  <path class="floor-line" stroke-width="1" d="M0 272H360M0 286H360M60 258V272M200 258V272M130 272V286M280 272V286M40 286V300M240 286V300"/>
+  <rect class="base" x="0" y="250" width="360" height="9"/>
+  <rect class="shadowf" x="236" y="36" width="110" height="130" rx="7"/>
+  <rect class="panel" x="232" y="32" width="110" height="130" rx="6"/>
+  <rect class="breaker" x="240" y="40" width="94" height="10" rx="2"/>
+  <rect class="panel-in" x="238" y="56" width="98" height="64" rx="3"/>
+  <rect class="breaker" x="242" y="62" width="22" height="50" rx="2"/><rect class="toggle" x="249" y="68" width="8" height="12" rx="1.5"/><circle class="test-btn" cx="253" cy="100" r="3"/>
+  <rect class="breaker" x="268" y="62" width="12" height="50" rx="2"/><rect class="toggle" x="271" y="68" width="6" height="12" rx="1.5"/>
+  <rect class="breaker" x="281" y="62" width="12" height="50" rx="2"/><rect class="toggle" x="284" y="68" width="6" height="12" rx="1.5"/>
+  <rect class="breaker" x="294" y="62" width="12" height="50" rx="2"/><rect id="brkT" class="toggle" x="297" y="68" width="6" height="12" rx="1.5"/>
+  <rect class="breaker" x="307" y="62" width="12" height="50" rx="2"/><rect class="toggle" x="310" y="68" width="6" height="12" rx="1.5"/>
+  <rect class="breaker" x="320" y="62" width="12" height="50" rx="2"/><rect class="toggle" x="323" y="68" width="6" height="12" rx="1.5"/>
+  <rect class="tape" x="242" y="124" width="22" height="5" rx="1"/><rect class="tape" x="268" y="124" width="12" height="5" rx="1"/><rect class="tape" x="281" y="124" width="12" height="5" rx="1"/><rect class="tape" x="294" y="124" width="12" height="5" rx="1"/><rect class="tape" x="307" y="124" width="12" height="5" rx="1"/><rect class="tape" x="320" y="124" width="12" height="5" rx="1"/>
+  <ellipse class="shadowf" cx="56" cy="254" rx="34" ry="3"/>
+  <rect class="heater" x="26" y="198" width="10" height="52" rx="5"/><rect class="heater" x="38" y="196" width="10" height="54" rx="5"/><rect class="heater" x="50" y="196" width="10" height="54" rx="5"/><rect class="heater" x="62" y="196" width="10" height="54" rx="5"/><rect class="heater" x="74" y="198" width="10" height="52" rx="5"/>
+  <path class="cord" d="M80 240C110 256 150 258 176 250"/>
+  <rect class="heater" x="174" y="244" width="13" height="10" rx="2"/>
+  <ellipse cx="152" cy="132" rx="26" ry="16" fill="url(#gScorch)"/>
+  <rect id="wallbox" class="wallbox gone" x="106" y="130" width="58" height="58" rx="4"/>
+  <g id="mechIn" class="gone"><rect class="mech" x="112" y="136" width="46" height="46" rx="4"/><circle class="screw" cx="135" cy="140" r="2.5"/><circle class="screw" cx="135" cy="178" r="2.5"/><circle class="hole" cx="135" cy="152" r="3"/><circle class="hole" cx="128" cy="166" r="3"/><circle class="hole" cx="142" cy="166" r="3"/></g>
+  <g id="mechOut" class="gone">
+    <path class="wire w-brown" d="M126 186C118 200 118 210 122 218"/>
+    <path class="wire w-blue" d="M135 186C135 200 135 210 135 218"/>
+    <path class="wire w-green" d="M144 186C152 200 152 210 148 218"/>
+    <path class="wire w-yellow" stroke-dasharray="4 4" d="M144 186C152 200 152 210 148 218"/>
+    <rect class="mech" x="108" y="220" width="54" height="30" rx="4"/>
+    <circle id="term1" class="screw term" cx="122" cy="228" r="3"/><circle class="screw" cx="135" cy="228" r="3"/><circle class="screw" cx="148" cy="228" r="3"/>
+    <rect id="burnt" class="burnt" x="119" y="212" width="6" height="9" rx="1"/>
+    <rect id="copperEnd" class="copperend gone" x="119.5" y="213" width="5" height="8" rx="1"/>
+    <circle id="mark" class="mark gone" cx="122" cy="217" r="11"/>
+    <circle id="beam" class="glow" cx="122" cy="217" r="28" fill="url(#gBeam)"/>
+  </g>
+  <g id="plate" class="loose">
+    <rect class="shadowf" x="101" y="126" width="74" height="74" rx="10"/>
+    <rect class="plate-edge" x="98" y="122" width="74" height="74" rx="10" fill="url(#gPlate)"/>
+    <circle class="plate-in" cx="135" cy="159" r="25"/>
+    <circle class="hole" cx="135" cy="149" r="3.6"/><circle class="hole" cx="126.5" cy="166" r="3.6"/><circle class="hole" cx="143.5" cy="166" r="3.6"/>
+    <circle cx="135" cy="189" r="2.6" fill="url(#gChromeX2)"/>
+  </g>
+  <rect width="360" height="300" fill="url(#gLight2)" pointer-events="none"/>
+  <g id="spark" class="burst spark-s"><path d="M108 138l9 7-7 4 11 6M162 138l-9 7 7 4-11 6M135 118l-4 9 7 2-5 10M112 178l10-3-2 7 9-2"/></g>
+  <circle id="okRing" class="glow okring" cx="135" cy="159" r="46"/>
+  <g class="hs" data-t="panel" data-x="288" data-y="88" role="button" tabindex="0" aria-label="לוח החשמל">
+    <circle class="hit" cx="288" cy="92" r="46"/><circle class="ring" cx="288" cy="92" r="44"/><text class="lbl" x="288" y="178" text-anchor="middle">לוח חשמל</text></g>
+  <g class="hs" data-t="socket" data-x="135" data-y="159" role="button" tabindex="0" aria-label="השקע">
+    <circle class="hit" cx="135" cy="159" r="40"/><circle class="ring" cx="135" cy="159" r="38"/><text class="lbl" x="135" y="112" text-anchor="middle">שקע</text></g>
+  <g class="hs gone" id="hsWires" data-t="wires" data-x="135" data-y="222" role="button" tabindex="0" aria-label="החוטים">
+    <circle class="hit" cx="135" cy="222" r="32"/><circle class="ring" cx="135" cy="222" r="30"/><text class="lbl" x="196" y="226" text-anchor="middle">חוטים</text></g>
+</svg>
+</template>
+
+<!-- LEVEL 3: shelf -->
+<template id="lv3">
+<svg id="scene" viewBox="0 0 360 300" role="img" aria-label="קיר בחדר, מדף וערימת ספרים על הרצפה">
+  <defs>
+    <linearGradient id="gWall3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-wall-top"/><stop offset="1" class="s-wall-bot"/></linearGradient>
+    <radialGradient id="gLight3" cx=".85" cy="0" r="1"><stop offset="0" class="s-light" stop-opacity=".35"/><stop offset="1" class="s-light" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="360" height="260" fill="url(#gWall3)"/>
+  <rect class="floor" x="0" y="258" width="360" height="42"/>
+  <path class="floor-line" stroke-width="1" d="M0 272H360M0 286H360M70 258V272M210 258V272M140 272V286M290 272V286"/>
+  <rect class="base" x="0" y="250" width="360" height="9"/>
+  <rect class="plate-edge" x="252" y="188" width="30" height="30" rx="5" fill="var(--plate)"/><circle class="hole" cx="262" cy="203" r="2"/><circle class="hole" cx="272" cy="203" r="2"/>
+  <rect x="262" y="40" width="64" height="48" rx="3" fill="var(--plate)" stroke="var(--cabinet)" stroke-width="3"/><path d="M268 80l14-18 10 10 8-8 20 16z" fill="var(--wire-green)" opacity=".7"/><circle cx="312" cy="52" r="5" fill="var(--spark)"/>
+  <path id="pipeLine" class="gone" d="M267 0V188" stroke="var(--bad)" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+  <text id="pipeLbl" class="lbl gone" x="267" y="150" text-anchor="middle">צינור</text>
+  <g id="mk1" class="gone"><path d="M105 115l10 10M115 115l-10 10" stroke="var(--ink)" stroke-width="2"/></g>
+  <g id="mk2" class="gone"><path d="M185 115l10 10M195 115l-10 10" stroke="var(--ink)" stroke-width="2"/></g>
+  <g id="holes" class="gone"><circle class="hole" cx="110" cy="120" r="4"/><circle class="hole" cx="190" cy="120" r="4"/></g>
+  <g id="dowels" class="gone"><circle cx="110" cy="120" r="4.5" fill="var(--copper)"/><circle cx="190" cy="120" r="4.5" fill="var(--copper)"/></g>
+  <g id="brk" class="gone" fill="var(--chrome)" stroke="var(--chrome-dk)" stroke-width="1"><path d="M105 112h10v30h-4v-22h-6zM105 112h26v5h-26z"/><path d="M185 112h10v30h-4v-22h-6zM185 112h26v5h-26z"/></g>
+  <g id="shelfUp" class="gone"><rect class="shadowf" x="86" y="112" width="140" height="6"/><rect x="84" y="104" width="140" height="9" rx="2" fill="var(--tray)" stroke="var(--floor-line)"/></g>
+  <g id="booksUp" class="gone"><rect x="100" y="76" width="12" height="28" fill="var(--wire-blue)"/><rect x="113" y="70" width="10" height="34" fill="var(--bad)"/><rect x="124" y="80" width="14" height="24" fill="var(--wire-green)"/><rect x="139" y="74" width="9" height="30" fill="var(--spark)"/><rect x="176" y="86" width="22" height="18" rx="9" fill="var(--copper)"/><path d="M187 86c-6-12 2-20 0-26M187 86c6-10 0-16 6-22" stroke="var(--wire-green)" stroke-width="2.5" fill="none"/></g>
+  <g id="boardFloor"><ellipse class="shadowf" cx="318" cy="256" rx="26" ry="3"/><rect x="300" y="112" width="10" height="142" rx="2" fill="var(--tray)" stroke="var(--floor-line)" transform="rotate(8 305 254)"/></g>
+  <g id="booksFloor"><ellipse class="shadowf" cx="52" cy="256" rx="34" ry="3"/><rect x="24" y="244" width="52" height="10" fill="var(--wire-blue)"/><rect x="28" y="234" width="46" height="10" fill="var(--bad)"/><rect x="26" y="224" width="50" height="10" fill="var(--wire-green)"/><rect x="32" y="214" width="40" height="10" fill="var(--spark)"/></g>
+  <rect width="360" height="300" fill="url(#gLight3)" pointer-events="none"/>
+  <circle id="okRing3" class="glow okring" cx="154" cy="104" r="78"/>
+  <g class="hs" data-t="wall" data-x="150" data-y="120" role="button" tabindex="0" aria-label="הקיר, מקום המדף">
+    <circle class="hit" cx="150" cy="120" r="56"/><circle class="ring" cx="150" cy="120" r="54"/><text class="lbl" x="150" y="190" text-anchor="middle">מקום המדף</text></g>
+  <g class="hs" data-t="board" data-x="306" data-y="186" role="button" tabindex="0" aria-label="המדף">
+    <circle class="hit" cx="306" cy="186" r="34"/><circle class="ring" cx="306" cy="186" r="32"/><text class="lbl" x="318" y="140" text-anchor="middle">המדף</text></g>
+  <g class="hs" data-t="books" data-x="52" data-y="234" role="button" tabindex="0" aria-label="הספרים">
+    <circle class="hit" cx="52" cy="234" r="34"/><circle class="ring" cx="52" cy="234" r="32"/><text class="lbl" x="52" y="194" text-anchor="middle">ספרים</text></g>
+</svg>
+</template>
+
+<script>
+(function(){
+const ICONS={
+  hand:'<path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.6-2.2L4.2 15.3a1.6 1.6 0 0 1 2.5-2L7 14"/>',
+  screwdriver:'<path d="M15 3l6 6-2.5 2.5-6-6zM13.5 8.5L5 17l-1.5 3.5L7 19l8.5-8.5"/>',
+  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  plug:'<circle cx="12" cy="16" r="5"/><path d="M12 11V8M12 6V4" stroke-dasharray="1.5 2"/><circle cx="12" cy="3" r="1"/>',
+  washer:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
+  hammer:'<path d="M14 11l-8.4 8.4a1.6 1.6 0 0 1-2.3-2.3L11.7 8.7M9 6l3-3 5 2 3 3-1.5 1.5L17 8l-2 2-3-3z"/>',
+  tester:'<path d="M4 20l2.5-2.5M6.5 17.5l9.5-9.5 3 3-9.5 9.5zM16 8l2.5-2.5 3 3L19 11"/><path d="M8.5 4L7 7h3L8.5 10"/>',
+  flashlight:'<path d="M9 3h6v4l-1.5 3v10.5a1.5 1.5 0 0 1-3 0V10L9 7zM9 7h6"/><path d="M5 4l1.5 1.2M19 4l-1.5 1.2"/>',
+  stripper:'<path d="M8 3l3.2 8M16 3l-3.2 8M11.2 11l-3.7 10M12.8 11l3.7 10"/><circle cx="12" cy="11" r="1.4"/><path d="M9.6 6.5h4.8"/>',
+  knife:'<path d="M13 4c4 0 7 3 7 3l-9 9-3-3zM8 13l-5 5 2 2 5-5"/>'
+};
+const TOOLNAMES={hand:'יד',screwdriver:'מברג',wrench:'מפתח שוודי',plug:'פקק',washer:'אטם חדש',hammer:'פטיש',tester:'בודק מתח',flashlight:'פנס',stripper:'מקלף חוטים',knife:'סכין'};
+const $=id=>document.getElementById(id);
+const cls=(id,c,on)=>{const e=$(id);if(e)e.classList.toggle(c,!!on);};
+function replay(id,c){const el=$(id);if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
+
+const LEVELS=[
+{key:'faucet',short:'ברז מטפטף',eyebrow:'שלב 1 · אינסטלציה',title:'הברז המטפטף',tpl:'lv1',
+ tools:['hand','screwdriver','wrench','plug','washer','oring','cartridge','hammer'],
+ names:{top:'ראש הברז',drain:'הניקוז',tray:'מגש החלקים',valve:'ברז הניל'},
+ intro:'הברז מטפטף כבר שבוע. גרור כלי מהארגז אל החלק הנכון בתמונה. אפשר גם להקיש על כלי ואז על החלק.',
+ fact:'ברז שמטפטף טיפה בשנייה מבזבז אלפי ליטרים בשנה. החלפת אטם עולה כמה שקלים.',
+ doneFx:'shine',
+ steps:[
+ {tool:'hand',target:'valve',goal:'סגור את אספקת המים לכיור',hint:'יד ← ברז הניל בארון שמתחת לכיור',ok:'ברז הניל סגור. עכשיו אפשר לעבוד בלי הצפה.',lesson:'סוגרים קודם את ברז הניל שמתחת לכיור.',
+  g:{type:'rotate',part:'valve',dir:'cw',turns:.25}},
+ {tool:'hand',target:'top',goal:'פתח את הברז כדי לרוקן את המים שנשארו בצנרת',hint:'יד ← פתח את ידית הברז',ok:'יצאו עוד כמה טיפות ונגמר. אין יותר לחץ בצנרת.',lesson:'פותחים את הברז אחרי הסגירה כדי לרוקן את הלחץ.'},
+ {tool:'plug',target:'drain',goal:'סתום את הניקוז, שברגים לא ייפלו פנימה',hint:'פקק ← חור הניקוז',ok:'הניקוז סגור. בורג שייפול לא ייעלם בסיפון.',lesson:'סוגרים את הניקוז לפני פירוק, כדי לא לאבד ברגים.'},
+ {tool:'screwdriver',target:'top',goal:'הורד את ידית הברז',hint:'מברג ← ראש הברז',ok:'הידית ירדה ומחכה במגש החלקים.',lesson:'הידית מחוברת בבורג, לרוב מתחת לכיסוי קטן.',
+  g:{type:'rotate',part:'screw',dir:'ccw',turns:2}},
+ {tool:'wrench',target:'top',goal:'שחרר את המנגנון של הברז',hint:'מפתח שוודי ← ראש הברז',ok:'המנגנון בחוץ. בתחתית שלו רואים אטם גומי שחוק.',lesson:'משחררים את המנגנון עם מפתח שוודי, נגד כיוון השעון.',
+  g:{type:'rotate',part:'nut',dir:'ccw',turns:1.5}},
+ {tool:'washer',target:'tray',goal:'החלף את האטם השחוק באטם חדש',hint:'אטם חדש ← המנגנון שבמגש',ok:'אטם חדש במקום. זו הסיבה הנפוצה ביותר לטפטוף.',lesson:'ברוב המקרים הטפטוף נגרם מאטם גומי שחוק.'},
+ {tool:'wrench',target:'top',goal:'החזר את המנגנון למקומו',hint:'מפתח שוודי ← ראש הברז',ok:'המנגנון מוברג. מהדקים עד שהוא יושב, לא בכוח.',lesson:'לא מהדקים בכוח, זה הורס את האטם וההברגה.',
+  g:{type:'rotate',part:'nut',dir:'cw',turns:1.5,torque:true}},
+ {tool:'screwdriver',target:'top',goal:'הרכב את הידית בחזרה',hint:'מברג ← ראש הברז',ok:'הידית במקום.',lesson:'מרכיבים בסדר הפוך לפירוק.',
+  g:{type:'rotate',part:'screw',dir:'cw',turns:2,torque:true}},
+ {tool:'hand',target:'valve',goal:'החזר את המים ובדוק שהתיקון עבד',hint:'יד ← ברז הניל',ok:'המים חזרו, והטפטוף נעלם. תיקנת!',lesson:'פותחים את ברז הניל לאט ובודקים שאין דליפה.',
+  g:{type:'rotate',part:'valve',dir:'ccw',turns:.25}}],
+ fresh:()=>({drops:0,valveClosed:false,faucetOpen:false,plugged:false,handleOff:false,stemOff:false,washerNew:false}),
+ apply(i,S){
+  if(i===0)S.valveClosed=true;
+  if(i===1){S.faucetOpen=true;dropOnce();setTimeout(dropOnce,500);}
+  if(i===2)S.plugged=true;
+  if(i===3)S.handleOff=true;
+  if(i===4)S.stemOff=true;
+  if(i===5)S.washerNew=true;
+  if(i===6)S.stemOff=false;
+  if(i===7)S.handleOff=false;
+  if(i===8)S.valveClosed=false;
+ },
+ view(S){
+  cls('valveH','closed',S.valveClosed);cls('handle','open',S.faucetOpen);
+  cls('handle','gone',S.handleOff);cls('stem','gone',S.stemOff);
+  cls('trayHandle','gone',!S.handleOff);cls('trayStem','gone',!S.stemOff);
+  const w=$('washer');if(w)w.setAttribute('class',S.washerNew?'washer-new':'washer-old');
+  cls('drain','plugged',S.plugged);
+ },
+ special(tool,t,S,i){
+  if(tool==='hammer')return{msg:'פטיש על ברז? ככה מגיעים לאינסטלטור בשתיים בלילה.'};
+  if(!S.valveClosed&&t==='top'&&(tool==='wrench'||tool==='screwdriver'))
+   return{msg:'המים עדיין פתוחים! פירוק עכשיו יהפוך את המטבח למזרקה. מתחילים תמיד בסגירת המים.',fx:tool==='wrench'?'spray':null};
+  if(S.valveClosed&&t==='valve'&&tool==='hand'&&i>0&&i<8)
+   return{msg:'לא פותחים את המים באמצע הפירוק! קודם מרכיבים הכל בחזרה.',fx:S.stemOff?'spray':null};
+  return null;
+ },
+ chip:S=>({label:'תלונה',value:(FAULTS[S.fault]||FAULTS.washer).complaint,color:'var(--water)'}),
+ tick(S){if(!S.valveClosed&&!S.washerNew){dropOnce();S.drops++;return true;}return false;},
+ endStat:S=>' · '+(S.drops===0?'בלי טיפה מבוזבזת':(S.drops===1?'טיפה אחת בוזבזה':S.drops+' טיפות בוזבזו'))
+},
+{key:'socket',short:'שקע רופף',eyebrow:'שלב 2 · חשמל',title:'השקע הרופף',tpl:'lv2',
+ tools:['hand','screwdriver','tester','flashlight','stripper','knife'],
+ names:{panel:'לוח החשמל',socket:'השקע',wires:'החוטים'},
+ intro:'השקע בסלון מתנדנד, ויש סביבו סימן שחור. ניתקנו ממנו את התנור. עכשיו מוצאים את הבעיה.',
+ note:'המשחק נועד להכיר את התהליך ואת כללי הבטיחות. בישראל עבודות חשמל בבית מבוצעות לרוב בידי חשמלאי מוסמך.',
+ fact:'חיבור רופף שמתחמם עלול לגרום לשריפה. בישראל עבודות חשמל בבית מבוצעות לרוב בידי חשמלאי מוסמך, אבל כדאי לדעת לזהות סימני אזהרה.',
+ doneFx:'okRing',
+ steps:[
+ {tool:'hand',target:'panel',goal:'נתק את החשמל לשקע',hint:'יד ← המפסק של הסלון בלוח החשמל',ok:'המפסק של שקעי הסלון למטה.',lesson:'לפני כל עבודה בחשמל מורידים את המפסק בלוח.',
+  g:{type:'swipe',part:'breaker',axis:'y',sign:1,dist:52}},
+ {tool:'tester',target:'socket',goal:'ודא שבאמת אין חשמל בשקע',hint:'בודק מתח ← השקע',ok:'הבודק לא נדלק. אין מתח בשקע, אפשר להתחיל.',lesson:'תמיד בודקים עם בודק מתח. מפסקים בלוח לא תמיד מסומנים נכון.',
+  g:{type:'hold',part:'tester',ms:1400}},
+ {tool:'screwdriver',target:'socket',goal:'פרק את המסגרת ואת ברגי המנגנון',hint:'מברג ← השקע',ok:'המסגרת ירדה והברגים משוחררים.',lesson:'המסגרת והמנגנון מחוברים בברגים קטנים.',
+  g:{type:'rotate',part:'screw',dir:'ccw',turns:1.5}},
+ {tool:'hand',target:'socket',goal:'שלוף בעדינות את המנגנון מהקיר',hint:'יד ← השקע',ok:'המנגנון בחוץ והחוטים גלויים. שולפים בעדינות, בלי למשוך בחוטים.',lesson:'שולפים את המנגנון בעדינות ולא מושכים בחוטים.'},
+ {tool:'flashlight',target:'wires',goal:'האר על החוטים ומצא מה לא תקין',hint:'פנס ← החוטים',ok:'נמצא: החוט החום (פאזה) רופף בהדק, והקצה שלו השחיר מחום.',lesson:'חום וסימנים שחורים בשקע מעידים לרוב על חוט רופף.'},
+ {tool:'stripper',target:'wires',goal:'הסר את הקצה השרוף וקלף קצה חוט נקי',hint:'מקלף חוטים ← החוטים',ok:'חתכת את הקצה השרוף וקילפת כסנטימטר של נחושת נקייה.',lesson:'קצה שרוף חותכים, ומקלפים מחדש עם מקלף ולא עם סכין.',
+  g:{type:'swipe',part:'wire',axis:'x',sign:-1,dist:70}},
+ {tool:'screwdriver',target:'wires',goal:'חבר את החוט בחוזקה להדק',hint:'מברג ← החוטים',ok:'החוט מהודק. משיכה קלה מוודאת שהוא לא זז.',lesson:'אחרי ההידוק מושכים קלות בחוט ובודקים שהוא תפוס.',
+  g:{type:'rotate',part:'screw',dir:'cw',turns:1.5,torque:true}},
+ {tool:'screwdriver',target:'socket',goal:'החזר את המנגנון והמסגרת',hint:'מברג ← השקע',ok:'השקע יושב יציב בקיר, בלי שום תזוזה.',lesson:'מרכיבים בסדר הפוך ומוודאים שהשקע לא זז.',
+  g:{type:'rotate',part:'screw',dir:'cw',turns:1.5,torque:true}},
+ {tool:'hand',target:'panel',goal:'החזר את החשמל',hint:'יד ← המפסק בלוח',ok:'החשמל חזר, השקע יציב ועובד. תיקנת!',lesson:'מחזירים חשמל רק אחרי שהכל סגור ומורכב.',
+  g:{type:'swipe',part:'breaker',axis:'y',sign:-1,dist:52}}],
+ fresh:()=>({powerOff:false,tested:false,coverOff:false,pulled:false,inspected:false,stripped:false,tightened:false,fixed:false}),
+ apply(i,S){
+  if(i===0)S.powerOff=true;
+  if(i===1)S.tested=true;
+  if(i===2)S.coverOff=true;
+  if(i===3)S.pulled=true;
+  if(i===4){S.inspected=true;setTimeout(()=>replay('beam','on'),50);}
+  if(i===5)S.stripped=true;
+  if(i===6)S.tightened=true;
+  if(i===7){S.pulled=false;S.coverOff=false;S.fixed=true;}
+  if(i===8)S.powerOff=false;
+ },
+ view(S){
+  cls('brkT','off',S.powerOff);
+  cls('plate','gone',S.coverOff);cls('plate','loose',!S.fixed);
+  cls('wallbox','gone',!S.coverOff);
+  cls('mechIn','gone',!(S.coverOff&&!S.pulled));
+  cls('mechOut','gone',!S.pulled);
+  cls('burnt','gone',S.stripped);
+  cls('copperEnd','gone',!(S.stripped&&!S.tightened));
+  cls('mark','gone',!(S.inspected&&!S.stripped));
+  cls('term1','tight',S.tightened);
+  cls('hsWires','gone',!S.pulled);
+ },
+ special(tool,t,S,i){
+  if(tool==='knife')return{msg:'סכין חותכת גם את הנחושת ופוגעת בבידוד. לקילוף חוטים יש מקלף חוטים.'};
+  if(t==='panel'&&tool==='hand'&&S.powerOff&&i>0&&i<8)return{msg:'לא מחזירים חשמל באמצע עבודה! קודם מסיימים ומרכיבים הכל.'};
+  if(!S.powerOff&&(t==='socket'||t==='wires')){
+   if(tool==='tester')return{msg:'הבודק נדלק: יש מתח בשקע. קודם מורידים את המפסק בלוח.'};
+   if(tool==='screwdriver'||tool==='hand'||tool==='stripper')return{msg:'סכנת התחשמלות! לפני שנוגעים בשקע מנתקים את החשמל בלוח.',fx:'spark'};
+  }
+  if(S.powerOff&&!S.tested&&t==='socket'&&tool!=='tester')return{msg:'רגע. הורדת מפסק, אבל בטוח שזה המפסק הנכון? בודקים קודם עם בודק מתח.'};
+  return null;
+ },
+ chip:S=>({label:'חשמל',value:S.powerOff?'מנותק':'פעיל',color:S.powerOff?'var(--ok)':'var(--bad)'}),
+ endStat:()=>''
+}
+];
+
+/* sound */
+let snd=true,ac=null;
+function tone(f,d,type,delay,vol){
+  if(!snd)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    const t=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();
+    o.type=type||'sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+0.03);}catch(e){}
+}
+function unlockAudio(){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}}
+const sOk=()=>{tone(660,.12);tone(880,.18,'sine',.1);};
+const sBad=()=>tone(150,.25,'square',0,.05);
+const sWin=()=>[523,659,784,1047].forEach((f,k)=>tone(f,.22,'triangle',k*.12,.1));
+const sDrip=()=>tone(1400,.06,'sine',0,.03);
+const sTick=()=>tone(2200,.025,'square',0,.025);
+const sClack=()=>{tone(300,.05,'square',0,.06);tone(180,.08,'square',.04,.05);};
+
+function getBest(k){try{return +localStorage.getItem('fixit-best-'+k)||0;}catch(e){return 0;}}
+function setBest(k,n){try{if(n>getBest(k))localStorage.setItem('fixit-best-'+k,String(n));}catch(e){}}
+
+let li=0,L=LEVELS[0],S={};
+const base=()=>({step:0,mistakes:0,hints:0,tool:null,done:false,hintShown:false});
+function dropOnce(){replay(S&&S.fault==='oring'?'drop2':'drop','fall');sDrip();}
+
+function renderLevels(){
+  const box=$('homeLevels');if(!box)return;box.innerHTML='';
+  LEVELS.forEach((lv,i)=>{
+    const best=getBest(lv.key);
+    const b=document.createElement('button');b.type='button';b.className='job';
+    b.innerHTML='<span class="job-ic" style="--tc:'+lv.color+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[lv.icon]+'</svg></span>'+
+      '<span class="job-txt"><span class="job-tag">'+lv.eyebrow+'</span><span class="job-title">'+lv.title+'</span><span class="job-msg">'+lv.call+'</span></span>'+
+      '<span class="job-side"><span class="job-stars" role="img" aria-label="'+best+' כוכבים מתוך 3">'+[0,1,2].map(k=>'<i class="'+(k<best?'on':'')+'">★</i>').join('')+'</span><span class="job-go">'+(best?'שחק שוב':'צא לקריאה')+'</span></span>';
+    b.addEventListener('click',()=>load(i));
+    box.appendChild(b);
+  });
+  const lk=document.createElement('div');lk.className='job locked';
+  lk.innerHTML='<span class="job-ic" style="--tc:#7A8699"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>'+
+    '<span class="job-txt"><span class="job-tag">שלב 4 · אינסטלציה</span><span class="job-title">האסלה שלא מפסיקה למלא</span><span class="job-msg">בקרוב: פותחים את מיכל ההדחה ומחליפים מצוף.</span></span>';
+  box.appendChild(lk);
+  renderHud();renderShop();
+}
+
+/* drag from toolbox */
+let drag=null,suppressClick=false,overHs=null;
+function hsAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest?el.closest('.hs'):null;}
+function setOver(h){if(overHs&&overHs!==h)overHs.classList.remove('over');overHs=h;if(h)h.classList.add('over');}
+function bindTool(b,id){
+  b.addEventListener('pointerdown',e=>{
+    if(e.button>0||G)return;
+    drag={id,b,sx:e.clientX,sy:e.clientY,started:false,ghost:null};
+    try{b.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  b.addEventListener('pointermove',e=>{
+    if(!drag||drag.b!==b)return;
+    if(!drag.started&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8){
+      drag.started=true;S.tool=id;render();
+      const g=document.createElement('div');g.className='ghost-tool';g.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[id]+'</svg>';
+      document.body.appendChild(g);drag.ghost=g;buzz(8);
+    }
+    if(drag.started){drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';setOver(hsAt(e.clientX,e.clientY-34));}
+  });
+  const end=(e,cancel)=>{
+    if(!drag||drag.b!==b)return;
+    const d=drag;drag=null;
+    if(!d.started)return;
+    suppressClick=true;setTimeout(()=>{suppressClick=false;},50);
+    d.ghost&&d.ghost.remove();setOver(null);
+    if(cancel)return;
+    const h=hsAt(e.clientX,e.clientY-34);
+    if(h)act(h.dataset.t,h);
+    else fb('','','שחרר את הכלי על אחד החלקים המסומנים בתמונה.');
+  };
+  b.addEventListener('pointerup',e=>end(e,false));
+  b.addEventListener('pointercancel',e=>end(e,true));
+  b.addEventListener('click',()=>{if(suppressClick)return;S.tool=S.tool===id?null:id;render();});
+}
+
+function load(i,data){
+  closeGesture(true);
+  $('home').hidden=true;$('game').hidden=false;window.scrollTo(0,0);streak=0;
+  li=i;L=LEVELS[i];
+  S=Object.assign(base(),L.fresh(),data||{});
+  track.levelStart(L.key);
+  if(L.setup)L.setup(S);
+  const holder=$('sceneHolder');holder.innerHTML='';holder.appendChild($(L.tpl).content.cloneNode(true));
+  holder.querySelectorAll('.hs').forEach(g=>{
+    g.addEventListener('click',()=>act(g.dataset.t,g));
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(g.dataset.t,g);}});
+  });
+  const tools=$('tools');tools.innerHTML='';
+  L.tools.forEach(id=>{
+    const b=document.createElement('button');b.type='button';b.className='tool';b.dataset.tool=id;b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="ic" style="--tc:'+(TOOLCOL[id]||'#51607A')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[id]+'</svg></span><span>'+TOOLNAMES[id]+'</span>';
+    bindTool(b,id);tools.appendChild(b);
+  });
+  tools.classList.toggle('many',L.tools.length>6);
+  const prog=$('progress');prog.innerHTML='';L.steps.forEach(()=>{const d=document.createElement('div');d.className='seg';prog.appendChild(d);});
+  $('eyebrow').textContent=L.eyebrow;$('title').textContent=L.title;document.title=L.title+' · תקן את זה';
+  $('note').hidden=!L.note;$('note').textContent=L.note||'';
+  $('end').hidden=true;
+  fb('','',L.intro);
+  render();renderLevels();
+  maybeTutorial();
+}
+function render(){
+  const svg=$('scene');if(svg)svg.classList.toggle('armed',!!S.tool);
+  L.view(S);
+  [...$('progress').children].forEach((d,i)=>{d.className='seg'+(i<S.step?' done':(i===S.step&&!S.done?' cur':''));});
+  const st=L.steps[Math.min(S.step,L.steps.length-1)];
+  $('stepLabel').textContent=S.done?'כל המשימות הושלמו':'משימה '+(S.step+1)+' מתוך '+L.steps.length;
+  $('goal').textContent=S.done?'התיקון הושלם':st.goal;
+  $('hint').hidden=!S.hintShown||S.done;$('hint').textContent='רמז: '+st.hint;
+  $('hintBtn').disabled=S.hintShown||S.done;
+  document.querySelectorAll('#scene .hs').forEach(h=>h.classList.toggle('target',!!S.hintShown&&!S.done&&h.dataset.t===st.target));
+  renderChips();
+  $('tools').querySelectorAll('.tool').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.tool===S.tool));b.classList.toggle('suggest',!!S.hintShown&&!S.done&&b.dataset.tool===st.tool);});
+}
+function renderChips(){
+  renderHud();
+  const c=L.chip(S);$('c2lbl').textContent=c.label;$('c2val').textContent=c.value;$('c2dot').style.background=c.color;
+}
+function fb(type,title,text){const el=$('fb');el.className='fb'+(type?' '+type:'');el.innerHTML=(title?'<strong>'+title+'</strong> ':'')+text;const av=$('avatar');if(av){av.className='avatar'+(type==='bad'?' sad':(type==='ok'?' happy':''));if(type){av.classList.remove('hop');void av.offsetWidth;av.classList.add('hop');}}}
+function fxTool(g,tool){
+  if(!g||!g.dataset)return;
+  const layer=$('fxLayer'),d=document.createElement('div');
+  d.className='fx-tool press';
+  d.style.left=(+g.dataset.x/360*100)+'%';d.style.top=(+g.dataset.y/300*100)+'%';
+  d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[tool]+'</svg>';
+  layer.appendChild(d);setTimeout(()=>d.remove(),1000);
+}
+setInterval(()=>{if(L&&L.tick&&!$('game').hidden&&!S.done&&L.tick(S))renderChips();},1150);
+
+function mistake(){S.mistakes++;streak=0;sBad();buzz([30,40,30]);renderChips();const sc=$('sceneBox');sc.classList.remove('quake');void sc.offsetWidth;sc.classList.add('quake');}
+
+function act(t,g){
+  if(S.done||G)return;
+  if(!S.tool){fb('','קודם כלי.','גרור כלי מהארגז אל '+L.names[t]+', או הקש על כלי ואז על החלק.');return;}
+  const i=S.step,st=L.steps[i],tool=S.tool;
+  if(tool===st.tool&&t===st.target){
+    if(st.g){openGesture(st,g);return;}
+    completeStep(g);return;
+  }
+  mistake();
+  S.miss=(S.miss||0)+1;if(S.miss>=2&&!S.hintShown){S.hintShown=true;}
+  g.classList.remove('shake');void g.getBoundingClientRect();g.classList.add('shake');
+  const sp=L.special(tool,t,S,i);let msg;
+  if(sp){msg=sp.msg;if(sp.fx)replay(sp.fx,'on');}
+  else if(t===st.target)msg='המקום נכון, הכלי לא. נסה כלי אחר.';
+  else if(tool===st.tool)msg='הכלי נכון, אבל לא כאן.';
+  else msg='זה לא מה שצריך עכשיו. קרא שוב את המשימה.';
+  S.tool=null;fb('bad','אופס.',msg);render();
+}
+function completeStep(g){
+  const i=S.step,st=L.steps[i];
+  L.apply(i,S);fxTool(g,st.tool);reward(g);
+  S.step++;S.tool=null;S.hintShown=false;
+  track.progress(L.key,S.step);
+  if(S.step>=L.steps.length){S.done=true;setTimeout(()=>{replay(L.doneFx,'on');sWin();},300);setTimeout(showEnd,1700);}
+  else sOk();
+  fb('ok','נכון!',st.ok);render();
+}
+
+/* ===== hands-on close-up ===== */
+let G=null;
+const CIRC=2*Math.PI*93;
+const TAU=Math.PI*2;
+function dialMarkup(g){
+  const defs='<defs><linearGradient id="dG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s-chrome-hi"/><stop offset=".55" class="s-chrome"/><stop offset="1" class="s-chrome-dk"/></linearGradient>'+
+    '<radialGradient id="dG2" cx=".35" cy=".3" r=".8"><stop offset="0" class="s-chrome-hi"/><stop offset="1" class="s-chrome-dk"/></radialGradient>'+
+    '<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahf"/></marker></defs>';
+  const ring='<circle class="progbg" cx="100" cy="100" r="93"/><circle id="prog" class="progfg" cx="100" cy="100" r="93" transform="rotate(-90 100 100)" stroke-dasharray="'+CIRC+'" stroke-dashoffset="'+CIRC+'"/>';
+  let body='',arrow='';
+  if(g.part==='screw'){
+    body='<circle cx="100" cy="100" r="74" fill="url(#dG)"/><circle cx="100" cy="100" r="54" class="shadowf"/>'+
+      '<g id="rotG"><circle cx="100" cy="100" r="48" fill="url(#dG2)"/><rect class="slot" x="94" y="64" width="12" height="72" rx="3"/><rect class="slot" x="64" y="94" width="72" height="12" rx="3"/></g>';
+  }else if(g.part==='nut'){
+    const hex=[0,1,2,3,4,5].map(k=>{const a=k*Math.PI/3;return (100+40*Math.cos(a)).toFixed(1)+','+(100+40*Math.sin(a)).toFixed(1);}).join(' ');
+    body='<circle cx="100" cy="100" r="62" class="shadowf"/><g id="rotG"><polygon points="'+hex+'" fill="url(#dG2)"/><circle cx="100" cy="100" r="16" class="slot"/>'+
+      '<rect x="62" y="50" width="78" height="12" rx="4" fill="url(#dG)"/><rect x="62" y="138" width="78" height="12" rx="4" fill="url(#dG)"/>'+
+      '<rect x="134" y="50" width="18" height="100" rx="6" fill="url(#dG)"/><rect x="146" y="86" width="52" height="28" rx="12" class="blueF"/></g>';
+  }else if(g.part==='valve'){
+    body='<rect class="copperF" x="6" y="88" width="188" height="24" rx="6"/><circle cx="100" cy="100" r="34" fill="url(#dG)"/>'+
+      '<g id="rotG"><rect class="blueF" x="96" y="88" width="94" height="24" rx="12"/><circle cx="100" cy="100" r="14" fill="url(#dG2)"/></g>';
+  }else if(g.part==='breaker'){
+    body='<rect class="breakerF" x="58" y="18" width="84" height="164" rx="8"/><text class="dtxt" x="100" y="40" text-anchor="middle">מופעל</text><text class="dtxt" x="100" y="170" text-anchor="middle">מנותק</text>'+
+      '<rect class="panelInF" x="86" y="50" width="28" height="100" rx="5"/><rect id="tog" class="toggleF" x="88" y="54" width="24" height="40" rx="5"/>';
+    arrow=g.sign>0?'<path class="arrow" d="M162 60V140" marker-end="url(#ah)"/>':'<path class="arrow" d="M162 140V60" marker-end="url(#ah)"/>';
+  }else if(g.part==='wire'){
+    body='<rect class="wbrownF" x="60" y="86" width="132" height="28" rx="6"/><rect class="copperF" x="16" y="94" width="50" height="12" rx="3"/>'+
+      '<rect id="ins" class="wbrownF" x="16" y="86" width="46" height="28" rx="6"/><rect class="burnt" x="16" y="86" width="14" height="28" rx="6"/>'+
+      '<rect x="58" y="66" width="10" height="68" rx="3" fill="url(#dG)"/>';
+    arrow='<path class="arrow" d="M150 150H50" marker-end="url(#ah)"/>';
+  }else if(g.part==='tester'){
+    body='<rect class="plateF" x="36" y="36" width="128" height="128" rx="18"/><circle class="plateInF" cx="100" cy="100" r="46"/>'+
+      '<circle class="holeF" cx="100" cy="80" r="7"/><circle class="holeF" cx="83" cy="114" r="7"/><circle class="holeF" cx="117" cy="114" r="7"/>'+
+      '<g transform="rotate(-35 100 80)"><rect x="96" y="80" width="8" height="70" rx="3" fill="url(#dG)"/><rect class="testerF" x="90" y="118" width="20" height="78" rx="7"/><circle id="lamp" class="lampOff" cx="100" cy="138" r="6"/></g>';
+  }
+  if(g.part==='level'){
+    body='<rect class="plateF" x="14" y="14" width="172" height="172" rx="14"/><path class="arrow" style="stroke-dasharray:4 5;stroke-width:2;opacity:.5" d="M26 100H174"/>'+
+      '<g id="rotG" transform="rotate(-18 100 100)"><rect x="24" y="86" width="152" height="28" rx="7" class="testerF" stroke="#14233F" stroke-width="2"/><rect x="82" y="91" width="36" height="18" rx="9" fill="#DFF5E3" stroke="#14233F" stroke-width="1.5"/><path d="M93 91v18M107 91v18" stroke="#14233F" stroke-width="1"/><circle id="bub" cx="91" cy="100" r="5" fill="#fff" stroke="#178A52" stroke-width="2"/></g>';
+  }else if(g.part==='scan'){
+    body='<rect class="plateF" x="10" y="20" width="180" height="160" rx="10"/><rect id="pipe" class="copperF" x="126" y="20" width="14" height="160" opacity="0"/>'+
+      '<g id="det"><rect class="testerF" x="18" y="66" width="44" height="68" rx="9" stroke="#14233F" stroke-width="2"/><rect x="26" y="74" width="28" height="16" rx="3" fill="#14233F"/><circle id="lamp" class="lampOff" cx="40" cy="112" r="8" stroke="#14233F" stroke-width="2"/></g>';
+    arrow='<path class="arrow" d="M50 162H150" marker-end="url(#ah)"/>';
+  }else if(g.part==='drill'){
+    body='<rect class="plateInF" x="118" y="14" width="68" height="172" rx="4"/><path d="M118 14V186" stroke="#14233F" stroke-width="2"/><text class="dtxt" x="152" y="34" text-anchor="middle">קיר</text><rect x="118" y="93" width="44" height="14" fill="#14233F" opacity=".12"/><path d="M162 86v28" stroke="#178A52" stroke-width="3" stroke-dasharray="3 3"/>'+
+      '<g id="bit"><rect x="2" y="78" width="60" height="44" rx="8" class="blueF" stroke="#14233F" stroke-width="2"/><rect x="62" y="92" width="14" height="16" fill="url(#dG)" stroke="#14233F" stroke-width="1.5"/><path d="M76 96h40l4 4-4 4H76z" fill="url(#dG)" stroke="#14233F" stroke-width="1.2"/></g>';
+  }
+  if(g.type==='rotate'){
+    arrow=g.dir==='cw'?'<path class="arrow" d="M58 34A78 78 0 0 1 142 34" marker-end="url(#ah)"/>':'<path class="arrow" d="M142 34A78 78 0 0 0 58 34" marker-end="url(#ah)"/>';
+  }
+  return defs+ring+body+arrow;
+}
+function instrFor(g){
+  if(g.instr)return g.instr;
+  if(g.type==='rotate'){
+    if(g.part==='valve')return g.dir==='cw'?'סובב באצבע את הידית רבע סיבוב עם כיוון השעון כדי לסגור.':'סובב באצבע את הידית רבע סיבוב נגד כיוון השעון כדי לפתוח.';
+    return g.dir==='cw'?'סובב באצבע עם כיוון השעון כדי להדק. עצור כשהמחוג באזור הירוק.':'סובב באצבע נגד כיוון השעון כדי לשחרר.';
+  }
+  if(g.type==='swipe'){
+    if(g.part==='breaker')return g.sign>0?'גרור את המפסק למטה כדי לנתק.':'גרור את המפסק למעלה כדי להחזיר חשמל.';
+    return 'גרור את הבידוד שמאלה, לכיוון החץ, כדי לקלף אותו.';
+  }
+  return 'לחץ על התקריב והחזק עד שהבודק מסיים לבדוק.';
+}
+function openGesture(st,hs){
+  const g=effG(st.g);
+  G={st,g,hs,acc:0,p:0,warned:false,dragging:false,done:false,lastTick:0,pid:null};
+  $('dial').innerHTML=dialMarkup(g);
+  $('gTitle').textContent=st.goal;
+  $('gTag').textContent='עבודת ידיים · '+TOOLNAMES[st.tool];
+  $('gInstr').textContent=instrFor(g);
+  $('gMeterBox').hidden=!(g.torque||g.zone);$('gMeterLbl').textContent=g.meterLabel||'מומנט הידוק · עצור באזור הירוק';$('gFill').style.width='0';
+  $('gZone').style.left=(g.lo/1.4*100)+'%';$('gZone').style.width=((g.hi-g.lo)/1.4*100)+'%';
+  $('gMsg').textContent='';$('gMsg').className='gmsg';
+  $('gest').hidden=false;
+  updateVisual();
+}
+function closeGesture(silent){
+  if(!G){$('gest').hidden=true;return;}
+  G=null;$('gest').hidden=true;
+  if(!silent){S.tool=null;render();}
+}
+function gMsg(t,type){const m=$('gMsg');m.textContent=t;m.className='gmsg'+(type?' '+type:'');}
+function signedAcc(){return G.g.dir==='cw'?G.acc:-G.acc;}
+function updateVisual(){
+  if(!G)return;const g=G.g;
+  const pr=$('prog');if(pr)pr.setAttribute('stroke-dashoffset',String(CIRC*(1-Math.min(G.p,1))));
+  if(g.type==='rotate'){
+    let deg=G.acc*180/Math.PI;
+    if(g.part==='level'){deg=-18+Math.min(G.p,1.4)*18;const bb=$('bub');if(bb)bb.setAttribute('cx',String(100-(1-Math.min(G.p,1.4))*9));}
+    if(g.part==='valve'){const lim=g.turns*360;deg=Math.max(-lim,Math.min(lim,deg));deg+=(g.dir==='cw'?0:90);}
+    const r=$('rotG');if(r)r.setAttribute('transform','rotate('+deg.toFixed(1)+' 100 100)');
+    if(g.part==='level')$('gStat').textContent='סטייה: '+Math.abs(Math.round((1-G.p)*18))+'°';
+    else if(g.part==='valve')$('gStat').textContent=Math.round(Math.min(G.p,1)*90)+'° מתוך 90°';
+    else $('gStat').textContent=(Math.min(G.p,g.torque?1.4:1)*g.turns).toFixed(1)+' מתוך '+(g.turns===1?'סיבוב אחד':g.turns+' סיבובים');
+    if(g.torque){
+      const f=$('gFill');f.style.width=(Math.min(G.p/1.4,1)*100)+'%';
+      f.className='fill'+(G.p>g.hi?' over':(G.p>=g.lo?' inzone':''));
+    }
+  }else if(g.type==='swipe'){
+    if(g.part==='breaker'){const off=g.sign>0?G.p*52:52-G.p*52;const t=$('tog');if(t)t.setAttribute('transform','translate(0 '+off.toFixed(1)+')');
+      $('gStat').textContent=G.p>=1?(g.sign>0?'מנותק':'מופעל'):'';}
+    else if(g.part==='scan'){const d=$('det');if(d)d.setAttribute('transform','translate('+(G.p*112).toFixed(1)+' 0)');const hit=G.p>.5;const pp=$('pipe');if(pp)pp.setAttribute('opacity',hit?'.9':'0');const lm=$('lamp');if(lm)lm.setAttribute('class',hit&&G.p<.85?'lampOn':'lampOff');if(hit&&!G.beeped){G.beeped=true;tone(1500,.25,'square',0,.06);buzz(60);}$('gStat').textContent=hit?'צפצוף! עובר כאן צינור':'סורק…';}
+    else{const ins=$('ins');if(ins){ins.setAttribute('transform','translate('+(-G.p*70).toFixed(1)+' 0)');ins.setAttribute('opacity',String(1-G.p*.85));}
+      $('gStat').textContent=Math.round(G.p*10)+' מ״מ מתוך 10 מ״מ';}
+  }else if(g.type==='hold'){
+    if(g.part==='drill'){const q=Math.min(G.p,1.4);const b=$('bit');if(b)b.setAttribute('transform','translate('+(q*42).toFixed(1)+' 0)');$('gStat').textContent='עומק: '+Math.round(q*40)+' מ״מ · היעד 40';const f=$('gFill');f.style.width=(q/1.4*100)+'%';f.className='fill'+(G.p>g.hi?' over':(G.p>=g.lo?' inzone':''));}
+    else $('gStat').textContent=G.p>=1?'0V · אין מתח':(G.p>0?'בודק…':'');
+  }
+}
+function gSuccess(){
+  if(!G||G.done)return;
+  G.done=true;G.p=Math.max(G.p,1);updateVisual();
+  sClack();buzz(25);
+  gMsg(G.g.type==='hold'&&!G.g.zone?'הבודק לא נדלק. אין מתח.':'מצוין!','ok');
+  const hs=G.hs;
+  setTimeout(()=>{closeGesture(true);completeStep(hs);},G.g.type==='hold'?900:550);
+}
+function rotateUpdate(){
+  const g=G.g,target=g.turns*TAU,s=signedAcc();
+  if(s<-Math.PI/2){
+    if(!G.warned){G.warned=true;mistake();}
+    const tight=g.dir==='cw';
+    gMsg(g.msgWrong?g.msgWrong:g.part==='valve'?(tight?'זה הכיוון שפותח. כדי לסגור מסובבים עם כיוון השעון.':'זה הכיוון שסוגר. כדי לפתוח מסובבים נגד כיוון השעון.')
+      :(tight?'זה הכיוון שמשחרר. כדי להדק מסובבים עם כיוון השעון.':'זה הכיוון שמהדק. כדי לשחרר מסובבים נגד כיוון השעון.'),'bad');
+    G.acc=0;G.lastTick=0;
+  }
+  G.p=Math.max(0,signedAcc())/target;
+  const tk=Math.floor(Math.max(0,signedAcc())/(Math.PI/6));
+  if(tk>G.lastTick){G.lastTick=tk;sTick();buzz(4);}
+  if(!g.torque){if(G.p>=1)gSuccess();}
+  else if(G.p>g.max){
+    mistake();buzz(180);
+    gMsg(g.msgOver||'הידקת יותר מדי! ככה נהרסת ההברגה או נקרע האטם. שחרר מעט ונסה לעצור באזור הירוק.','bad');
+    G.acc=(g.dir==='cw'?1:-1)*target*.7;G.p=.7;G.lastTick=Math.floor(target*.7/(Math.PI/6));
+  }
+  else if(G.p>=g.lo&&G.p<=g.hi&&G.dragging){gMsg('באזור הירוק. הרם את האצבע כדי לסיים.','ok');}
+  updateVisual();
+}
+function holdLoop(){
+  if(!G||G.done||!G.dragging||G.g.type!=='hold')return;
+  const raw=(performance.now()-G.t0)/G.g.ms;
+  if(G.g.zone){G.p=raw;updateVisual();const tk=Math.floor(raw*14);if(tk>G.lastTick){G.lastTick=tk;tone(180+Math.random()*40,.05,'sawtooth',0,.04);buzz(6);}
+    if(G.p>G.g.max){G.dragging=false;mistake();gMsg(G.g.msgOver||'יותר מדי!','bad');G.p=0;G.lastTick=0;updateVisual();return;}
+    requestAnimationFrame(holdLoop);return;}
+  G.p=Math.min(1,raw);
+  updateVisual();
+  if(G.p>=1){gSuccess();return;}
+  requestAnimationFrame(holdLoop);
+}
+const dial=$('dial');
+dial.addEventListener('pointerdown',e=>{
+  if(!G||G.done)return;
+  e.preventDefault();
+  try{dial.setPointerCapture(e.pointerId);}catch(err){}
+  const r=dial.getBoundingClientRect();
+  G.dragging=true;G.pid=e.pointerId;G.cx=r.left+r.width/2;G.cy=r.top+r.height/2;G.scale=200/r.width;
+  G.sx=e.clientX;G.sy=e.clientY;G.base=G.p;G.last=Math.atan2(e.clientY-G.cy,e.clientX-G.cx);G.t0=performance.now();
+  if(G.g.type==='hold'){gMsg('');requestAnimationFrame(holdLoop);}
+  unlockAudio();
+});
+dial.addEventListener('pointermove',e=>{
+  if(!G||G.done||!G.dragging||e.pointerId!==G.pid)return;
+  const g=G.g;
+  if(g.type==='rotate'){
+    if(Math.hypot(e.clientX-G.cx,e.clientY-G.cy)<12)return;
+    const a=Math.atan2(e.clientY-G.cy,e.clientX-G.cx);
+    let d=a-G.last;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;
+    G.last=a;G.acc+=d;rotateUpdate();
+  }else if(g.type==='swipe'){
+    const delta=(g.axis==='y'?e.clientY-G.sy:e.clientX-G.sx)*g.sign*G.scale;
+    G.p=Math.max(0,Math.min(1,G.base+delta/g.dist));
+    updateVisual();
+    if(G.p>=1)gSuccess();
+  }
+});
+function dialUp(e){
+  if(!G||!G.dragging||(e&&e.pointerId!==G.pid))return;
+  G.dragging=false;
+  if(G.done)return;
+  const g=G.g;
+  if(g.type==='rotate'&&g.torque){
+    if(G.p>=g.lo&&G.p<=g.hi)gSuccess();
+    else if(G.p>.6)gMsg(g.msgUnder||'עדיין רופף. המשך לסובב עד האזור הירוק.','');
+  }else if(g.type==='hold'){
+    if(g.zone){if(G.p>=g.lo&&G.p<=g.hi){gSuccess();return;}if(G.p>0){G.p=0;G.lastTick=0;updateVisual();gMsg(g.msgUnder||'עוד לא. נסה שוב.','');}return;}
+    G.p=0;updateVisual();gMsg('החזק את הבודק עד סוף הבדיקה.','bad');
+  }else if(g.type==='swipe'&&G.p<1){
+    gMsg('עוד קצת. גרור עד הסוף.','');
+  }
+}
+dial.addEventListener('pointerup',dialUp);
+dial.addEventListener('pointercancel',dialUp);
+$('gCancel').addEventListener('click',()=>{closeGesture(false);fb('','','בוטל. אפשר לבחור שוב כלי.');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&G&&!G.done){closeGesture(false);}});
+
+$('hintBtn').addEventListener('click',()=>{if(!S.hintShown){S.hintShown=true;if(!owned.manual)S.hints++;render();}});
+$('sound').addEventListener('click',()=>{snd=!snd;$('sound').classList.toggle('off',!snd);$('sound').setAttribute('aria-pressed',String(snd));if(snd)sOk();});
+
+const STAR='<path d="M21 3l5.3 11.2 12.2 1.5-9 8.4 2.4 12.1L21 30.2 10.1 36.2l2.4-12.1-9-8.4 12.2-1.5z"/>';
+function showEnd(){
+  const n=(S.mistakes<=1&&S.hints===0)?3:(S.mistakes<=3?2:1);
+  setBest(L.key,n);renderLevels();
+  track.levelDone(L.key,n,S.mistakes,S.hints);
+  $('endSurvey').hidden=!!LEVELS[li+1]||track.sent;
+  $('stars').innerHTML=[0,1,2].map(i=>'<svg style="--i:'+i+'" viewBox="0 0 42 42" class="'+(i<n?'star-on':'star-off')+'" aria-hidden="true">'+STAR+'</svg>').join('');
+  $('stars').setAttribute('aria-label',n+' כוכבים מתוך 3');
+  const pro={socket:'חשמלאי בהתהוות!',shelf:'ידיים של נגר!'}[L.key]||'אינסטלטור מקצועי!';
+  $('endTitle').textContent=n===3?pro:(n===2?'עבודה טובה!':'תיקנת, עם קצת עזרה');
+  $('endSub').textContent=(S.mistakes===0?'בלי טעויות':cnt(S.mistakes,'טעות אחת','טעויות'))+' · '+(S.hints===0?'בלי רמזים':cnt(S.hints,'רמז אחד','רמזים'))+L.endStat(S);
+  $('endFact').textContent=L.fact;endReward(n);
+  $('lessons').innerHTML=L.steps.map(s=>'<li>'+s.lesson+'</li>').join('');
+  const nx=LEVELS[li+1];
+  $('next').hidden=!nx;if(nx)$('next').textContent='לשלב הבא: '+nx.title;
+  $('again').className=nx?'outline':'primary';
+  $('soon').hidden=!!nx;
+  $('end').hidden=false;(nx?$('next'):$('again')).focus();
+}
+$('next').addEventListener('click',()=>{if(LEVELS[li+1])load(li+1);});
+$('again').addEventListener('click',()=>load(li));
+
+
+/* ===== game feel: coins, streaks, particles, home ===== */
+const TOOLCOL={hand:'#E5863A',screwdriver:'#D6453D',wrench:'#2F7FD6',plug:'#7A4CC2',washer:'#1E9E8A',hammer:'#6B4A2E',tester:'#C28A00',flashlight:'#3A8F3A',stripper:'#C2478B',knife:'#51607A'};
+Object.assign(LEVELS[0],{color:'#2F7FD6',icon:'wrench',call:'״הברז במטבח מטפטף כבר שבוע, אי אפשר לישון!״'});
+Object.assign(LEVELS[1],{color:'#C28A00',icon:'tester',call:'״השקע בסלון זז, ויש סביבו סימן שחור. זה מסוכן?״'});
+let streak=0,coins=0;
+try{coins=+localStorage.getItem('fixit-coins')||0;}catch(e){}
+function saveCoins(){try{localStorage.setItem('fixit-coins',String(coins));}catch(e){}}
+function potentialStars(){return (S.mistakes<=1&&!S.hints)?3:(S.mistakes<=3?2:1);}
+function renderHud(){
+  const hc=$('hudCoins'),mc=$('homeCoins');if(hc)hc.textContent=coins;if(mc)mc.textContent=coins;
+  const hs=$('hudStars');
+  if(hs&&S&&typeof S.mistakes==='number'){
+    const n=potentialStars();
+    hs.setAttribute('role','img');hs.setAttribute('aria-label','בדרך ל-'+n+' כוכבים');
+    hs.innerHTML=[0,1,2].map(k=>'<svg viewBox="0 0 42 42" class="'+(k<n?'star-on':'star-off')+'" aria-hidden="true">'+STAR+'</svg>').join('');
+  }
+}
+const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fxC=$('fx'),fxX=fxC.getContext('2d');let parts=[],fxRun=false;
+function fxSize(){const d=Math.min(window.devicePixelRatio||1,2);fxC.width=innerWidth*d;fxC.height=innerHeight*d;fxX.setTransform(d,0,0,d,0,0);}
+window.addEventListener('resize',fxSize);fxSize();
+const FXCOL=['#FFC83A','#FF8A3D','#3CCB7F','#FFFFFF','#7CC4FF'];
+function burst(x,y,n,spread,up){
+  if(REDUCED)return;
+  for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,sp=(spread||5)*(.35+Math.random());
+    parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(up||2),life:1,d:.014+Math.random()*.02,r:3+Math.random()*4,c:FXCOL[k%FXCOL.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4});}
+  if(!fxRun){fxRun=true;requestAnimationFrame(fxLoop);}
+}
+function fxLoop(){
+  fxX.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){p.vy+=.2;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=p.d;
+    fxX.save();fxX.globalAlpha=Math.max(0,Math.min(1,p.life*1.6));fxX.translate(p.x,p.y);fxX.rotate(p.rot);fxX.fillStyle=p.c;fxX.fillRect(-p.r,-p.r*.6,p.r*2,p.r*1.2);fxX.restore();}
+  if(parts.length)requestAnimationFrame(fxLoop);else{fxRun=false;fxX.clearRect(0,0,innerWidth,innerHeight);}
+}
+function confetti(){for(let k=0;k<6;k++)setTimeout(()=>burst(innerWidth*(.15+.7*Math.random()),innerHeight*(.12+.2*Math.random()),26,7,3),k*170);}
+function floatText(t,x,y){const d=document.createElement('div');d.className='float';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),950);}
+function showCombo(t){const c=$('combo');c.textContent=t;c.hidden=false;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');clearTimeout(showCombo.t);showCombo.t=setTimeout(()=>{c.hidden=true;},1300);}
+function reward(g){
+  S.miss=0;streak++;
+  const gain=10+(streak>=3?5:0);coins+=gain;saveCoins();
+  let x=innerWidth/2,y=innerHeight/3;
+  try{const r=g.getBoundingClientRect();if(r.width){x=r.left+r.width/2;y=r.top+r.height/2;}else{const q=$('sceneBox').getBoundingClientRect();x=q.left+q.width/2;y=q.top+q.height/2;}}catch(e){}
+  burst(x,y,18,5,2);floatText('+'+gain,x,y);
+  if(streak>=3){showCombo('רצף ×'+streak+'!');tone(988,.1,'triangle',.12,.08);}
+  renderHud();
+}
+function endReward(n){
+  const bonus=n*20;coins+=bonus;saveCoins();renderHud();
+  $('endReward').innerHTML='';
+  const sp=document.createElement('span');sp.className='coinchip';sp.innerHTML=COINSVG+'<b>+'+bonus+'</b>';
+  $('endReward').appendChild(sp);
+  $('endReward').appendChild(document.createTextNode(' בונוס סיום · בקופה '+coins));
+  confetti();
+  for(let k=0;k<n;k++)setTimeout(()=>tone(700+k*180,.16,'triangle',0,.09),250+k*250);
+}
+const COINSVG='<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#FFC83A" stroke="#D99A00" stroke-width="2"/><circle cx="10" cy="10" r="4" fill="none" stroke="#D99A00" stroke-width="1.6"/></svg>';
+
+
+/* ===== faucet diagnosis + level 3 ===== */
+Object.assign(ICONS,{
+  oring:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6"/>',
+  cartridge:'<rect x="8.5" y="3" width="7" height="6" rx="1.5"/><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M10 18v3h4v-3M9 13h6"/>',
+  pencil:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+  detector:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10 7h4"/><circle cx="12" cy="14" r="2.5"/>',
+  level:'<rect x="2" y="8.5" width="20" height="7" rx="1.5"/><rect x="9.5" y="10.5" width="5" height="3" rx="1.5"/>',
+  drill:'<path d="M3 7h9l2 2h4v4h-4l-2 2H9v5H6v-5H3zM18 11h3.5"/>',
+  dowel:'<path d="M4 9h16l-2.5 6h-11zM8.5 9v6M12 9v6M15.5 9v6"/>'
+});
+Object.assign(TOOLNAMES,{oring:'טבעת O',cartridge:'מנגנון חדש',pencil:'עיפרון',detector:'גלאי צנרת',level:'פלס',drill:'מקדחה',dowel:'דיבלים'});
+const FAULTS={
+ washer:{complaint:'טפטוף מהפייה',call:'״הברז מטפטף מהפייה גם כשהוא סגור עד הסוף.״',
+  hint:'טפטוף מהפייה כשהברז סגור מעיד על אטם שחוק. אטם חדש ← מגש החלקים',
+  ok:'אבחנת נכון. האטם בתחתית המנגנון היה שחוק, ולכן הברז לא נסגר עד הסוף.',lesson:'טפטוף מהפייה כשהברז סגור: אטם גומי שחוק.'},
+ oring:{complaint:'דליפה ליד הידית',call:'״כשאני פותח את הברז, מים בורחים מסביב לידית.״',
+  hint:'מים שבורחים מסביב לידית מעידים על טבעת O בלויה. טבעת O ← מגש החלקים',
+  ok:'אבחנת נכון. טבעת ה-O שאוטמת את ציר המנגנון הייתה בלויה, ולכן המים ברחו ליד הידית.',lesson:'דליפה מסביב לידית: טבעת O בלויה על ציר המנגנון.'},
+ cartridge:{complaint:'ידית רופפת',call:'״הידית מסתובבת חופשי, והמים לא נסגרים עד הסוף.״',
+  hint:'ידית שמסתובבת חופשי מעידה על מנגנון שבור. מנגנון חדש ← מגש החלקים',
+  ok:'אבחנת נכון. המנגנון עצמו היה שבור, ולכן הידית לא תפסה. במקרה כזה מחליפים את כולו.',lesson:'ידית שמסתובבת חופשי ולא סוגרת: מנגנון שבור, מחליפים את כולו.'}
+};
+const PARTS=['washer','oring','cartridge'];let lastFault=null;
+(function(){
+  const F=LEVELS[0],fresh0=F.fresh,special0=F.special,view0=F.view;
+  F.fresh=()=>{const st=fresh0();let k;do{k=PARTS[Math.floor(Math.random()*PARTS.length)];}while(k===lastFault);lastFault=k;st.fault=k;return st;};
+  F.setup=S=>{
+    if(!FAULTS[S.fault])S.fault='washer';
+    const f=FAULTS[S.fault];
+    F.intro='הלקוח אומר: '+f.call+' סגור את המים, פרק את הברז ומצא מה פגום.';
+    F.steps[4].ok='המנגנון בחוץ. עכשיו חשוב: איזה חלק מתאים לתלונה של הלקוח?';
+    Object.assign(F.steps[5],{tool:S.fault,goal:'אבחן מה פגום, והחלף אותו בחלק המתאים',hint:f.hint,ok:f.ok,lesson:f.lesson});
+  };
+  F.special=(tool,t,S,i)=>{
+    if(i===5&&t==='tray'&&PARTS.indexOf(tool)>=0&&tool!==S.fault)return{msg:'החלק הזה תקין, ולהחליף אותו לא יפתור כלום. חשוב שוב על התלונה: '+FAULTS[S.fault].complaint+'.'};
+    if(PARTS.indexOf(tool)>=0&&i<5)return{msg:'מוקדם מדי. קודם מפרקים את הברז ורואים מה פגום.'};
+    return special0(tool,t,S,i);
+  };
+  F.view=S=>{view0(S);cls('handle','wobble',S.fault==='cartridge'&&!S.washerNew&&!S.handleOff);};
+  F.fact='שלוש התקלות הנפוצות בברז: טפטוף מהפייה (אטם), דליפה ליד הידית (טבעת O) וידית רופפת (מנגנון). שחק שוב כדי לפגוש תקלה אחרת.';
+})();
+Object.assign(TOOLCOL,{oring:'#0E8F6E',cartridge:'#5B6CC9',pencil:'#C28A00',detector:'#D6453D',level:'#3A8F3A',drill:'#2F7FD6',dowel:'#E5863A'});
+
+LEVELS.push({key:'shelf',short:'מדף',eyebrow:'שלב 3 · נגרות',title:'תולים מדף',tpl:'lv3',
+ color:'#8A5A2B',icon:'drill',call:'״קניתי מדף לספרים. תוכל לתלות אותו ישר, בלי להרוס לי את הקיר?״',
+ tools:['hand','pencil','detector','level','drill','dowel','screwdriver','hammer'],
+ names:{wall:'מקום המדף',board:'המדף',books:'הספרים'},
+ intro:'הלקוחה רוצה מדף ספרים על הקיר הזה. לפני שקודחים, בודקים מה מסתתר בתוך הקיר.',
+ fact:'צנרת וחשמל עוברים בדרך כלל בקו ישר מעל ומתחת לברזים, לשקעים ולמפסקים. לפני כל קידוח בודקים את הקיר, ועדיף עם גלאי.',
+ doneFx:'okRing3',
+ steps:[
+ {tool:'detector',target:'wall',goal:'בדוק שאין צנרת או חשמל במקום הקידוח',hint:'גלאי צנרת ← מקום המדף',ok:'הגלאי צפצף מימין: עובר שם צינור, בקו ישר מעל השקע. במקום המדף הקיר נקי.',lesson:'לפני קידוח סורקים את הקיר. צנרת וחשמל עוברים בקו ישר מעל שקעים וברזים.',
+  g:{type:'swipe',part:'scan',axis:'x',sign:1,dist:112,instr:'גרור את הגלאי לאורך הקיר, לכיוון החץ. הקשב לצפצוף.'}},
+ {tool:'pencil',target:'wall',goal:'סמן את נקודת הקידוח הראשונה',hint:'עיפרון ← מקום המדף',ok:'נקודה ראשונה מסומנת.',lesson:'מסמנים בעיפרון לפני שקודחים. מדידה פעמיים, קידוח פעם אחת.'},
+ {tool:'level',target:'wall',goal:'יישר עם פלס וסמן את הנקודה השנייה',hint:'פלס ← מקום המדף',ok:'הבועה במרכז. שתי הנקודות באותו גובה בדיוק.',lesson:'את הנקודה השנייה מסמנים רק עם פלס. העין מטעה.',
+  g:{type:'rotate',part:'level',dir:'cw',turns:.16,torque:true,instr:'סובב את הפלס עם כיוון השעון עד שהבועה במרכז, והרם את האצבע.',meterLabel:'יישור · עצור כשהבועה במרכז',msgOver:'עברת את האיזון, עכשיו זה עקום לצד השני. נסה שוב בעדינות.',msgUnder:'עדיין עקום. המשך לסובב עד שהבועה במרכז.',msgWrong:'זה הכיוון ההפוך, ככה זה רק נהיה עקום יותר.'}},
+ {tool:'drill',target:'wall',goal:'קדח שני חורים בעומק הדיבל',hint:'מקדחה ← מקום המדף',ok:'שני חורים נקיים, בדיוק בעומק של הדיבל.',lesson:'קודחים בעומק הדיבל ולא יותר. סרט דביק על המקדח מסמן את העומק.',
+  g:{type:'hold',part:'drill',ms:1900,zone:true,instr:'לחץ והחזק כדי לקדוח. שחרר כשהמקדח מגיע לקו הירוק.',meterLabel:'עומק קידוח · שחרר באזור הירוק',msgOver:'קדחת עמוק מדי! הדיבל ייבלע בקיר ולא יחזיק. נסה שוב.',msgUnder:'החור רדוד מדי, הדיבל יבלוט החוצה. קדח שוב עד האזור הירוק.'}},
+ {tool:'dowel',target:'wall',goal:'הכנס דיבלים לחורים',hint:'דיבלים ← מקום המדף',ok:'הדיבלים בפנים, בגובה פני הקיר.',lesson:'הדיבל הוא מה שמחזיק את הבורג בקיר. בלעדיו הבורג נשלף.'},
+ {tool:'screwdriver',target:'wall',goal:'הברג את הזוויתנים לקיר',hint:'מברג ← מקום המדף',ok:'הזוויתנים צמודים לקיר ולא זזים.',lesson:'מהדקים עד שהזוויתן צמוד. הידוק יתר מסובב את הדיבל בתוך הקיר.',
+  g:{type:'rotate',part:'screw',dir:'cw',turns:2,torque:true}},
+ {tool:'hand',target:'board',goal:'הנח את המדף על הזוויתנים',hint:'יד ← המדף',ok:'המדף במקום.',lesson:'מניחים את המדף רק אחרי ששני הזוויתנים מהודקים.'},
+ {tool:'level',target:'wall',goal:'בדוק שהמדף יצא ישר',hint:'פלס ← מקום המדף',ok:'הבועה בדיוק במרכז. מדף ישר!',lesson:'בודקים שוב עם פלס לפני שמעמיסים.'},
+ {tool:'hand',target:'books',goal:'העמס את הספרים ובדוק שהמדף יציב',hint:'יד ← הספרים',ok:'הספרים על המדף, והוא לא זז. עבודה נקייה!',lesson:'מעמיסים בהדרגה ובודקים שהמדף יציב.'}],
+ fresh:()=>({scanned:false,mk1:false,mk2:false,drilled:false,dowels:false,brackets:false,mounted:false,checked:false,loaded:false}),
+ apply(i,S){['scanned','mk1','mk2','drilled','dowels','brackets','mounted','checked','loaded'].forEach((k,n)=>{if(n===i)S[k]=true;});},
+ view(S){
+  cls('pipeLine','gone',!S.scanned);cls('pipeLbl','gone',!S.scanned);
+  cls('mk1','gone',!(S.mk1&&!S.drilled));cls('mk2','gone',!(S.mk2&&!S.drilled));
+  cls('holes','gone',!(S.drilled&&!S.dowels));cls('dowels','gone',!(S.dowels&&!S.brackets));
+  cls('brk','gone',!S.brackets);cls('shelfUp','gone',!S.mounted);cls('boardFloor','gone',S.mounted);
+  cls('booksUp','gone',!S.loaded);cls('booksFloor','gone',S.loaded);
+ },
+ special(tool,t,S,i){
+  if(tool==='hammer')return{msg:'מסמרים לא מחזיקים מדף עמוס בספרים. לקיר כזה צריך דיבלים וברגים.'};
+  if(tool==='drill'&&!S.scanned)return{msg:'עצור! לא קודחים לפני שבודקים מה עובר בקיר. פגיעה בצינור פירושה הצפה.'};
+  if(tool==='drill'&&!S.mk2)return{msg:'איפה בדיוק לקדוח? קודם מסמנים את שתי הנקודות.'};
+  if(tool==='pencil'&&i===2)return{msg:'נקודה שנייה ״לפי העין״ תיתן מדף עקום. כאן צריך פלס.'};
+  if(tool==='screwdriver'&&S.drilled&&!S.dowels)return{msg:'בורג בלי דיבל לא יחזיק בקיר. קודם דיבלים.'};
+  if(tool==='hand'&&t==='books'&&!S.checked)return{msg:'לא מעמיסים לפני שהמדף תלוי ובדוק.'};
+  if(tool==='hand'&&t==='board'&&!S.brackets)return{msg:'על מה המדף יישען? קודם מרכיבים את הזוויתנים.'};
+  return null;
+ },
+ chip:S=>({label:'קיר',value:S.scanned?'נבדק':'לא נבדק',color:S.scanned?'var(--ok)':'var(--bad)'}),
+ endStat:()=>''
+});
+
+/* ===== shop, tutorial, helpers ===== */
+function cnt(n,one,many){return n===1?one:n+' '+many;}
+ICONS.book='<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>';
+const SHOP=[
+ {id:'dtester',name:'בודק מתח דיגיטלי',desc:'בדיקת המתח בשקע מהירה פי שניים.',price:60,icon:'tester',col:'#C28A00'},
+ {id:'drill',name:'מברגה חשמלית',desc:'ברגים נפתחים ונסגרים בחצי מהסיבובים.',price:80,icon:'screwdriver',col:'#D6453D'},
+ {id:'torque',name:'מפתח מומנט',desc:'האזור הירוק בהידוק רחב יותר, וקשה יותר להרוס הברגה.',price:100,icon:'wrench',col:'#2F7FD6'},
+ {id:'manual',name:'ספר הדרכה',desc:'רמזים כבר לא מורידים כוכבים.',price:150,icon:'book',col:'#3A8F3A'}
+];
+let owned={};
+try{owned=JSON.parse(localStorage.getItem('fixit-owned')||'{}')||{};}catch(e){owned={};}
+function saveOwned(){try{localStorage.setItem('fixit-owned',JSON.stringify(owned));}catch(e){}}
+function effG(g){
+  const e=Object.assign({},g);
+  if(owned.drill&&g.part==='screw')e.turns=g.turns/2;
+  if(owned.dtester&&g.type==='hold'&&!g.zone)e.ms=g.ms/2;
+  e.lo=.95;e.hi=owned.torque?1.24:1.12;e.max=owned.torque?1.34:1.2;
+  if(g.zone){e.lo=.86;e.hi=1.14;e.max=1.3;}
+  return e;
+}
+function renderShop(){
+  const box=$('shop');if(!box)return;box.innerHTML='';
+  SHOP.forEach(it=>{
+    const d=document.createElement('div');d.className='item'+(owned[it.id]?' owned':'');
+    const has=!!owned[it.id],can=coins>=it.price;
+    d.innerHTML='<span class="job-ic" style="--tc:'+it.col+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[it.icon]+'</svg></span>'+
+      '<span class="job-txt"><span class="item-name">'+it.name+'</span><span class="job-msg">'+it.desc+'</span></span>';
+    const b=document.createElement('button');b.type='button';b.className='buy';
+    if(has){b.disabled=true;b.textContent='בארגז שלך ✓';b.classList.add('got');}
+    else if(can){b.innerHTML='קנה · '+COINSVG+'<b>'+it.price+'</b>';}
+    else{b.disabled=true;b.innerHTML=COINSVG+'<b>'+it.price+'</b> · חסרים '+(it.price-coins);}
+    b.addEventListener('click',e=>{
+      if(owned[it.id]||coins<it.price)return;
+      coins-=it.price;owned[it.id]=1;saveCoins();saveOwned();
+      const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,26,6,3);sWin();buzz(30);
+      renderShop();renderHud();
+    });
+    d.appendChild(b);box.appendChild(d);
+  });
+}
+function openTutorial(){$('tut').hidden=false;$('tutOk').focus();}
+function maybeTutorial(){let seen=false;try{seen=!!localStorage.getItem('fixit-tut');}catch(e){}if(!seen&&!maybeTutorial.shown){maybeTutorial.shown=true;openTutorial();}}
+$('tutOk').addEventListener('click',()=>{$('tut').hidden=true;try{localStorage.setItem('fixit-tut','1');}catch(e){}});
+$('helpBtn').addEventListener('click',openTutorial);
+
+function showHome(){
+  closeGesture(true);
+  $('end').hidden=true;$('leave').hidden=true;$('tut').hidden=true;$('game').hidden=true;$('home').hidden=false;window.scrollTo(0,0);
+  document.title='תקן את זה · משחק תיקונים';
+  renderLevels();
+}
+$('homeBtn').addEventListener('click',()=>{if(S.step>0&&!S.done)$('leave').hidden=false;else showHome();});
+$('leaveStay').addEventListener('click',()=>{$('leave').hidden=true;});
+$('leaveGo').addEventListener('click',()=>{$('leave').hidden=true;showHome();});
+$('endHome').addEventListener('click',showHome);
+
+
+/* ===== playtest tracking ===== */
+const ONLINE=/netlify\.app$|^fixit/i.test(location.hostname)||location.search.indexOf('forms=1')>=0;
+const track={
+  session:(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+  t0:{},res:{},furthest:{},sent:false,leaveSent:false,
+  levelStart(k){this.t0[k]=Date.now();},
+  progress(k,step){this.furthest[k]=Math.max(this.furthest[k]||0,step);},
+  levelDone(k,stars,m,h){this.res[k]={stars,m,h,secs:Math.round((Date.now()-(this.t0[k]||Date.now()))/1000)};},
+  device(){const u=navigator.userAgent;return /iPhone|iPad/.test(u)?'iOS':(/Android/.test(u)?'Android':'desktop');},
+  params(trigger,extra){
+    const p=new URLSearchParams();
+    p.set('form-name','playtest');p.set('trigger',trigger);p.set('session',this.session);p.set('device',this.device());
+    p.set('levels_done',String(Object.keys(this.res).length));
+    p.set('furthest',LEVELS.map(l=>l.key+':'+(this.furthest[l.key]||0)+'/'+l.steps.length).join(' '));
+    LEVELS.forEach(l=>{const r=this.res[l.key];if(r){p.set(l.key+'_stars',r.stars);p.set(l.key+'_mistakes',r.m);p.set(l.key+'_hints',r.h);p.set(l.key+'_secs',r.secs);}});
+    if(extra)extra.forEach((v,k)=>{if(k!=='form-name')p.set(k,v);});
+    return p;
+  },
+  played(){return Object.keys(this.furthest).length>0;},
+  leave(){
+    if(!ONLINE||this.sent||this.leaveSent||!this.played())return;
+    this.leaveSent=true;
+    try{navigator.sendBeacon('/',new Blob([this.params('leave').toString()],{type:'application/x-www-form-urlencoded'}));}catch(e){}
+  }
+};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')track.leave();});
+window.addEventListener('pagehide',()=>track.leave());
+
+function openSurvey(){
+  $('end').hidden=true;$('survey').hidden=false;
+  $('svBody').hidden=false;$('svThanks').hidden=true;$('svStatus').textContent='';
+  const f=$('fun3');f&&f.focus();
+}
+function closeSurvey(){$('survey').hidden=true;}
+$('openSurvey').addEventListener('click',openSurvey);
+$('openSurveyHome').addEventListener('click',openSurvey);
+$('endSurvey').addEventListener('click',openSurvey);
+$('svClose').addEventListener('click',closeSurvey);
+$('svDone').addEventListener('click',closeSurvey);
+$('svForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const fd=new FormData($('svForm'));
+  if(!fd.get('fun')&&!fd.get('download')&&!fd.get('pay')&&!String(fd.get('wish')||'').trim()&&!String(fd.get('comment')||'').trim()){
+    $('svStatus').className='sv-status bad';$('svStatus').textContent='ענה לפחות על שאלה אחת.';return;
+  }
+  const st=$('svStatus');st.className='sv-status';st.textContent='שולח…';$('svSend').disabled=true;
+  try{
+    if(!ONLINE)throw new Error('offline');
+    const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:track.params('survey',fd).toString()});
+    if(!res.ok)throw new Error('http '+res.status);
+    track.sent=true;$('svBody').hidden=true;$('svThanks').hidden=false;$('openSurvey').hidden=true;$('openSurveyHome').hidden=true;
+  }catch(err){
+    st.className='sv-status bad';st.textContent='המשוב לא נשלח. בדוק שיש אינטרנט ונסה שוב.';
+  }finally{$('svSend').disabled=false;}
+});
+
+function start(data){
+  let lvl=0,st=null;
+  try{if(data&&typeof data.li==='number'){lvl=data.li;st=data.S;}}catch(e){}
+  if(st&&st.step>0&&!st.done)load(lvl,st);else showHome();
+  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({li:li,S:S}));}catch(e){}
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+})();
+</script>
+
+</body>
+</html>
