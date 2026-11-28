@@ -323,6 +323,43 @@ button.job:active{transform:translateY(3px);box-shadow:0 2px 0 var(--drop)}
 #handle.wobble{animation:wob .9s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg)}65%{transform:rotate(7deg)}}
 .lampOn{fill:var(--bad)}
+
+/* ===== comfort round: one screen, clear guidance ===== */
+body{padding-block:10px 14px}
+#game{gap:8px}
+#game>header,#game>.toolbox>h2,#game>.note{display:none}
+#game .fbk-link{display:none}
+.scene svg{width:100%;height:auto;max-height:34dvh}
+.scene-chip{position:absolute;top:8px;inset-inline-start:8px;background:rgba(255,255,255,.94);border:2px solid var(--navy);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600;color:var(--ink);pointer-events:none;max-width:70%}
+.lbl{font-size:13px;font-weight:700;stroke-width:4px}
+.hs .ring{opacity:.16}
+.armed .hs .ring{opacity:.3;animation:none}
+.hs.target .ring,.armed .hs.target .ring{stroke:var(--copper);stroke-width:5;stroke-dasharray:none;opacity:1;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{stroke-width:8;opacity:.75}}
+.mentor.guide{grid-template-columns:46px 1fr;gap:12px}
+.mentor.guide .avatar{width:46px;height:46px}
+.gbox{position:relative;background:#fff;border:2.5px solid var(--navy);border-radius:16px;box-shadow:0 4px 0 var(--drop);padding:10px 14px 12px;display:grid;gap:6px;min-width:0}
+.gbox::before{content:"";position:absolute;right:-8.5px;top:16px;width:12px;height:12px;background:#fff;border:solid var(--navy);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.gbox .fb{border:0;box-shadow:none;background:none;padding:0;min-height:0;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.gbox .fb::before{display:none}
+.gbox .fb.ok{background:none;color:var(--ok)} .gbox .fb.bad{background:#FFE7E4;color:#9E1F24;border-radius:8px;padding:6px 8px}
+.gbox .task{border:0;box-shadow:none;padding:0;background:none;border-top:1.5px solid var(--line);padding-top:8px;border-radius:0;gap:2px}
+.goal{font-size:19px;line-height:1.2}
+.where{margin:0;font-size:13.5px;color:var(--muted);line-height:1.35}
+.hint{margin:0}
+.tools{grid-template-columns:repeat(4,1fr);gap:7px}
+.tool{font-size:12.5px;padding:7px 2px 6px;border-radius:14px;min-width:0}
+.tool .ic{width:42px;height:42px;border-radius:12px}
+.tool .ic svg{width:26px;height:26px}
+.tool span:last-child{line-height:1.15}
+.dialwrap{width:min(70vw,280px)}
+.rotbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:340px}
+.rotbtn{display:grid;justify-items:center;gap:2px;background:var(--sun);color:var(--navy);border:2.5px solid var(--navy);border-radius:16px;padding:10px 6px;font:700 15px var(--f-body);box-shadow:0 4px 0 var(--sun-dk);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rotbtn svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rotbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sun-dk)}
+.rot-cap{margin:0;font-size:12.5px;color:var(--muted);line-height:1.35}
+.gcard{gap:7px;padding:14px 16px 12px}
+.ginstr{font-size:14px}
 </style>
 </head>
 <body>
@@ -364,16 +401,17 @@ button.job:active{transform:translateY(3px);box-shadow:0 2px 0 var(--drop)}
     </div>
   </header>
   <div class="progress" id="progress" aria-label="התקדמות"></div>
-  <div class="scene" id="sceneBox"><div id="sceneHolder"></div><div id="fxLayer"></div><div class="combo" id="combo" hidden></div></div>
-  <div class="mentor"><div class="avatar" id="avatar"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="34" r="18" fill="#F2C39B" stroke="#14233F" stroke-width="2"/><rect x="10" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><rect x="45" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><path d="M12 29a18 16 0 0 1 36 0z" fill="#F26B1D" stroke="#14233F" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="26" width="30" height="6" rx="3" fill="#C9500F" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><circle cx="37" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><path d="M28.5 38h3" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="1.8" fill="#14233F"/><circle cx="37" cy="38" r="1.8" fill="#14233F"/><path class="m-happy" d="M24 46q6 5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/><path class="m-sad" d="M24 49q6-5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="fb" id="fb" aria-live="polite"></div></div>
+  <div class="scene" id="sceneBox"><div id="sceneHolder"></div><div id="fxLayer"></div><div class="combo" id="combo" hidden></div><div class="scene-chip" id="sceneChip"></div></div>
+  <div class="mentor guide"><div class="avatar" id="avatar"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="34" r="18" fill="#F2C39B" stroke="#14233F" stroke-width="2"/><rect x="10" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><rect x="45" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><path d="M12 29a18 16 0 0 1 36 0z" fill="#F26B1D" stroke="#14233F" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="26" width="30" height="6" rx="3" fill="#C9500F" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><circle cx="37" cy="38" r="5.5" fill="#fff" stroke="#14233F" stroke-width="2"/><path d="M28.5 38h3" stroke="#14233F" stroke-width="2"/><circle cx="23" cy="38" r="1.8" fill="#14233F"/><circle cx="37" cy="38" r="1.8" fill="#14233F"/><path class="m-happy" d="M24 46q6 5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/><path class="m-sad" d="M24 49q6-5 12 0" fill="none" stroke="#14233F" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="gbox"><div class="fb" id="fb" aria-live="polite"></div>
   <section class="task">
     <div class="task-top">
       <span class="task-label" id="stepLabel"></span>
       <button class="hint-btn" id="hintBtn" type="button">רמז</button>
     </div>
     <p class="goal" id="goal"></p>
+    <p class="where" id="where"></p>
     <p class="hint" id="hint" hidden></p>
-  </section>
+  </section></div></div>
   <section class="toolbox">
     <h2>ארגז הכלים · גרור כלי אל החלק בתמונה</h2>
     <div class="tools" id="tools"></div>
@@ -386,9 +424,9 @@ button.job:active{transform:translateY(3px);box-shadow:0 2px 0 var(--drop)}
   <div class="card tut" role="dialog" aria-labelledby="tutTitle">
     <h2 id="tutTitle">איך משחקים?</h2>
     <ol class="tut-steps">
-      <li><span class="tut-n">1</span><div><b>בחר כלי וגרור אותו לחלק</b><span>קרא את המשימה, ואז גרור כלי מהארגז אל החלק המתאים בתמונה. אפשר גם להקיש על הכלי ואז על החלק.</span></div></li>
-      <li><span class="tut-n">2</span><div><b>עבוד בידיים</b><span>בתקריב שנפתח, בצע את הפעולה באצבע: סובב בורג, גרור מפסק או החזק בודק. החץ מראה את הכיוון.</span></div></li>
-      <li><span class="tut-n">3</span><div><b>שמור על הכוכבים</b><span>טעויות ורמזים מורידים כוכבים. נתקעת? לחץ על ״רמז״, והכלי והחלק הנכונים יסומנו.</span></div></li>
+      <li><span class="tut-n">1</span><div><b>בחר את הכלי הנכון</b><span>בכל משימה המקום מסומן בתמונה בעיגול כתום. הקש על הכלי המתאים בארגז, ואז על העיגול. אפשר גם לגרור את הכלי.</span></div></li>
+      <li><span class="tut-n">2</span><div><b>עבוד בידיים</b><span>בתקריב שנפתח מבצעים את הפעולה: מחזיקים כפתור סיבוב, גוררים מפסק או לוחצים ומחזיקים. שים לב לכיוון ולאזור הירוק.</span></div></li>
+      <li><span class="tut-n">3</span><div><b>שמור על הכוכבים</b><span>טעויות ורמזים מורידים כוכבים. נתקעת? לחץ על ״רמז״, והכלי הנכון יסומן בארגז.</span></div></li>
     </ol>
     <div class="btns"><button class="primary" id="tutOk" type="button">הבנתי, מתחילים</button></div>
   </div>
@@ -406,6 +444,11 @@ button.job:active{transform:translateY(3px);box-shadow:0 2px 0 var(--drop)}
     <p class="gtitle" id="gTitle"></p>
     <p class="ginstr" id="gInstr"></p>
     <div class="dialwrap"><svg id="dial" viewBox="0 0 200 200" aria-label="תקריב של החלק. גרור באצבע לביצוע הפעולה"></svg></div>
+    <div class="rotbtns" id="rotBtns" dir="ltr" hidden>
+      <button class="rotbtn" id="rotL" type="button" aria-label="סובב נגד כיוון השעון"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M4 4v4h4"/></svg><span>נגד השעון</span></button>
+      <button class="rotbtn" id="rotR" type="button" aria-label="סובב עם כיוון השעון"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M20 4v4h-4"/></svg><span>עם השעון</span></button>
+    </div>
+    <p class="rot-cap" id="rotCap" hidden>החזק כפתור כדי לסובב, ושחרר כדי לעצור. אפשר גם לסובב על התמונה.</p>
     <div class="gmeterbox" id="gMeterBox" hidden>
       <span id="gMeterLbl">מומנט הידוק · עצור באזור הירוק</span>
       <div class="gmeter" dir="ltr"><div class="zone" id="gZone"></div><div class="fill" id="gFill"></div></div>
@@ -736,7 +779,7 @@ const LEVELS=[
 {key:'socket',short:'שקע רופף',eyebrow:'שלב 2 · חשמל',title:'השקע הרופף',tpl:'lv2',
  tools:['hand','screwdriver','tester','flashlight','stripper','knife'],
  names:{panel:'לוח החשמל',socket:'השקע',wires:'החוטים'},
- intro:'השקע בסלון מתנדנד, ויש סביבו סימן שחור. ניתקנו ממנו את התנור. עכשיו מוצאים את הבעיה.',
+ intro:'השקע מתנדנד ויש סביבו סימן שחור. מצא את הבעיה, בלי להתחשמל.',
  note:'המשחק נועד להכיר את התהליך ואת כללי הבטיחות. בישראל עבודות חשמל בבית מבוצעות לרוב בידי חשמלאי מוסמך.',
  fact:'חיבור רופף שמתחמם עלול לגרום לשריפה. בישראל עבודות חשמל בבית מבוצעות לרוב בידי חשמלאי מוסמך, אבל כדאי לדעת לזהות סימני אזהרה.',
  doneFx:'okRing',
@@ -909,15 +952,16 @@ function render(){
   const st=L.steps[Math.min(S.step,L.steps.length-1)];
   $('stepLabel').textContent=S.done?'כל המשימות הושלמו':'משימה '+(S.step+1)+' מתוך '+L.steps.length;
   $('goal').textContent=S.done?'התיקון הושלם':st.goal;
+  $('where').textContent=S.done?'':'איפה: '+L.names[st.target]+' (בעיגול הכתום). בחר כלי.';
   $('hint').hidden=!S.hintShown||S.done;$('hint').textContent='רמז: '+st.hint;
   $('hintBtn').disabled=S.hintShown||S.done;
-  document.querySelectorAll('#scene .hs').forEach(h=>h.classList.toggle('target',!!S.hintShown&&!S.done&&h.dataset.t===st.target));
+  document.querySelectorAll('#scene .hs').forEach(h=>h.classList.toggle('target',!S.done&&h.dataset.t===st.target));
   renderChips();
   $('tools').querySelectorAll('.tool').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.tool===S.tool));b.classList.toggle('suggest',!!S.hintShown&&!S.done&&b.dataset.tool===st.tool);});
 }
 function renderChips(){
   renderHud();
-  const c=L.chip(S);$('c2lbl').textContent=c.label;$('c2val').textContent=c.value;$('c2dot').style.background=c.color;
+  const c=L.chip(S);$('sceneChip').textContent=c.label+': '+c.value;$('c2lbl').textContent=c.label;$('c2val').textContent=c.value;$('c2dot').style.background=c.color;
 }
 function fb(type,title,text){const el=$('fb');el.className='fb'+(type?' '+type:'');el.innerHTML=(title?'<strong>'+title+'</strong> ':'')+text;const av=$('avatar');if(av){av.className='avatar'+(type==='bad'?' sad':(type==='ok'?' happy':''));if(type){av.classList.remove('hop');void av.offsetWidth;av.classList.add('hop');}}}
 function fxTool(g,tool){
@@ -1014,8 +1058,8 @@ function dialMarkup(g){
 function instrFor(g){
   if(g.instr)return g.instr;
   if(g.type==='rotate'){
-    if(g.part==='valve')return g.dir==='cw'?'סובב באצבע את הידית רבע סיבוב עם כיוון השעון כדי לסגור.':'סובב באצבע את הידית רבע סיבוב נגד כיוון השעון כדי לפתוח.';
-    return g.dir==='cw'?'סובב באצבע עם כיוון השעון כדי להדק. עצור כשהמחוג באזור הירוק.':'סובב באצבע נגד כיוון השעון כדי לשחרר.';
+    if(g.part==='valve')return g.dir==='cw'?'סובב את הידית רבע סיבוב עם כיוון השעון כדי לסגור.':'סובב את הידית רבע סיבוב נגד כיוון השעון כדי לפתוח.';
+    return g.dir==='cw'?'סובב עם כיוון השעון כדי להדק. עצור כשהמחוג באזור הירוק.':'סובב נגד כיוון השעון כדי לשחרר.';
   }
   if(g.type==='swipe'){
     if(g.part==='breaker')return g.sign>0?'גרור את המפסק למטה כדי לנתק.':'גרור את המפסק למעלה כדי להחזיר חשמל.';
@@ -1030,6 +1074,7 @@ function openGesture(st,hs){
   $('gTitle').textContent=st.goal;
   $('gTag').textContent='עבודת ידיים · '+TOOLNAMES[st.tool];
   $('gInstr').textContent=instrFor(g);
+  $('rotBtns').hidden=$('rotCap').hidden=g.type!=='rotate';
   $('gMeterBox').hidden=!(g.torque||g.zone);$('gMeterLbl').textContent=g.meterLabel||'מומנט הידוק · עצור באזור הירוק';$('gFill').style.width='0';
   $('gZone').style.left=(g.lo/1.4*100)+'%';$('gZone').style.width=((g.hi-g.lo)/1.4*100)+'%';
   $('gMsg').textContent='';$('gMsg').className='gmsg';
@@ -1079,7 +1124,7 @@ function gSuccess(){
 }
 function rotateUpdate(){
   const g=G.g,target=g.turns*TAU,s=signedAcc();
-  if(s<-Math.PI/2){
+  if(s<-Math.min(Math.PI/2,target*.35)){
     if(!G.warned){G.warned=true;mistake();}
     const tight=g.dir==='cw';
     gMsg(g.msgWrong?g.msgWrong:g.part==='valve'?(tight?'זה הכיוון שפותח. כדי לסגור מסובבים עם כיוון השעון.':'זה הכיוון שסוגר. כדי לפתוח מסובבים נגד כיוון השעון.')
@@ -1269,7 +1314,7 @@ const PARTS=['washer','oring','cartridge'];let lastFault=null;
   F.setup=S=>{
     if(!FAULTS[S.fault])S.fault='washer';
     const f=FAULTS[S.fault];
-    F.intro='הלקוח אומר: '+f.call+' סגור את המים, פרק את הברז ומצא מה פגום.';
+    F.intro='הלקוח: '+f.call+' מצא מה פגום ותקן.';
     F.steps[4].ok='המנגנון בחוץ. עכשיו חשוב: איזה חלק מתאים לתלונה של הלקוח?';
     Object.assign(F.steps[5],{tool:S.fault,goal:'אבחן מה פגום, והחלף אותו בחלק המתאים',hint:f.hint,ok:f.ok,lesson:f.lesson});
   };
@@ -1287,7 +1332,7 @@ LEVELS.push({key:'shelf',short:'מדף',eyebrow:'שלב 3 · נגרות',title:'
  color:'#8A5A2B',icon:'drill',call:'״קניתי מדף לספרים. תוכל לתלות אותו ישר, בלי להרוס לי את הקיר?״',
  tools:['hand','pencil','detector','level','drill','dowel','screwdriver','hammer'],
  names:{wall:'מקום המדף',board:'המדף',books:'הספרים'},
- intro:'הלקוחה רוצה מדף ספרים על הקיר הזה. לפני שקודחים, בודקים מה מסתתר בתוך הקיר.',
+ intro:'תולים מדף ספרים על הקיר. קודם בודקים מה מסתתר בתוכו.',
  fact:'צנרת וחשמל עוברים בדרך כלל בקו ישר מעל ומתחת לברזים, לשקעים ולמפסקים. לפני כל קידוח בודקים את הקיר, ועדיף עם גלאי.',
  doneFx:'okRing3',
  steps:[
@@ -1326,6 +1371,34 @@ LEVELS.push({key:'shelf',short:'מדף',eyebrow:'שלב 3 · נגרות',title:'
  chip:S=>({label:'קיר',value:S.scanned?'נבדק':'לא נבדק',color:S.scanned?'var(--ok)':'var(--bad)'}),
  endStat:()=>''
 });
+
+
+/* ===== hold-to-rotate buttons ===== */
+(function(){
+  let timer=null,last=0;
+  function stop(){if(timer){clearInterval(timer);timer=null;if(G&&!G.done)dialUp();}}
+  function begin(dir,e){
+    if(e)e.preventDefault();
+    if(!G||G.done||G.g.type!=='rotate'||timer)return;
+    unlockAudio();G.dragging=true;G.pid=undefined;last=performance.now();
+    const target=G.g.turns*TAU;
+    timer=setInterval(()=>{
+      if(!G||G.done){clearInterval(timer);timer=null;return;}
+      const now=performance.now(),dt=Math.min(60,now-last);last=now;
+      const before=S.mistakes;
+      G.acc+=dir*target*(dt/1500);rotateUpdate();
+      if(S.mistakes!==before){clearInterval(timer);timer=null;if(G)G.dragging=false;}
+    },16);
+  }
+  [['rotL',-1],['rotR',1]].forEach(([id,dir])=>{
+    const b=$(id);
+    b.addEventListener('pointerdown',e=>{try{b.setPointerCapture(e.pointerId);}catch(x){}begin(dir,e);});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,stop));
+    b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)begin(dir,e);});
+    b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop();});
+    b.addEventListener('contextmenu',e=>e.preventDefault());
+  });
+})();
 
 /* ===== shop, tutorial, helpers ===== */
 function cnt(n,one,many){return n===1?one:n+' '+many;}
