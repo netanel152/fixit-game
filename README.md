@@ -3,7 +3,7 @@
 משחק דפדפן שמלמד תיקונים בבית: ברז מטפטף (עם אבחון תקלה אקראי), שקע רופף ותליית מדף.
 
 - משחק חי: https://fixit-game-il.netlify.app
-- גרסה: 1.0.0
+- גרסה: 1.1.0
 - קובץ יחיד: `index.html` (HTML, CSS ו-JavaScript, בלי תלויות ובלי שלב build)
 - אירוח: Netlify. טופס `playtest` אוסף תוצאות ומשוב מבודקים (Netlify Forms)
 
