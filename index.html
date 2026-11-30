@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>תקן את זה · משחק תיקונים</title>
-<meta name="version" content="1.0.0">
 <meta property="og:title" content="תקן את זה · משחק תיקונים">
 <meta property="og:description" content="ברז מטפטף, שקע רופף, מדף ואסלה שלא מפסיקה למלא. מתקנים בידיים ולומדים איך עושים את זה באמת.">
 <meta name="description" content="משחק תיקונים: מתקנים ברז מטפטף ושקע רופף, ולומדים איך עושים את זה באמת.">
@@ -29,7 +28,7 @@
   --f-body:"Rubik",system-ui,"Segoe UI",Arial,sans-serif;
 }
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 32px}
 .app{max-width:520px;margin:0 auto;display:grid;gap:12px}
 .levels{display:flex;gap:6px;overflow-x:auto}
@@ -207,6 +206,18 @@ button:focus-visible,.hs:focus-visible{outline:2px solid var(--water);outline-of
 .sv-status{margin:0;font-size:14px;min-height:20px}
 .sv-status.bad{color:var(--bad)}
 .thanks{text-align:center;display:grid;gap:8px}
+.qr{display:grid;gap:8px;background:var(--sel-bg);border:1.5px solid var(--copper);border-radius:12px;padding:12px}
+.qr-q{margin:0;font-weight:700;font-size:15.5px;text-align:center}
+.qr-opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.qr-opts button{border:1.5px solid #0E1114;background:#fff;border-radius:10px;padding:8px 0;font:700 17px var(--f-body);cursor:pointer;color:var(--ink)}
+.qr-opts button[aria-pressed="true"]{background:var(--copper);color:#fff;border-color:var(--copper)}
+.qr .scale-lbl{margin-top:-2px}
+.qr.done .qr-opts,.qr.done .scale-lbl{display:none}
+.fb-card{position:relative;display:grid;gap:10px;background:#22282E;border:1.5px solid var(--sun);border-radius:12px;padding:14px 14px 12px;color:#fff}
+.fb-card b{font-size:16px}
+.fb-card span{display:block;color:#B9C1CA;font-size:14px;line-height:1.45;margin-top:2px}
+.fb-card .primary{padding:10px}
+.fb-x{position:absolute;top:6px;inset-inline-end:6px;width:32px;height:32px;border:0;background:transparent;color:#9AA4AF;font-size:22px;line-height:1;cursor:pointer;border-radius:8px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== game look (single theme) ===== */
@@ -417,6 +428,70 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
 .trickle{stroke:var(--water);fill:none;stroke-width:2;stroke-linecap:round;animation:trk 1s linear infinite}
 @keyframes trk{50%{opacity:.25}}
 .dyeF{fill:#7A4CC2}
+/* toolbox */
+.tools.many5{grid-template-columns:repeat(5,1fr);gap:6px}
+.tools.many5 .tool{font-size:11.5px;padding:6px 1px 5px}
+.tools.many5 .tool .ic{width:36px;height:36px}
+.tools.many5 .tool .ic svg{width:22px;height:22px}
+.store-tile .ic{background:transparent!important;border:1.5px dashed var(--muted);color:var(--ink)}
+.store-tile{color:var(--muted)}
+.pack-call{margin:0;background:var(--info-bg);border-radius:10px;padding:8px 12px;font-size:14.5px;line-height:1.45}
+.pack-grid{grid-template-columns:repeat(4,1fr)}
+.pack-grid .tool[aria-pressed="true"] .ic{background:var(--copper)}
+.pack-parts{margin:0;font-size:13px;color:var(--muted)}
+#pack .sub{margin:0}
+#pack.full .sub{color:var(--bad)}
+.item .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.buy.alt{background:#fff;color:var(--ink);border:1.5px solid #0E1114}
+.box-list{margin:-4px 2px 0;color:#B9C1CA;font-size:13.5px;line-height:1.5}
+.box-list b{color:#fff;font-weight:600}
+.job-tag.up{color:var(--copper)}
+#hudCoins,#homeCoins{direction:ltr;unicode-bidi:isolate}
+#storeList{gap:8px}
+#storeList .item{grid-template-columns:36px 1fr auto;align-items:center;gap:6px 10px;padding:8px 10px}
+#storeList .job-ic{width:36px;height:36px}
+#storeList .job-ic svg{width:22px;height:22px}
+#storeList .item-name{font-size:15.5px}
+#storeList .job-msg{font-size:12.5px;line-height:1.3}
+#storeList .acts{grid-column:auto;flex-direction:column;align-items:stretch;gap:6px}
+#storeList .buy{padding:7px 10px;font-size:13px;justify-content:center}
+.lang-sw{display:inline-flex;align-items:center;gap:2px;background:#0E1114;border:1px solid #3A424B;border-radius:999px;padding:3px 3px 3px 9px}
+[dir=rtl] .lang-sw{padding:3px 9px 3px 3px}
+.lang-sw svg{width:15px;height:15px;stroke:#9AA4AF;fill:none;stroke-width:1.8;margin-inline-end:4px}
+.lang-sw button{border:0;background:transparent;color:#9AA4AF;font:700 13px var(--f-body);letter-spacing:.02em;border-radius:999px;padding:5px 11px;min-width:38px;cursor:pointer}
+.lang-sw button[aria-pressed="true"]{background:var(--sun);color:#15191E;cursor:default}
+.lang-sw button:focus-visible{outline:2px solid var(--sun);outline-offset:1px}
+.rank-next{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin-top:8px!important}
+.rank-next .rank{font-size:13px;padding:3px 10px}
+[dir=ltr] .gbox::before,[dir=ltr] .fb::before{right:auto;left:-7.5px;border-width:0 0 1.5px 1.5px}
+@media (max-height:720px){
+  body{padding-block:6px 8px}
+  #game{gap:6px}
+  .hud-btn{width:38px;height:38px}
+  .hud-stars svg{width:26px;height:26px}
+  .seg{height:8px}
+  .gbox{padding:8px 12px 10px;gap:4px}
+}
+@media (max-height:700px){.scene svg{max-height:28dvh}}
+/* depth pass: materials */
+#scene .cabinet{fill:url(#gCab)}
+#scene .cab-in{fill:url(#gCabIn)}
+#scene .counter{fill:url(#gCounter)}
+#scene .floor{fill:url(#gFloorW)}
+#scene .panel{fill:url(#gPanelG)}
+#scene .breaker{fill:url(#gPanelG);stroke:#B7C0C6;stroke-width:.6}
+#scene .tray{fill:url(#gWood)}
+#scene .floor-line{stroke:#5E3E24;stroke-opacity:.55}
+#scene .lbl{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+/* daily call */
+.job.daily{background:#22282E;color:#fff;border-color:var(--sun)}
+.job.daily .job-tag{color:var(--sun);font-weight:600}
+.job.daily .job-msg{color:#B9C1CA}
+.job.daily .job-ic{background:var(--sun);color:#15191E}
+.job.daily.done{border-color:#3A424B;cursor:default}
+.job.daily.done .job-ic{background:var(--steel);color:#fff}
+.streak{font-size:13.5px;color:#B9C1CA;font-variant-numeric:tabular-nums}
+.done-tag{font-weight:600;color:#7FD3A2;font-size:14px}
 </style>
 </head>
 <body>
@@ -424,18 +499,26 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="home" id="home" dir="rtl">
-  <div class="home-top"><span class="rank"><i></i><span id="rank"></span></span><span class="coinchip" aria-label="קופה"><span class="cur">₪</span><b id="homeCoins">0</b></span></div>
+  <div class="home-top"><div class="lang-sw" id="langSw" role="group" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><button type="button" data-l="he" lang="he">עב</button><button type="button" data-l="en" lang="en">EN</button></div><span class="coinchip" aria-label="קופה"><span class="cur">₪</span><b id="homeCoins">0</b></span></div>
   <div class="logo">
     <svg class="logo-badge" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#F59A23" stroke="#15191E" stroke-width="3.5" stroke-linejoin="round"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#15191E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></g></svg>
     <h1 class="logo-title">תקן את זה</h1>
     <p class="logo-sub">לומדים לתקן בבית, ויודעים מתי להזמין איש מקצוע</p>
-    <p class="rank-next" id="rankNext"></p>
+    <p class="rank-next"><span class="rank"><i></i><span id="rank"></span></span><span id="rankNext"></span></p>
   </div>
   <div class="mentor"><div class="avatar happy"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="34" r="18" fill="#F2C39B" stroke="#15191E" stroke-width="2"/><rect x="10" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><rect x="45" y="30" width="5" height="9" rx="2.5" fill="#C9CED6"/><path d="M12 29a18 16 0 0 1 36 0z" fill="#F26B1D" stroke="#15191E" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="26" width="30" height="6" rx="3" fill="#C9500F" stroke="#15191E" stroke-width="2"/><circle cx="23" cy="38" r="5.5" fill="#fff" stroke="#15191E" stroke-width="2"/><circle cx="37" cy="38" r="5.5" fill="#fff" stroke="#15191E" stroke-width="2"/><path d="M28.5 38h3" stroke="#15191E" stroke-width="2"/><circle cx="23" cy="38" r="1.8" fill="#15191E"/><circle cx="37" cy="38" r="1.8" fill="#15191E"/><path class="m-happy" d="M24 46q6 5 12 0" fill="none" stroke="#15191E" stroke-width="2.2" stroke-linecap="round"/><path class="m-sad" d="M24 49q6-5 12 0" fill="none" stroke="#15191E" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="fb bubble">מוטי, שלושים שנה בתחום. יש קריאות פתוחות. בחר אחת, ואני אגיד לך כשאתה עומד לעשות שטות.</div></div>
+  <div class="fb-card" id="fbCard" hidden>
+    <div><b>יש לך דקה בשבילנו?</b><span>שיחקת כבר קריאה. כמה שאלות קצרות יעזרו לנו להחליט אם להפוך את זה לאפליקציה.</span></div>
+    <button class="primary" id="fbCardGo" type="button">למשוב (דקה)</button>
+    <button class="fb-x" id="fbCardX" type="button" aria-label="סגור">×</button>
+  </div>
+  <h2 class="jobs-h">קריאת היום</h2>
+  <div class="jobs" id="daily"></div>
   <h2 class="jobs-h">קריאות שירות</h2>
   <div class="jobs" id="homeLevels"></div>
-  <h2 class="jobs-h">חנות הכלים</h2>
-  <p class="shop-sub">כל קריאה מכניסה כסף. משקיעים אותו בכלים שמקצרים את העבודה.</p>
+  <h2 class="jobs-h">הארגז שלך</h2>
+  <p class="box-list" id="boxList"></p>
+  <p class="shop-sub">כלי שקונים נשאר בארגז. בלי הכלי המתאים אפשר לשכור לקריאה, וזה יורד מהשכר.</p>
   <div class="shop" id="shop"></div>
   <button class="fbk-link" id="openSurveyHome" type="button">שיחקת? תן משוב קצר</button>
 </div>
@@ -482,11 +565,30 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
   <div class="card tut" role="dialog" aria-labelledby="tutTitle">
     <h2 id="tutTitle">איך זה עובד</h2>
     <ol class="tut-steps">
-      <li><span class="tut-n">1</span><div><b>בחר את הכלי הנכון</b><span>בכל משימה המקום מסומן בתמונה בעיגול כתום. הקש על הכלי המתאים בארגז, ואז על העיגול. אפשר גם לגרור את הכלי.</span></div></li>
-      <li><span class="tut-n">2</span><div><b>עבוד בידיים</b><span>בתקריב שנפתח מבצעים את הפעולה: מחזיקים כפתור סיבוב, גוררים מפסק או לוחצים ומחזיקים. שים לב לכיוון ולאזור הירוק.</span></div></li>
-      <li><span class="tut-n">3</span><div><b>שמור על הכוכבים</b><span>טעויות ורמזים מורידים כוכבים. נתקעת? לחץ על ״רמז״, והכלי הנכון יסומן בארגז.</span></div></li>
+      <li><span class="tut-n">1</span><div><b>ארוז ארגז</b><span>לפני כל קריאה קוראים את התלונה ולוקחים עד 5 כלים. חסר כלי באמצע? מביאים מהרכב או שוכרים, וזה יורד מהשכר.</span></div></li>
+      <li><span class="tut-n">2</span><div><b>בחר כלי ומקום</b><span>המקום מסומן בתמונה בעיגול כתום. הקש על הכלי ואז על העיגול, או גרור את הכלי אליו.</span></div></li>
+      <li><span class="tut-n">3</span><div><b>עבוד בידיים</b><span>בתקריב שנפתח מבצעים את הפעולה: מחזיקים כפתור סיבוב, גוררים מפסק או לוחצים ומחזיקים. שים לב לכיוון ולאזור הירוק.</span></div></li>
+      <li><span class="tut-n">4</span><div><b>שמור על הכוכבים</b><span>טעויות ורמזים מורידים כוכבים. נתקעת? לחץ על ״רמז״, והכלי הנכון יסומן בארגז.</span></div></li>
     </ol>
     <div class="btns"><button class="primary" id="tutOk" type="button">הבנתי, מתחילים</button></div>
+  </div>
+</div>
+<div class="overlay" id="pack" dir="rtl" hidden>
+  <div class="card" role="dialog" aria-labelledby="packTitle">
+    <h2 id="packTitle">מה לוקחים לקריאה?</h2>
+    <p class="pack-call" id="packCall"></p>
+    <p class="sub" id="packSub"></p>
+    <div class="tools pack-grid" id="packGrid"></div>
+    <p class="pack-parts" id="packParts"></p>
+    <div class="btns"><button class="primary" id="packGo" type="button">יוצאים לקריאה</button></div>
+  </div>
+</div>
+<div class="overlay" id="store" dir="rtl" hidden>
+  <div class="card" role="dialog" aria-labelledby="storeTitle">
+    <h2 id="storeTitle">חסר כלי?</h2>
+    <p class="sub">כלי שיש לך מחכה ברכב (10 ₪ זמן עבודה). כלי שאין לך אפשר לשכור לקריאה (25 ₪) או לקנות.</p>
+    <div class="shop" id="storeList"></div>
+    <div class="btns"><button class="outline" id="storeClose" type="button">חזרה לעבודה</button></div>
   </div>
 </div>
 <div class="overlay" id="leave" dir="rtl" hidden>
@@ -523,6 +625,12 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
     <h2 id="endTitle"></h2>
     <p class="sub" id="endSub"></p>
     <p class="reward" id="endReward"></p>
+    <div class="qr" id="qr" hidden>
+        <p class="qr-q" id="qrQ">רגע לפני שממשיכים: כמה נהנית עד עכשיו?</p>
+        <div class="qr-opts" id="qrOpts" dir="ltr"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div>
+        <div class="scale-lbl" dir="ltr"><span>בכלל לא</span><span>מאוד</span></div>
+        <button class="primary" id="endSurvey" type="button" hidden>לשאלון הקצר (דקה)</button>
+      </div>
     <p class="fact" id="endFact"></p>
     <div class="cost" id="endCost"></div>
     <h3>מה למדת</h3>
@@ -531,7 +639,6 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
       <button class="primary" id="next" type="button"></button>
       <button class="outline" id="again" type="button">בצע שוב</button>
       <button class="outline" id="endHome" type="button">לתפריט הראשי</button>
-      <button class="primary" id="endSurvey" type="button" hidden>תן משוב קצר (דקה)</button>
       <button class="ghost" id="soon" type="button" disabled>קריאות נוספות בדרך</button>
     </div>
   </div>
@@ -623,8 +730,10 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
   <input name="socket_stars"><input name="socket_mistakes"><input name="socket_hints"><input name="socket_secs">
   <input name="shelf_stars"><input name="shelf_mistakes"><input name="shelf_hints"><input name="shelf_secs">
   <input name="toilet_stars"><input name="toilet_mistakes"><input name="toilet_hints"><input name="toilet_secs">
-  <input name="tone"><input name="learned"><input name="total_secs"><input name="plays">
+  <input name="tone"><input name="learned"><input name="uid"><input name="lang"><input name="days"><input name="daily"><input name="streak"><input name="total_secs"><input name="plays">
   <input name="faucet_fault"><input name="toilet_fault">
+  <input name="faucet_pack"><input name="socket_pack"><input name="shelf_pack"><input name="toilet_pack">
+  <input name="faucet_fetch"><input name="socket_fetch"><input name="shelf_fetch"><input name="toilet_fetch">
   <input name="faucet_errs"><input name="socket_errs"><input name="shelf_errs"><input name="toilet_errs">
   <input name="fun"><input name="download"><input name="pay"><input name="wish"><input name="age">
   <textarea name="comment"></textarea><input name="bot-field">
@@ -634,8 +743,24 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
 <template id="lv1">
 <svg id="scene" viewBox="0 0 360 300" role="img" aria-label="כיור עם ברז מטפטף, ארון מתחת עם ברז ניל">
   <defs>
+    <filter id="fxSh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity=".32"/></filter>
+    <filter id="fxShS" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#000" flood-opacity=".38"/></filter>
+    <radialGradient id="gVig" cx=".5" cy=".42" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+    <radialGradient id="gKey" cx=".78" cy="-.08" r=".95"><stop offset="0" stop-color="#FFF3D6" stop-opacity=".42"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gFloorW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5E38"/><stop offset=".2" stop-color="#C08A57"/><stop offset=".65" stop-color="#A97A4C"/><stop offset="1" stop-color="#83593A"/></linearGradient>
+    <linearGradient id="gContact" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gGlaze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".07"/></linearGradient>
+    <linearGradient id="gCab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B373E"/><stop offset=".5" stop-color="#465962"/><stop offset="1" stop-color="#28343A"/></linearGradient>
+    <linearGradient id="gCabIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1519"/><stop offset=".4" stop-color="#1C282E"/><stop offset="1" stop-color="#25333A"/></linearGradient>
+    <linearGradient id="gCounter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E6D3"/><stop offset=".45" stop-color="#D8C9B2"/><stop offset="1" stop-color="#B7A487"/></linearGradient>
+    <linearGradient id="gCyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".32" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="gCylY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="gPanelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#D3DADF"/></linearGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08D5F"/><stop offset=".45" stop-color="#9A7049"/><stop offset="1" stop-color="#6E4E32"/></linearGradient>
+    <radialGradient id="gCerR" cx=".32" cy=".25" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EEF2F4"/><stop offset="1" stop-color="#C9D2D7"/></radialGradient>
     <pattern id="tiles" width="30" height="30" patternUnits="userSpaceOnUse">
-      <rect class="tile-bg" width="30" height="30"/><path class="tile-line" d="M30 0V30M0 30H30" stroke-width="1"/>
+      <rect class="tile-bg" width="30" height="30"/><rect x="1" y="1" width="28" height="28" rx="1.5" fill="url(#gGlaze)"/><path class="tile-line" d="M30 0V30M0 30H30" stroke-width="1.2"/>
     </pattern>
     <linearGradient id="gChromeX" x1="0" x2="1"><stop offset="0" class="s-chrome-dk"/><stop offset=".35" class="s-chrome-hi"/><stop offset=".7" class="s-chrome"/><stop offset="1" class="s-chrome-dk"/></linearGradient>
     <linearGradient id="gChromeY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-chrome-hi"/><stop offset=".6" class="s-chrome"/><stop offset="1" class="s-chrome-dk"/></linearGradient>
@@ -644,29 +769,32 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
   </defs>
   <rect width="360" height="170" fill="url(#tiles)"/>
   <rect class="cabinet" x="0" y="178" width="360" height="122"/>
-  <rect class="cab-in" x="28" y="188" width="304" height="112" rx="4"/>
-  <path class="copper-s" d="M290 178V300" stroke-width="8"/>
-  <path class="pvc-s" d="M180 178V244Q180 266 200 266Q220 266 220 246V236H332" stroke-width="12" stroke-linecap="round"/>
+  <rect class="cab-in" x="28" y="188" width="304" height="112" rx="4"/><path d="M28 189H332" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+  <path class="copper-s" d="M290 178V300" stroke-width="8"/><path d="M288 178V300" stroke="#fff" stroke-opacity=".38" stroke-width="2"/>
+  <path class="pvc-s" d="M180 178V244Q180 266 200 266Q220 266 220 246V236H332" stroke-width="12" stroke-linecap="round"/><path d="M177 178V244Q177 263 200 263Q217 263 217 246V233H332" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><path d="M183 178V244Q183 269 200 269Q223 269 223 246V239H332" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>
   <rect x="279" y="229" width="22" height="22" rx="4" fill="url(#gChromeX)"/>
   <g id="valveH"><rect class="waterf" x="266" y="236" width="48" height="8" rx="4"/><circle class="chrome-hi" cx="290" cy="240" r="4"/></g>
   <rect class="counter" x="0" y="164" width="360" height="14"/>
-  <rect class="counter-edge" x="0" y="175" width="360" height="3"/>
+  <rect class="counter-edge" x="0" y="175" width="360" height="3"/><rect x="0" y="178" width="360" height="14" fill="url(#gUnder)"/><rect x="0" y="164" width="360" height="1.5" fill="#fff" opacity=".6"/>
   <ellipse class="shadowf" cx="180" cy="166" rx="78" ry="3.5"/>
-  <rect class="tray" x="16" y="156" width="80" height="8" rx="3"/>
+  <rect class="tray" x="16" y="156" width="80" height="8" rx="3" filter="url(#fxShS)"/>
   <g id="trayHandle" class="gone"><rect class="chrome-hi" x="22" y="148" width="36" height="8" rx="4"/><circle class="chrome" cx="40" cy="152" r="6"/><circle class="waterf" cx="40" cy="152" r="2.5"/></g>
   <g id="trayStem" class="gone"><rect x="70" y="132" width="12" height="18" rx="2" fill="url(#gChromeX)"/><rect class="chrome-dk" x="68" y="136" width="16" height="3"/><rect id="washer" class="washer-old" x="67" y="150" width="18" height="5" rx="2"/></g>
-  <path d="M106 122Q110 166 180 166Q250 166 254 122Z" fill="url(#gBowl)"/>
-  <ellipse class="ceramic-in" cx="180" cy="122" rx="74" ry="10"/>
+  <path d="M106 122Q110 166 180 166Q250 166 254 122Z" fill="url(#gBowl)" filter="url(#fxSh)"/><path d="M114 126Q122 158 170 162" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse class="ceramic-in" cx="180" cy="122" rx="74" ry="10"/><ellipse cx="180" cy="120.5" rx="74" ry="8.5" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
   <ellipse id="drain" class="drain" cx="180" cy="124" rx="10" ry="3.5"/>
   <ellipse class="shadowf" cx="290" cy="166" rx="16" ry="2.5"/>
   <rect x="277" y="156" width="26" height="10" rx="3" fill="url(#gChromeX)"/>
-  <rect x="283" y="82" width="14" height="76" rx="3" fill="url(#gChromeX)"/>
-  <path d="M290 90H202Q194 90 194 98V100" stroke="url(#gChromeY)" fill="none" stroke-width="10" stroke-linecap="round"/>
+  <rect x="283" y="82" width="14" height="76" rx="3" fill="url(#gChromeX)" filter="url(#fxShS)"/><rect x="286" y="86" width="2.4" height="68" rx="1.2" fill="#fff" opacity=".75"/>
+  <path d="M290 90H202Q194 90 194 98V100" stroke="url(#gChromeY)" fill="none" stroke-width="10" stroke-linecap="round" filter="url(#fxShS)"/><path d="M284 87H203" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>
   <g id="stem"><rect x="284" y="66" width="12" height="18" rx="2" fill="url(#gChromeX)"/><rect class="chrome-dk" x="282" y="70" width="16" height="3"/></g>
-  <g id="handle"><rect x="262" y="57" width="44" height="9" rx="4.5" fill="url(#gChromeY)"/><circle cx="290" cy="62" r="8" fill="url(#gChromeX)"/><circle class="waterf" cx="290" cy="62" r="3"/></g>
+  <g id="handle" filter="url(#fxShS)"><rect x="262" y="57" width="44" height="9" rx="4.5" fill="url(#gChromeY)"/><rect x="266" y="58.5" width="34" height="2" rx="1" fill="#fff" opacity=".7"/><circle cx="290" cy="62" r="8" fill="url(#gChromeX)"/><circle class="waterf" cx="290" cy="62" r="3"/></g>
   <circle id="drop" class="drop waterf" cx="194" cy="106" r="3.2"/>
   <circle id="drop2" class="drop waterf" cx="301" cy="86" r="3"/>
   <rect width="360" height="300" fill="url(#gLight1)" pointer-events="none"/>
+  <rect width="360" height="300" fill="url(#gKey)" pointer-events="none"/>
+  <rect width="360" height="300" fill="url(#gVig)" pointer-events="none"/>
+
   <g id="spray" class="burst water-s" stroke-width="3" stroke-linecap="round"><path d="M290 52V34M276 56L264 42M304 56L316 42M270 66H252M310 66H328M280 46L274 30M300 46L306 30"/></g>
   <g id="shine" class="glow water-s" stroke-width="2" stroke-linecap="round"><path d="M194 112V122M184 114L178 120M204 114L210 120"/></g>
   <g class="hs" data-t="top" data-x="290" data-y="66" role="button" tabindex="0" aria-label="ראש הברז">
@@ -684,6 +812,22 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
 <template id="lv2">
 <svg id="scene" viewBox="0 0 360 300" role="img" aria-label="קיר בסלון עם שקע רופף ומוחשך, לוח חשמל ותנור מנותק">
   <defs>
+    <filter id="fxSh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity=".32"/></filter>
+    <filter id="fxShS" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#000" flood-opacity=".38"/></filter>
+    <radialGradient id="gVig" cx=".5" cy=".42" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+    <radialGradient id="gKey" cx=".78" cy="-.08" r=".95"><stop offset="0" stop-color="#FFF3D6" stop-opacity=".42"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gFloorW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5E38"/><stop offset=".2" stop-color="#C08A57"/><stop offset=".65" stop-color="#A97A4C"/><stop offset="1" stop-color="#83593A"/></linearGradient>
+    <linearGradient id="gContact" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gGlaze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".07"/></linearGradient>
+    <linearGradient id="gCab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B373E"/><stop offset=".5" stop-color="#465962"/><stop offset="1" stop-color="#28343A"/></linearGradient>
+    <linearGradient id="gCabIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1519"/><stop offset=".4" stop-color="#1C282E"/><stop offset="1" stop-color="#25333A"/></linearGradient>
+    <linearGradient id="gCounter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E6D3"/><stop offset=".45" stop-color="#D8C9B2"/><stop offset="1" stop-color="#B7A487"/></linearGradient>
+    <linearGradient id="gCyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".32" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="gCylY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="gPanelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#D3DADF"/></linearGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08D5F"/><stop offset=".45" stop-color="#9A7049"/><stop offset="1" stop-color="#6E4E32"/></linearGradient>
+    <radialGradient id="gCerR" cx=".32" cy=".25" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EEF2F4"/><stop offset="1" stop-color="#C9D2D7"/></radialGradient>
     <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-wall-top"/><stop offset="1" class="s-wall-bot"/></linearGradient>
     <linearGradient id="gPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s-plate"/><stop offset="1" class="s-plate-in"/></linearGradient>
     <radialGradient id="gScorch"><stop offset="0" class="s-scorch" stop-opacity=".75"/><stop offset="1" class="s-scorch" stop-opacity="0"/></radialGradient>
@@ -692,11 +836,10 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
     <radialGradient id="gLight2" cx=".1" cy="0" r="1"><stop offset="0" class="s-light" stop-opacity=".3"/><stop offset="1" class="s-light" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="360" height="260" fill="url(#gWall)"/>
-  <rect class="floor" x="0" y="258" width="360" height="42"/>
+  <rect x="0" y="226" width="360" height="32" fill="url(#gContact)"/><rect class="floor" x="0" y="258" width="360" height="42"/><rect x="0" y="258" width="360" height="5" fill="#000" opacity=".18"/><rect x="0" y="266" width="360" height="10" fill="#fff" opacity=".08"/>
   <path class="floor-line" stroke-width="1" d="M0 272H360M0 286H360M60 258V272M200 258V272M130 272V286M280 272V286M40 286V300M240 286V300"/>
   <rect class="base" x="0" y="250" width="360" height="9"/>
-  <rect class="shadowf" x="236" y="36" width="110" height="130" rx="7"/>
-  <rect class="panel" x="232" y="32" width="110" height="130" rx="6"/>
+  <rect class="panel" x="232" y="32" width="110" height="130" rx="6" filter="url(#fxSh)"/><rect x="234" y="33.5" width="106" height="2" rx="1" fill="#fff" opacity=".8"/>
   <rect class="breaker" x="240" y="40" width="94" height="10" rx="2"/>
   <rect class="panel-in" x="238" y="56" width="98" height="64" rx="3"/>
   <rect class="breaker" x="242" y="62" width="22" height="50" rx="2"/><rect class="toggle" x="249" y="68" width="8" height="12" rx="1.5"/><circle class="test-btn" cx="253" cy="100" r="3"/>
@@ -707,7 +850,7 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
   <rect class="breaker" x="320" y="62" width="12" height="50" rx="2"/><rect class="toggle" x="323" y="68" width="6" height="12" rx="1.5"/>
   <rect class="tape" x="242" y="124" width="22" height="5" rx="1"/><rect class="tape" x="268" y="124" width="12" height="5" rx="1"/><rect class="tape" x="281" y="124" width="12" height="5" rx="1"/><rect class="tape" x="294" y="124" width="12" height="5" rx="1"/><rect class="tape" x="307" y="124" width="12" height="5" rx="1"/><rect class="tape" x="320" y="124" width="12" height="5" rx="1"/>
   <ellipse class="shadowf" cx="56" cy="254" rx="34" ry="3"/>
-  <rect class="heater" x="26" y="198" width="10" height="52" rx="5"/><rect class="heater" x="38" y="196" width="10" height="54" rx="5"/><rect class="heater" x="50" y="196" width="10" height="54" rx="5"/><rect class="heater" x="62" y="196" width="10" height="54" rx="5"/><rect class="heater" x="74" y="198" width="10" height="52" rx="5"/>
+  <rect class="heater" x="26" y="198" width="10" height="52" rx="5"/><rect class="heater" x="38" y="196" width="10" height="54" rx="5"/><rect class="heater" x="50" y="196" width="10" height="54" rx="5"/><rect class="heater" x="62" y="196" width="10" height="54" rx="5"/><rect class="heater" x="74" y="198" width="10" height="52" rx="5"/><g fill="url(#gCyl)"><rect x="26" y="198" width="10" height="52" rx="5"/><rect x="38" y="196" width="10" height="54" rx="5"/><rect x="50" y="196" width="10" height="54" rx="5"/><rect x="62" y="196" width="10" height="54" rx="5"/><rect x="74" y="198" width="10" height="52" rx="5"/></g>
   <path class="cord" d="M80 240C110 256 150 258 176 250"/>
   <rect class="heater" x="174" y="244" width="13" height="10" rx="2"/>
   <ellipse cx="152" cy="132" rx="26" ry="16" fill="url(#gScorch)"/>
@@ -726,13 +869,16 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
     <circle id="beam" class="glow" cx="122" cy="217" r="28" fill="url(#gBeam)"/>
   </g>
   <g id="plate" class="loose">
-    <rect class="shadowf" x="101" y="126" width="74" height="74" rx="10"/>
-    <rect class="plate-edge" x="98" y="122" width="74" height="74" rx="10" fill="url(#gPlate)"/>
+    <rect class="plate-edge" x="98" y="122" width="74" height="74" rx="10" fill="url(#gPlate)" filter="url(#fxSh)"/><path d="M104 124H166" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="135" cy="159" r="25.5" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="2"/>
     <circle class="plate-in" cx="135" cy="159" r="25"/>
     <circle class="hole" cx="135" cy="149" r="3.6"/><circle class="hole" cx="126.5" cy="166" r="3.6"/><circle class="hole" cx="143.5" cy="166" r="3.6"/>
     <circle cx="135" cy="189" r="2.6" fill="url(#gChromeX2)"/>
   </g>
   <rect width="360" height="300" fill="url(#gLight2)" pointer-events="none"/>
+  <rect width="360" height="300" fill="url(#gKey)" pointer-events="none"/>
+  <rect width="360" height="300" fill="url(#gVig)" pointer-events="none"/>
+
   <g id="spark" class="burst spark-s"><path d="M108 138l9 7-7 4 11 6M162 138l-9 7 7 4-11 6M135 118l-4 9 7 2-5 10M112 178l10-3-2 7 9-2"/></g>
   <circle id="okRing" class="glow okring" cx="135" cy="159" r="46"/>
   <g class="hs" data-t="panel" data-x="288" data-y="88" role="button" tabindex="0" aria-label="לוח החשמל">
@@ -748,15 +894,31 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
 <template id="lv3">
 <svg id="scene" viewBox="0 0 360 300" role="img" aria-label="קיר בחדר, מדף וערימת ספרים על הרצפה">
   <defs>
+    <filter id="fxSh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity=".32"/></filter>
+    <filter id="fxShS" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#000" flood-opacity=".38"/></filter>
+    <radialGradient id="gVig" cx=".5" cy=".42" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+    <radialGradient id="gKey" cx=".78" cy="-.08" r=".95"><stop offset="0" stop-color="#FFF3D6" stop-opacity=".42"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gFloorW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5E38"/><stop offset=".2" stop-color="#C08A57"/><stop offset=".65" stop-color="#A97A4C"/><stop offset="1" stop-color="#83593A"/></linearGradient>
+    <linearGradient id="gContact" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gGlaze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".07"/></linearGradient>
+    <linearGradient id="gCab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B373E"/><stop offset=".5" stop-color="#465962"/><stop offset="1" stop-color="#28343A"/></linearGradient>
+    <linearGradient id="gCabIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1519"/><stop offset=".4" stop-color="#1C282E"/><stop offset="1" stop-color="#25333A"/></linearGradient>
+    <linearGradient id="gCounter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E6D3"/><stop offset=".45" stop-color="#D8C9B2"/><stop offset="1" stop-color="#B7A487"/></linearGradient>
+    <linearGradient id="gCyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".32" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="gCylY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="gPanelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#D3DADF"/></linearGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08D5F"/><stop offset=".45" stop-color="#9A7049"/><stop offset="1" stop-color="#6E4E32"/></linearGradient>
+    <radialGradient id="gCerR" cx=".32" cy=".25" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EEF2F4"/><stop offset="1" stop-color="#C9D2D7"/></radialGradient>
     <linearGradient id="gWall3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-wall-top"/><stop offset="1" class="s-wall-bot"/></linearGradient>
     <radialGradient id="gLight3" cx=".85" cy="0" r="1"><stop offset="0" class="s-light" stop-opacity=".35"/><stop offset="1" class="s-light" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="360" height="260" fill="url(#gWall3)"/>
-  <rect class="floor" x="0" y="258" width="360" height="42"/>
+  <rect x="0" y="226" width="360" height="32" fill="url(#gContact)"/><rect class="floor" x="0" y="258" width="360" height="42"/><rect x="0" y="258" width="360" height="5" fill="#000" opacity=".18"/><rect x="0" y="266" width="360" height="10" fill="#fff" opacity=".08"/>
   <path class="floor-line" stroke-width="1" d="M0 272H360M0 286H360M70 258V272M210 258V272M140 272V286M290 272V286"/>
   <rect class="base" x="0" y="250" width="360" height="9"/>
-  <rect class="plate-edge" x="252" y="188" width="30" height="30" rx="5" fill="var(--plate)"/><circle class="hole" cx="262" cy="203" r="2"/><circle class="hole" cx="272" cy="203" r="2"/>
-  <rect x="262" y="40" width="64" height="48" rx="3" fill="var(--plate)" stroke="var(--cabinet)" stroke-width="3"/><path d="M268 80l14-18 10 10 8-8 20 16z" fill="var(--wire-green)" opacity=".7"/><circle cx="312" cy="52" r="5" fill="var(--spark)"/>
+  <rect class="plate-edge" x="252" y="188" width="30" height="30" rx="5" fill="var(--plate)" filter="url(#fxShS)"/><circle class="hole" cx="262" cy="203" r="2"/><circle class="hole" cx="272" cy="203" r="2"/>
+  <rect x="262" y="40" width="64" height="48" rx="3" fill="var(--plate)" stroke="var(--cabinet)" stroke-width="3" filter="url(#fxSh)"/><path d="M268 80l14-18 10 10 8-8 20 16z" fill="var(--wire-green)" opacity=".7"/><circle cx="312" cy="52" r="5" fill="var(--spark)"/><rect x="265" y="43" width="58" height="42" fill="url(#gGlaze)"/>
   <path id="pipeLine" class="gone" d="M267 0V188" stroke="var(--bad)" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
   <text id="pipeLbl" class="lbl gone" x="267" y="150" text-anchor="middle">צינור</text>
   <g id="mk1" class="gone"><path d="M105 115l10 10M115 115l-10 10" stroke="var(--ink)" stroke-width="2"/></g>
@@ -764,11 +926,14 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
   <g id="holes" class="gone"><circle class="hole" cx="110" cy="120" r="4"/><circle class="hole" cx="190" cy="120" r="4"/></g>
   <g id="dowels" class="gone"><circle cx="110" cy="120" r="4.5" fill="var(--copper)"/><circle cx="190" cy="120" r="4.5" fill="var(--copper)"/></g>
   <g id="brk" class="gone" fill="var(--chrome)" stroke="var(--chrome-dk)" stroke-width="1"><path d="M105 112h10v30h-4v-22h-6zM105 112h26v5h-26z"/><path d="M185 112h10v30h-4v-22h-6zM185 112h26v5h-26z"/></g>
-  <g id="shelfUp" class="gone"><rect class="shadowf" x="86" y="112" width="140" height="6"/><rect x="84" y="104" width="140" height="9" rx="2" fill="var(--tray)" stroke="var(--floor-line)"/></g>
-  <g id="booksUp" class="gone"><rect x="100" y="76" width="12" height="28" fill="var(--wire-blue)"/><rect x="113" y="70" width="10" height="34" fill="var(--bad)"/><rect x="124" y="80" width="14" height="24" fill="var(--wire-green)"/><rect x="139" y="74" width="9" height="30" fill="var(--spark)"/><rect x="176" y="86" width="22" height="18" rx="9" fill="var(--copper)"/><path d="M187 86c-6-12 2-20 0-26M187 86c6-10 0-16 6-22" stroke="var(--wire-green)" stroke-width="2.5" fill="none"/></g>
-  <g id="boardFloor"><ellipse class="shadowf" cx="318" cy="256" rx="26" ry="3"/><rect x="300" y="112" width="10" height="142" rx="2" fill="var(--tray)" stroke="var(--floor-line)" transform="rotate(8 305 254)"/></g>
-  <g id="booksFloor"><ellipse class="shadowf" cx="52" cy="256" rx="34" ry="3"/><rect x="24" y="244" width="52" height="10" fill="var(--wire-blue)"/><rect x="28" y="234" width="46" height="10" fill="var(--bad)"/><rect x="26" y="224" width="50" height="10" fill="var(--wire-green)"/><rect x="32" y="214" width="40" height="10" fill="var(--spark)"/></g>
+  <g id="shelfUp" class="gone"><rect x="84" y="104" width="140" height="9" rx="2" fill="url(#gWood)" stroke="var(--floor-line)" filter="url(#fxSh)"/><path d="M86 105.5H222" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/></g>
+  <g id="booksUp" class="gone" filter="url(#fxShS)"><rect x="100" y="76" width="12" height="28" fill="var(--wire-blue)"/><rect x="113" y="70" width="10" height="34" fill="var(--bad)"/><rect x="124" y="80" width="14" height="24" fill="var(--wire-green)"/><rect x="139" y="74" width="9" height="30" fill="var(--spark)"/><rect x="176" y="86" width="22" height="18" rx="9" fill="var(--copper)"/><path d="M187 86c-6-12 2-20 0-26M187 86c6-10 0-16 6-22" stroke="var(--wire-green)" stroke-width="2.5" fill="none"/><g fill="url(#gCyl)"><rect x="100" y="76" width="12" height="28"/><rect x="113" y="70" width="10" height="34"/><rect x="124" y="80" width="14" height="24"/><rect x="139" y="74" width="9" height="30"/><rect x="176" y="86" width="22" height="18" rx="9"/></g></g>
+  <g id="boardFloor"><ellipse class="shadowf" cx="318" cy="256" rx="26" ry="3"/><rect x="300" y="112" width="10" height="142" rx="2" fill="url(#gWood)" stroke="var(--floor-line)" transform="rotate(8 305 254)" filter="url(#fxShS)"/></g>
+  <g id="booksFloor"><ellipse class="shadowf" cx="52" cy="256" rx="34" ry="3"/><rect x="24" y="244" width="52" height="10" fill="var(--wire-blue)"/><rect x="28" y="234" width="46" height="10" fill="var(--bad)"/><rect x="26" y="224" width="50" height="10" fill="var(--wire-green)"/><rect x="32" y="214" width="40" height="10" fill="var(--spark)"/><g fill="url(#gCylY)"><rect x="24" y="244" width="52" height="10"/><rect x="28" y="234" width="46" height="10"/><rect x="26" y="224" width="50" height="10"/><rect x="32" y="214" width="40" height="10"/></g></g>
   <rect width="360" height="300" fill="url(#gLight3)" pointer-events="none"/>
+  <rect width="360" height="300" fill="url(#gKey)" pointer-events="none"/>
+  <rect width="360" height="300" fill="url(#gVig)" pointer-events="none"/>
+
   <circle id="okRing3" class="glow okring" cx="154" cy="104" r="78"/>
   <g class="hs" data-t="wall" data-x="150" data-y="120" role="button" tabindex="0" aria-label="הקיר, מקום המדף">
     <circle class="hit" cx="150" cy="120" r="56"/><circle class="ring" cx="150" cy="120" r="54"/><text class="lbl" x="150" y="190" text-anchor="middle">מקום המדף</text></g>
@@ -783,30 +948,46 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
 <template id="lv4">
 <svg id="scene" viewBox="0 0 360 300" role="img" aria-label="חדר שירותים: אסלה עם מיכל הדחה, וברז ניל בקיר">
   <defs>
+    <filter id="fxSh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity=".32"/></filter>
+    <filter id="fxShS" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#000" flood-opacity=".38"/></filter>
+    <radialGradient id="gVig" cx=".5" cy=".42" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+    <radialGradient id="gKey" cx=".78" cy="-.08" r=".95"><stop offset="0" stop-color="#FFF3D6" stop-opacity=".42"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gFloorW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5E38"/><stop offset=".2" stop-color="#C08A57"/><stop offset=".65" stop-color="#A97A4C"/><stop offset="1" stop-color="#83593A"/></linearGradient>
+    <linearGradient id="gContact" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gGlaze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".07"/></linearGradient>
+    <linearGradient id="gCab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B373E"/><stop offset=".5" stop-color="#465962"/><stop offset="1" stop-color="#28343A"/></linearGradient>
+    <linearGradient id="gCabIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1519"/><stop offset=".4" stop-color="#1C282E"/><stop offset="1" stop-color="#25333A"/></linearGradient>
+    <linearGradient id="gCounter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E6D3"/><stop offset=".45" stop-color="#D8C9B2"/><stop offset="1" stop-color="#B7A487"/></linearGradient>
+    <linearGradient id="gCyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".32" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="gCylY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="gPanelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#D3DADF"/></linearGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08D5F"/><stop offset=".45" stop-color="#9A7049"/><stop offset="1" stop-color="#6E4E32"/></linearGradient>
+    <radialGradient id="gCerR" cx=".32" cy=".25" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EEF2F4"/><stop offset="1" stop-color="#C9D2D7"/></radialGradient>
     <linearGradient id="gCer4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s-ceramic"/><stop offset="1" class="s-ceramic-in"/></linearGradient>
     <radialGradient id="gLight4" cx=".1" cy="0" r="1"><stop offset="0" class="s-light" stop-opacity=".35"/><stop offset="1" class="s-light" stop-opacity="0"/></radialGradient>
   </defs>
   <rect class="tile-bg" width="360" height="260"/>
-  <path class="tile-line" stroke-width="1" d="M0 52H360M0 104H360M0 156H360M0 208H360M60 0V260M120 0V260M180 0V260M240 0V260M300 0V260"/>
-  <rect class="floor" x="0" y="258" width="360" height="42"/>
+  <pattern id="tile4" width="60" height="52" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="58" height="50" rx="1.5" fill="url(#gGlaze)"/></pattern><rect width="360" height="260" fill="url(#tile4)"/><path class="tile-line" stroke-width="1.2" d="M0 52H360M0 104H360M0 156H360M0 208H360M60 0V260M120 0V260M180 0V260M240 0V260M300 0V260"/>
+  <rect x="0" y="226" width="360" height="32" fill="url(#gContact)"/><rect class="floor" x="0" y="258" width="360" height="42"/><rect x="0" y="258" width="360" height="5" fill="#000" opacity=".18"/><rect x="0" y="266" width="360" height="10" fill="#fff" opacity=".08"/>
   <path class="floor-line" stroke-width="1" d="M0 272H360M0 286H360M90 258V272M230 258V272M160 272V286M310 272V286"/>
   <!-- supply -->
   <path d="M60 226C96 226 100 190 128 172" stroke="var(--chrome-dk)" stroke-width="4" fill="none" stroke-linecap="round"/>
   <rect class="chrome-dk" x="30" y="221" width="16" height="10" rx="2"/>
-  <circle class="chrome" cx="52" cy="226" r="10"/>
+  <circle class="chrome" cx="52" cy="226" r="10" filter="url(#fxShS)"/><circle cx="49" cy="223" r="3" fill="#fff" opacity=".7"/>
   <g id="tValve"><rect class="waterf" x="48" y="204" width="8" height="26" rx="4"/></g>
   <!-- bowl -->
   <ellipse class="shadowf" cx="196" cy="259" rx="62" ry="4"/>
   <path d="M168 232h56v26h-56z" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/>
-  <path d="M126 204c0 22 30 32 70 32s70-10 70-32z" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/>
-  <ellipse cx="196" cy="204" rx="72" ry="15" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/>
+  <path d="M126 204c0 22 30 32 70 32s70-10 70-32z" fill="url(#gCerR)" stroke="var(--chrome)" stroke-width="1.5" filter="url(#fxSh)"/><path d="M134 210c8 14 30 20 56 21" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="196" cy="204" rx="72" ry="15" fill="url(#gCerR)" stroke="var(--chrome)" stroke-width="1.5"/>
   <ellipse class="ceramic-in" cx="196" cy="205" rx="56" ry="10"/>
   <ellipse id="bowlWater" class="waterf" cx="196" cy="207" rx="38" ry="6" opacity=".55"/>
   <ellipse id="bowlDye" class="dyeF gone" cx="196" cy="207" rx="38" ry="6" opacity=".7"/>
   <path id="run4" class="trickle" d="M150 200q4 4 8 0M232 200q4 4 8 0M190 197q4 4 8 0"/>
   <!-- tank -->
   <rect x="166" y="170" width="60" height="24" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/>
-  <rect x="122" y="60" width="148" height="112" rx="8" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/>
+  <rect x="122" y="60" width="148" height="112" rx="8" fill="url(#gCerR)" stroke="var(--chrome)" stroke-width="1.5" filter="url(#fxSh)"/><rect x="128" y="66" width="7" height="100" rx="3.5" fill="#fff" opacity=".55"/>
   <g id="inside" class="gone">
     <rect class="cab-in" x="132" y="68" width="128" height="96" rx="4"/>
     <rect id="tankWater" class="waterf" x="132" y="92" width="128" height="72" opacity=".6"/>
@@ -815,21 +996,24 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
     <text class="lbl" x="232" y="82" text-anchor="middle" style="font-size:9px">גלישה</text>
     <rect class="chrome-dk" x="146" y="76" width="7" height="84" rx="2"/>
     <rect id="float4" x="140" y="88" width="19" height="15" rx="3" fill="var(--bad)"/>
-    <path d="M170 78L208 152" stroke="var(--chrome)" stroke-width="1.5" stroke-dasharray="2 2" fill="none"/>
+    <rect x="181" y="100" width="18" height="56" rx="3" fill="var(--pvc)" stroke="var(--chrome-dk)" stroke-width="1"/><rect x="177" y="95" width="26" height="7" rx="2" fill="var(--chrome)"/>
     <ellipse id="flapOld" class="washer-old" cx="190" cy="159" rx="13" ry="4.5"/>
     <ellipse id="flapNew" class="washer-new gone" cx="190" cy="159" rx="13" ry="4.5"/>
   </g>
-  <g id="lid4"><rect x="116" y="48" width="160" height="16" rx="6" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5"/></g>
-  <g id="lidFloor" class="gone"><ellipse class="shadowf" cx="322" cy="257" rx="30" ry="3"/><rect x="292" y="238" width="62" height="14" rx="5" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5" transform="rotate(-8 322 245)"/></g>
-  <rect class="chrome" x="100" y="86" width="26" height="9" rx="4"/><circle class="chrome-dk" cx="122" cy="90" r="6"/>
+  <g id="lid4" filter="url(#fxShS)"><rect x="116" y="48" width="160" height="16" rx="6" fill="url(#gCerR)" stroke="var(--chrome)" stroke-width="1.5"/><path d="M122 51H270" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><rect x="180" y="40" width="32" height="10" rx="5" fill="var(--chrome)" stroke="var(--chrome-dk)"/><path d="M196 40v10" stroke="var(--chrome-dk)"/></g>
+  <g id="lidFloor" class="gone"><ellipse class="shadowf" cx="322" cy="257" rx="30" ry="3"/><rect x="292" y="238" width="62" height="14" rx="5" fill="url(#gCer4)" stroke="var(--chrome)" stroke-width="1.5" transform="rotate(-8 322 245)"/><rect x="262" y="250" width="22" height="7" rx="3.5" fill="var(--chrome)" stroke="var(--chrome-dk)"/></g>
+  
   <rect width="360" height="300" fill="url(#gLight4)" pointer-events="none"/>
+  <rect width="360" height="300" fill="url(#gKey)" pointer-events="none"/>
+  <rect width="360" height="300" fill="url(#gVig)" pointer-events="none"/>
+
   <circle id="okRing4" class="glow okring" cx="196" cy="130" r="96"/>
   <g class="hs" data-t="lid" data-x="196" data-y="52" role="button" tabindex="0" aria-label="מכסה המיכל">
     <circle class="hit" cx="196" cy="50" r="26"/><circle class="ring" cx="196" cy="50" r="24"/><text class="lbl" x="196" y="22" text-anchor="middle">מכסה המיכל</text></g>
-  <g class="hs" id="hsTank" data-t="tank" data-x="196" data-y="120" role="button" tabindex="0" aria-label="פנים המיכל">
-    <circle class="hit" cx="196" cy="120" r="40"/><circle class="ring" cx="196" cy="120" r="38"/><text class="lbl" x="300" y="124" text-anchor="middle">פנים המיכל</text></g>
-  <g class="hs" data-t="handle" data-x="106" data-y="90" role="button" tabindex="0" aria-label="ידית ההדחה">
-    <circle class="hit" cx="104" cy="90" r="22"/><circle class="ring" cx="104" cy="90" r="20"/><text class="lbl" x="66" y="64" text-anchor="middle">ידית ההדחה</text></g>
+  <g class="hs" id="hsTank" data-t="tank" data-x="148" data-y="106" role="button" tabindex="0" aria-label="פנים המיכל">
+    <circle class="hit" cx="148" cy="106" r="25"/><circle class="ring" cx="148" cy="106" r="23"/><text class="lbl" x="312" y="98" text-anchor="middle">פנים המיכל</text></g>
+  <g class="hs" id="hsMech" data-t="mech" data-x="192" data-y="134" role="button" tabindex="0" aria-label="מנגנון ההדחה">
+    <circle class="hit" cx="192" cy="134" r="22"/><circle class="ring" cx="192" cy="134" r="20"/><text class="lbl" x="312" y="150" text-anchor="middle">מנגנון ההדחה</text></g>
   <g class="hs" data-t="valve" data-x="52" data-y="226" role="button" tabindex="0" aria-label="ברז הניל">
     <circle class="hit" cx="52" cy="222" r="26"/><circle class="ring" cx="52" cy="222" r="24"/><text class="lbl" x="56" y="188" text-anchor="middle">ברז הניל</text></g>
 </svg>
@@ -837,6 +1021,23 @@ h1,.goal,.gtitle,.card h2,.job-title,.item-name,.jobs-h{letter-spacing:-.01em}
 
 <script>
 (function(){
+const LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='he'){localStorage.setItem('fixit-lang',q);return q;}return localStorage.getItem('fixit-lang')==='en'?'en':'he';}catch(e){return 'he';}})();
+const I18N={"js": {" (בעיגול הכתום). בחר כלי.": " (orange circle). Pick a tool.", " · בקופה ": " · balance: ", " · הוצאות על כלים: ": " · tool costs: ", " · מצב מקצוען<\/span><span class=\"job-title\">": " · Pro mode<\/span><span class=\"job-title\">", " · ספר הדרכה": " · Manual", " · תקן את זה": " · Fix It", " בחנות הקרובה. ": ". ", " טיפות בוזבזו": " drops wasted", " כוכבים": " stars", " כוכבים מתוך 3": " of 3 stars", " כוכבים מתוך 3\">": " of 3 stars\">", " כלים. היד תמיד איתך.": " tools. Your hands always come along.", " לדרגת ": " to reach ", " מצא למה, ותקן.": " Find out why, and fix it.", " מצא מה פגום ותקן.": " Find the fault and fix it.", " מתוך ": " of ", " מתוך 3 כוכבים<\/span>": " of 3 stars<\/span>", " מ״מ · היעד 40": " mm · target 40", " מ״מ מתוך 10 מ״מ": " mm of 10 mm", " סיבובים": " turns", " ₪ · דרגה: ": " ₪ · rank: ", " ₪ · חסרים ": " ₪ · short ", " ₪ יורדים מהשכר.": " ₪ comes off your pay.", " ₪) · רצף של ": " ₪) · streak: ", ", או הקש על כלי ואז על החלק.": ", or tap a tool and then the part.", ". הכלי לא בארגז: לחץ על ״חסר כלי?״": ". That tool is not in your box: tap “Missing a tool?”", ". מעכשיו זה בארגז שלך.": ". It stays in your toolbox now.", ". עשר דקות עבודה הלכו.": ". Ten minutes of work gone.", "0V · אין מתח": "0V · no voltage", "0–60 ₪ (כיוונון או אטם)": "0–60 ₪ (adjustment or seal)", "20–40 ₪ (דיבלים וברגים)": "20–40 ₪ (anchors and screws)", "5–80 ₪ (אטם, טבעת או מחסנית)": "5–80 ₪ (washer, O-ring or cartridge)", "<\/span><\/div><div class=\"est\">הערכה בלבד, המחירים משתנים לפי אזור ודחיפות.<\/div><div class=\"when\"><b>מתי להזמין איש מקצוע:<\/b> ": "<\/span><\/div><div class=\"est\">Estimate only. Prices vary by area and urgency.<\/div><div class=\"when\"><b>When to call a pro:<\/b> ", "<\/span><\/div><div class=\"row\"><b>לבד<\/b><span>": "<\/span><\/div><div class=\"row\"><b>DIY<\/b><span>", "<\/svg><\/span><span>חסר כלי?<\/span>": "<\/svg><\/span><span>Missing a tool?<\/span>", "<div class=\"row\"><b>איש מקצוע<\/b><span>": "<div class=\"row\"><b>A pro<\/b><span>", "<rect class=\"breakerF\" x=\"58\" y=\"18\" width=\"84\" height=\"164\" rx=\"8\"/><text class=\"dtxt\" x=\"100\" y=\"40\" text-anchor=\"middle\">מופעל<\/text><text class=\"dtxt\" x=\"100\" y=\"170\" text-anchor=\"middle\">מנותק<\/text>": "<rect class=\"breakerF\" x=\"58\" y=\"18\" width=\"84\" height=\"164\" rx=\"8\"/><text class=\"dtxt\" x=\"100\" y=\"40\" text-anchor=\"middle\">ON<\/text><text class=\"dtxt\" x=\"100\" y=\"170\" text-anchor=\"middle\">OFF<\/text>", "<rect class=\"plateInF\" x=\"118\" y=\"14\" width=\"68\" height=\"172\" rx=\"4\"/><path d=\"M118 14V186\" stroke=\"#15191E\" stroke-width=\"2\"/><text class=\"dtxt\" x=\"152\" y=\"34\" text-anchor=\"middle\">קיר<\/text><rect x=\"118\" y=\"93\" width=\"44\" height=\"14\" fill=\"#15191E\" opacity=\".12\"/><path d=\"M162 86v28\" stroke=\"#178A52\" stroke-width=\"3\" stroke-dasharray=\"3 3\"/>": "<rect class=\"plateInF\" x=\"118\" y=\"14\" width=\"68\" height=\"172\" rx=\"4\"/><path d=\"M118 14V186\" stroke=\"#15191E\" stroke-width=\"2\"/><text class=\"dtxt\" x=\"152\" y=\"34\" text-anchor=\"middle\">Wall<\/text><rect x=\"118\" y=\"93\" width=\"44\" height=\"14\" fill=\"#15191E\" opacity=\".12\"/><path d=\"M162 86v28\" stroke=\"#178A52\" stroke-width=\"3\" stroke-dasharray=\"3 3\"/>", "<span class=\"done-tag\">בוצע · ": "<span class=\"done-tag\">Done · ", "<span class=\"job-go\">צא לקריאה<\/span>": "<span class=\"job-go\">Take the job<\/span>", "<span class=\"job-tag up\">שדרוג<\/span>": "<span class=\"job-tag up\">Upgrade<\/span>", "° מתוך 90°": "° of 90°", "אבחן מה פגום, והחלף אותו בחלק המתאים": "Diagnose the faulty part and replace it", "אבחנת נכון. האטם בתחתית המנגנון היה שחוק, ולכן הברז לא נסגר עד הסוף.": "Right diagnosis. The washer at the bottom of the stem was worn, so the tap never closed fully.", "אבחנת נכון. המחסנית, הלב של הברז, הייתה שבורה, ולכן הידית לא תפסה. במקרה כזה מחליפים את כולה.": "Right diagnosis. The cartridge, the heart of the tap, was broken, so the handle had nothing to grip. In that case you replace the whole thing.", "אבחנת נכון. טבעת ה-O שאוטמת את ציר המנגנון הייתה בלויה, ולכן המים ברחו ליד הידית.": "Right diagnosis. The O-ring that seals the stem was worn, so water escaped around the handle.", "אחרי ההידוק מושכים קלות בחוט ובודקים שהוא תפוס.": "After tightening, give the wire a light tug to make sure it holds.", "אחרי כיוונון מדיחים ובודקים: המים נעצרים כשני סנטימטרים מתחת לגלישה.": "After adjusting, flush and check: the water should stop about 2 cm below the overflow.", "אחרי עשר דקות המים באסלה נצבעו, בלי שהדחת. המים דולפים דרך האטם שבתחתית מנגנון ההדחה.": "Ten minutes later the bowl water is colored, and nobody flushed. Water is leaking past the seal at the bottom of the flush valve.", "אחרי עשר דקות המים באסלה נשארו נקיים. האטם של מנגנון ההדחה אוטם.": "Ten minutes later the bowl water is still clear. The flush valve seal is holding.", "אטם הדחה": "Flush seal", "אטם הדחה ← מנגנון ההדחה": "Flush seal → flush valve", "אטם חדש": "New washer", "אטם חדש במקום, והמנגנון נעול חזרה ברבע סיבוב.": "New seal in place, and the flush valve is locked back with a quarter turn.", "אטם חדש במקום. זו הסיבה הנפוצה ביותר לטפטוף.": "New washer in place. That is the most common cause of a drip.", "אטם חדש ← המנגנון שבמגש": "New washer → the stem in the tray", "אין כאן מה לפתוח במפתח. החלקים במיכל נפתחים ביד, ופלסטיק נשבר מכוח.": "Nothing here to open with a wrench. Tank parts come apart by hand, and plastic cracks under force.", "אין צורך לסגור מים בשביל לכוון מצוף. צריך דווקא לראות את המים.": "No need to shut off the water to adjust a float. You actually need to see the water.", "איפה בדיוק לקדוח? קודם מסמנים את שתי הנקודות.": "Drill where, exactly? Mark both points first.", "איפה: ": "Where: ", "אם תדיח עכשיו, המיכל פשוט יתמלא שוב. קודם סוגרים את ברז הניל.": "Flush now and the tank just refills. Shut the valve first.", "אסלה": "Toilet", "אסלה דולפת יכולה לבזבז מאות ליטרים ביום, ולרוב בשקט. בדיקת צבע מאכל לוקחת עשר דקות ומגלה את זה. בצע את הקריאה שוב כדי לפגוש תקלה אחרת.": "A leaking toilet can waste hundreds of liters a day, usually silently. A food coloring test takes ten minutes and catches it. Take the call again to meet a different fault.", "את הנקודה השנייה מסמנים רק עם פלס. העין מטעה.": "The second point is marked with a level only. Your eye will lie to you.", "באזור הירוק. הרם את האצבע כדי לסיים.": "In the green zone. Lift your finger to finish.", "בארגז שלך ✓": "In your toolbox ✓", "בדוק את גובה המים במיכל": "Check the water level in the tank", "בדוק שאין צנרת או חשמל במקום הקידוח": "Make sure there are no pipes or wires where you will drill", "בדוק שהמדף יצא ישר": "Check that the shelf came out level", "בדיקת צבע מאכל שוללת דליפה נוספת דרך האטם של מנגנון ההדחה.": "The food coloring test rules out a second leak past the flush valve seal.", "בדרך ל-": "On track for ", "בדרך: סיפון סתום, תריס תקוע, מנורה מהבהבת.": "Coming soon: blocked drain, stuck shutter, flickering light.", "בודק אם יש מתח לפני שנוגעים. חובה בכל עבודת חשמל.": "Tells you if a wire is live before you touch it. A must for any electrical work.", "בודק דיגיטלי": "Digital tester", "בודק מתח": "Voltage tester", "בודק מתח ← השקע": "Voltage tester → the socket", "בודקים שוב עם פלס לפני שמעמיסים.": "Check again with the level before loading it.", "בודק…": "Testing…", "בוטל. בחר כלי מחדש.": "Canceled. Pick a tool again.", "בוצע.": "Done.", "בוצע. קריאה חדשה מחכה מחר.": "Done. A new call is waiting tomorrow.", "בורג בלי דיבל לא יחזיק בקיר. קודם דיבלים.": "A screw without an anchor won't hold in the wall. Anchors first.", "בכיוון הזה המצוף עולה, והמים יגלשו עוד יותר.": "That way the float goes up, and the water overflows even more.", "בלי טיפה מבוזבזת": "no water wasted", "בלי טעויות": "No mistakes", "בלי סימון על התמונה ובלי רמזים. בונוס 50 ₪.": "No orange circle and no hints. 50 ₪ bonus.", "בלי רמזים": "no hints", "בעל מקצוע": "Pro", "בצע שוב": "Do it again", "ברוב המקרים הטפטוף נגרם מאטם גומי שחוק.": "Most drips come from a worn rubber washer.", "ברז הניל": "shutoff valve", "ברז הניל סגור. המיכל לא יתמלא מחדש.": "The shutoff valve is closed. The tank won't refill.", "ברז הניל סגור. עכשיו אפשר לעבוד בלי הצפה.": "The shutoff valve is closed. Now you can work without a flood.", "ברז הניל עצמו דולף או תקוע, או רטיבות בתוך הקיר.": "The shutoff valve itself leaks or is stuck, or there is damp inside the wall.", "ברז מטפטף": "Dripping tap", "ברז שמטפטף טיפה בשנייה מבזבז אלפי ליטרים בשנה. החלפת אטם עולה כמה שקלים.": "A tap dripping once a second wastes thousands of liters a year. A new washer costs a few shekels.", "גובה המים נקבע בכיוונון המצוף שבמנגנון המילוי, בלי להחליף שום חלק.": "The water level is set by adjusting the float on the fill valve. No parts to replace.", "גובה המים תקין, אז המצוף בסדר. הבעיה במקום אחר.": "The water level is fine, so the float is fine. The problem is somewhere else.", "גלאי צנרת": "Pipe detector", "גלאי צנרת ← מקום המדף": "Pipe detector → shelf spot", "גרור את הבידוד שמאלה, בכיוון החץ, כדי לקלף אותו.": "Drag the insulation left, along the arrow, to strip it.", "גרור את הגלאי לאורך הקיר, בכיוון החץ, והקשב לצפצוף.": "Drag the detector along the wall, along the arrow, and listen for the beep.", "גרור את המפסק למטה כדי לנתק.": "Drag the breaker down to cut the power.", "גרור את המפסק למעלה כדי להחזיר חשמל.": "Drag the breaker up to restore power.", "גרור כלי מהארגז אל ": "Drag a tool onto the ", "דיבלים": "Anchors", "דיבלים ← מקום המדף": "Anchors → shelf spot", "דליפה ליד הידית": "Leak by the handle", "דליפה מסביב לידית: טבעת O בלויה על ציר המנגנון.": "Leak around the handle: a worn O-ring on the stem.", "דרגה: ": "Rank: ", "האטם לא הבעיה כאן. המים נשפכים לגלישה מלמעלה, אז מטפלים בגובה המים.": "The seal isn't the problem here. Water is spilling into the overflow from above, so you deal with the water level.", "האסלה שלא מפסיקה למלא": "The toilet that won't stop running", "האר על החוטים ומצא את התקלה": "Shine a light on the wires and find the fault", "הארגז מלא. הוצא כלי כדי להכניס אחר.": "Your box is full. Take a tool out to add another.", "הבא מהרכב · ": "From the van · ", "הבודק לא נדלק. אין מתח בשקע, אפשר להתחיל.": "The tester stays dark. The socket is dead, you can start.", "הבודק לא נדלק. אין מתח.": "The tester stays dark. No voltage.", "הבודק נדלק: יש מתח בשקע. קודם מורידים את המפסק בלוח.": "The tester lights up: the socket is live. Switch off the breaker first.", "הבועה בדיוק במרכז. המדף ישר.": "The bubble is dead center. The shelf is level.", "הבועה במרכז. שתי הנקודות באותו גובה בדיוק.": "Bubble centered. Both points are at exactly the same height.", "הברג את הזוויתנים לקיר": "Screw the brackets to the wall", "הברג החוצה את כפתור ההדחה והרם את המכסה": "Unscrew the flush button and lift the lid", "הברז המטפטף": "The dripping tap", "הברז מטפטף כבר שבוע. גרור כלי מהארגז אל החלק הנכון בתמונה. אפשר גם להקיש על כלי ואז על החלק.": "The tap has been dripping for a week. Drag a tool from the box onto the right part of the picture. You can also tap a tool and then the part.", "הגלאי צפצף מימין: עובר שם צינור, בקו ישר מעל השקע. במקום המדף הקיר נקי.": "The detector beeped on the right: there is a pipe there, straight above the socket. The shelf spot is clear.", "הגעת לדרגה הגבוהה ביותר": "You've reached the top rank", "הדח ובדוק איפה המילוי נעצר": "Flush and check where the fill stops", "הדיבל הוא מה שמחזיק את הבורג בקיר. בלעדיו הבורג נשלף.": "The anchor is what holds the screw in the wall. Without it, the screw pulls out.", "הדיבלים בפנים, בגובה פני הקיר.": "Anchors in, flush with the wall.", "הורד את ידית הברז": "Take off the tap handle", "הזוויתנים צמודים לקיר ולא זזים.": "The brackets sit tight against the wall and don't move.", "החוט מהודק. משיכה קלה מוודאת שהוא לא זז.": "The wire is tight. A light tug confirms it won't move.", "החוטים": "wires", "החור רדוד מדי, הדיבל יבלוט החוצה. קדח שוב עד האזור הירוק.": "The hole is too shallow, the anchor will stick out. Drill again to the green zone.", "החזק את הבודק עד סוף הבדיקה.": "Hold the tester until the test finishes.", "החזר את החשמל": "Restore the power", "החזר את המים ובדוק שהתיקון עבד": "Turn the water back on and check the fix", "החזר את המכסה והברג את הכפתור": "Put the lid back and screw in the button", "החזר את המנגנון והמסגרת": "Put the mechanism and the cover plate back", "החזר את המנגנון למקומו": "Put the stem back in", "החלף את האטם השחוק באטם חדש": "Replace the worn washer with a new one", "החלק הזה תקין, והחלפה שלו לא תפתור כלום. חשוב שוב על התלונה: ": "That part is fine, and replacing it fixes nothing. Think about the complaint again: ", "החשמל חזר, השקע יציב ועובד. העבודה גמורה.": "Power is back, and the socket is solid and working. Job done.", "הידית במקום.": "Handle on.", "הידית ירדה ומחכה במגש החלקים.": "The handle is off and waiting in the parts tray.", "הידית מחוברת בבורג, לרוב מתחת לכיסוי קטן.": "The handle is held by a screw, usually under a small cap.", "הידקת יותר מדי. ככה נהרסת ההברגה או נקרע האטם. שחרר מעט ונסה לעצור באזור הירוק.": "Too tight. That's how threads strip and washers tear. Back off a little and try to stop in the green zone.", "הכלי נכון, אבל לא כאן.": "Right tool, wrong place.", "הכנס דיבלים לחורים": "Push the anchors into the holes", "הכפתור בחוץ והמכסה בצד. ברוב המיכלים בארץ הכפתור הוא שמחזיק את המכסה, אז מתחילים ממנו.": "Button out, lid aside. On most cisterns here the button is what holds the lid, so you start with it.", "הלקוח: ": "The customer: ", "המדף": "shelf", "המדף במקום.": "Shelf in place.", "המיכל התמלא ונעצר. המים באסלה שקטים.": "The tank filled and stopped. The bowl is quiet.", "המיכל מתמלא לבד כל כמה דקות": "Tank refills on its own every few minutes", "המיכל ריק. עכשיו אפשר להגיע לאטם.": "The tank is empty. Now you can reach the seal.", "המילוי נעצר כשני סנטימטרים מתחת לצינור הגלישה. שם הוא צריך להיות.": "The fill stops about 2 cm below the overflow pipe. That's where it should be.", "המים חזרו, והברז יבש. העבודה גמורה.": "Water is back on and the tap is dry. Job done.", "המים כשני סנטימטרים מתחת לצינור הגלישה. הגובה תקין, אז המים בורחים ממקום אחר.": "The water is about 2 cm below the overflow pipe. The level is fine, so the water is escaping somewhere else.", "המים מגיעים עד שפת צינור הגלישה ונשפכים לתוכו. מנגנון המילוי מכוון גבוה מדי, ולכן הוא לא נסגר.": "The water reaches the top of the overflow pipe and spills in. The fill valve is set too high, so it never shuts off.", "המים עדיין פתוחים. פירוק עכשיו יהפוך את המטבח למזרקה. מתחילים תמיד בסגירת המים.": "The water is still on. Taking it apart now turns the kitchen into a fountain. Always start by shutting off the water.", "המכסה והכפתור במקום, והאסלה שקטה. העבודה גמורה.": "Lid and button back on, and the toilet is quiet. Job done.", "המכסה עדיין במקום. קודם מורידים אותו.": "The lid is still on. Take it off first.", "המנגנון בחוץ והחוטים גלויים. שולפים בעדינות, בלי למשוך בחוטים.": "The mechanism is out and the wires are exposed. Pull it out gently, never by the wires.", "המנגנון בחוץ. בתחתית שלו רואים אטם גומי שחוק.": "The stem is out. At its base you can see a worn rubber washer.", "המנגנון בחוץ. עכשיו חשוב: איזה חלק מתאים לתלונה של הלקוח?": "The stem is out. Now the key question: which part matches the customer's complaint?", "המנגנון יצא ברבע סיבוב. האטם בתחתית שלו קשה ומעוות. לוקחים אותו לחנות כדי לקנות אטם באותה מידה.": "The flush valve came out with a quarter turn. The seal at its base is hard and warped. Take it to the store to buy one the same size.", "המנגנון מוברג. מהדקים עד שהוא יושב, לא בכוח.": "Stem screwed in. Tighten until it seats, not by force.", "המסגרת והמנגנון מחוברים בברגים קטנים.": "The cover plate and mechanism are held by small screws.", "המסגרת ירדה והברגים משוחררים.": "The cover plate is off and the screws are loose.", "המפסק של שקעי הסלון למטה.": "The living room socket breaker is down.", "המצוף ירד. עכשיו בודקים איפה המים נעצרים.": "The float is lower. Now check where the water stops.", "המקום נכון, הכלי לא. נסה כלי אחר.": "Right place, wrong tool. Try another tool.", "המשוב לא נשלח. בדוק שיש אינטרנט ונסה שוב.": "Feedback wasn't sent. Check your connection and try again.", "המשחק נועד להכיר את התהליך ואת כללי הבטיחות. בישראל עבודות חשמל בבית מבוצעות לרוב בידי חשמלאי מוסמך.": "The game teaches the process and the safety rules. In Israel, home electrical work is usually done by a licensed electrician.", "הנח את המדף על הזוויתנים": "Set the shelf on the brackets", "הניקוז": "drain", "הניקוז סגור. בורג שייפול לא ייעלם בסיפון.": "Drain plugged. A dropped screw won't vanish down the trap.", "הנמך את המצוף של מנגנון המילוי": "Lower the float on the fill valve", "הספרים": "books", "הספרים על המדף, והוא לא זז. עבודה נקייה.": "Books on the shelf, and it doesn't budge. Clean job.", "הסר את הקצה השרוף וקלף קצה חוט נקי": "Cut off the burnt end and strip a clean wire end", "העמס את הספרים ובדוק שהמדף יציב": "Load the books and check the shelf is solid", "הרכב אטם חדש והחזר את המנגנון": "Fit a new seal and put the flush valve back", "הרכב את הידית בחזרה": "Put the handle back on", "הרם את מנגנון ההדחה ביד כדי לרוקן את המיכל": "Lift the flush valve by hand to empty the tank", "השקע": "socket", "השקע הרופף": "The loose socket", "השקע יושב יציב בקיר, בלי שום תזוזה.": "The socket sits firm in the wall, no wobble at all.", "השקע מתנדנד ויש סביבו סימן שחור. מצא את הבעיה, בלי להתחשמל.": "The socket wobbles and there's a black mark around it. Find the problem without getting shocked.", "התחל רצף ימים": "Start a daily streak", "התיקון הושלם": "Repair complete", "ודא עם צבע מאכל שאין גם דליפה לאסלה": "Use food coloring to confirm there's no leak into the bowl too", "ודא שבאמת אין חשמל בשקע": "Make sure the socket is really dead", "זה הכיוון ההפוך, ככה זה רק נהיה עקום יותר.": "That's the wrong way, it only gets more crooked.", "זה הכיוון שמהדק. כדי לשחרר מסובבים נגד כיוון השעון.": "That way tightens. To loosen, turn counterclockwise.", "זה הכיוון שמשחרר. כדי להדק מסובבים עם כיוון השעון.": "That way loosens. To tighten, turn clockwise.", "זה הכיוון שסוגר. כדי לפתוח מסובבים נגד כיוון השעון.": "That way closes. To open, turn counterclockwise.", "זה הכיוון שפותח. כדי לסגור מסובבים עם כיוון השעון.": "That way opens. To close, turn clockwise.", "זה לא מה שצריך עכשיו. קרא שוב את המשימה.": "That's not what's needed now. Read the task again.", "חבר את החוט בחוזקה להדק": "Fasten the wire firmly in the terminal", "חום וסימנים שחורים בשקע מעידים לרוב על חוט רופף.": "Heat and black marks on a socket usually mean a loose wire.", "חיבור רופף שמתחמם עלול לגרום לשריפה. בישראל עבודות חשמל בבית מבוצעות לרוב בידי חשמלאי מוסמך, אבל כדאי לדעת לזהות סימני אזהרה.": "A loose connection that heats up can start a fire. In Israel, home electrical work is usually done by a licensed electrician, but you should know the warning signs.", "חלקים וחומרים כבר בארגז: ": "Parts and supplies already packed: ", "חשמל": "Power", "חתכת את הקצה השרוף וקילפת כסנטימטר של נחושת נקייה.": "You cut off the burnt end and stripped about a centimeter of clean copper.", "טבעת O": "O-ring", "טיפה אחת בוזבזה": "one drop wasted", "טכנאי": "Technician", "טעויות": "mistakes", "טעות אחת": "One mistake", "טפטוף מהפייה": "Drip from the spout", "טפטוף מהפייה כשהברז סגור מעיד על אטם שחוק. אטם חדש ← מגש החלקים": "A drip from the spout with the tap closed means a worn washer. New washer → parts tray", "טפטוף מהפייה כשהברז סגור: אטם גומי שחוק.": "Drip from the spout with the tap closed: a worn rubber washer.", "טפטף צבע מאכל למיכל, ואל תדיח": "Drop food coloring into the tank, and don't flush", "יד": "Hand", "יד ← ברז הניל": "Hand → shutoff valve", "יד ← ברז הניל בארון שמתחת לכיור": "Hand → the shutoff valve in the cabinet under the sink", "יד ← ברז הניל בקיר": "Hand → the shutoff valve on the wall", "יד ← המדף": "Hand → the shelf", "יד ← המפסק בלוח": "Hand → the breaker in the panel", "יד ← המפסק של הסלון בלוח החשמל": "Hand → the living room breaker in the panel", "יד ← הספרים": "Hand → the books", "יד ← השקע": "Hand → the socket", "יד ← מכסה המיכל": "Hand → tank lid", "יד ← מנגנון ההדחה": "Hand → flush valve", "יד ← פתח את ידית הברז": "Hand → open the tap handle", "ידית רופפת": "Loose handle", "ידית שמסתובבת חופשי ולא סוגרת: מחסנית שבורה, מחליפים את כולה.": "A handle that spins freely and won't shut: a broken cartridge. Replace the whole thing.", "ידית שמסתובבת חופשי מעידה על מחסנית שבורה. מחסנית חדשה ← מגש החלקים": "A handle that spins freely means a broken cartridge. New cartridge → parts tray", "יום אחד": "1 day", "יוצאים לקריאה · ": "Head out · ", "יותר מדי!": "Too much!", "יישור · עצור כשהבועה במרכז": "Leveling · stop when the bubble is centered", "יישר עם פלס וסמן את הנקודה השנייה": "Level it and mark the second point", "ימים": "days", "יצאו עוד כמה טיפות, וזהו. אין יותר לחץ בצנרת.": "A few more drops, and that's it. No more pressure in the pipes.", "יש לך. מחכה ברכב.": "You own it. It's in the van.", "כוכב אחד": "1 more star", "כוכבים": "more stars", "כל המשימות הושלמו": "All tasks done", "לא ככה.": "Not like that.", "לא מהדקים בכוח, זה הורס את האטם וההברגה.": "Don't overtighten. It ruins the washer and the threads.", "לא מומלץ": "Not recommended", "לא מחזירים חשמל באמצע עבודה. קודם מסיימים ומרכיבים הכול.": "Don't restore power mid-job. Finish and reassemble everything first.", "לא מעמיסים לפני שהמדף תלוי ובדוק.": "Don't load it before the shelf is hung and checked.", "לא נבדק": "not checked", "לא פותחים את המים באמצע הפירוק. קודם מרכיבים הכול בחזרה.": "Don't turn the water on mid-repair. Put everything back together first.", "לא פותחים את המים לפני שהאטם החדש במקום.": "Don't open the water before the new seal is in.", "להחליף חלק בלי לבדוק? קודם מוודאים עם צבע מאכל שהאטם באמת דולף.": "Replace a part without testing? Confirm the seal really leaks with food coloring first.", "לוח החשמל": "breaker panel", "לוקחים את האטם הישן לחנות. יש כמה מידות, ולכל יצרן משלו.": "Take the old seal to the store. There are several sizes, and each maker has its own.", "לחץ והחזק כדי לקדוח. שחרר כשהמקדח מגיע לקו הירוק.": "Press and hold to drill. Let go when the bit reaches the green line.", "לחץ על התמונה והחזק עד שהבדיקה מסתיימת.": "Press and hold the picture until the test finishes.", "לעבוד במיכל מלא? קודם סוגרים את ברז הניל ומרוקנים.": "Work in a full tank? Shut the valve and empty it first.", "לפני כל עבודה בחשמל מורידים את המפסק בלוח.": "Before any electrical work, switch off the breaker in the panel.", "לפני קידוח סורקים את הקיר. צנרת וחשמל עוברים בקו ישר מעל שקעים וברזים.": "Scan the wall before drilling. Pipes and wires run straight above sockets and taps.", "לפני שמפרקים משהו במיכל סוגרים את ברז הניל.": "Shut the valve before taking anything in the tank apart.", "לשלב הבא: ": "Next job: ", "מאסטר": "Master", "מאתר צנרת וחשמל בקיר לפני שקודחים.": "Finds pipes and wires in the wall before you drill.", "מברג": "Screwdriver", "מברג ← החוטים": "Screwdriver → the wires", "מברג ← השקע": "Screwdriver → the socket", "מברג ← מקום המדף": "Screwdriver → shelf spot", "מברג ← פנים המיכל": "Screwdriver → inside the tank", "מברג ← ראש הברז": "Screwdriver → tap head", "מברגה": "Power driver", "מגש החלקים": "parts tray", "מדף": "Shelf", "מדף, תמונה או ארון: בלי פלס זה יוצא עקום.": "Shelf, picture or cabinet: without a level it comes out crooked.", "מה בדיוק אתה מתקן? קודם מסתכלים על גובה המים.": "What exactly are you fixing? Check the water level first.", "מהדקים עד שהזוויתן צמוד. הידוק יתר מסובב את הדיבל בתוך הקיר.": "Tighten until the bracket is flush. Overtightening spins the anchor in the wall.", "מומנט הידוק · עצור באזור הירוק": "Torque · stop in the green zone", "מופעל": "ON", "מוציאים קודם את כפתור ההדחה בהברגה, ורק אז מרימים את מכסה החרס בשתי ידיים.": "Unscrew the flush button first, then lift the ceramic lid with both hands.", "מוקדם מדי. קודם מפרקים את הברז ורואים מה פגום.": "Too early. Take the tap apart first and see what's broken.", "מחזירים חשמל רק אחרי שהכול סגור ומורכב.": "Restore power only when everything is closed up and assembled.", "מחסנית חדשה": "New cartridge", "מיכל סמוי בתוך הקיר, סדק בחרס, או דליפה מהחיבור לרצפה.": "A concealed cistern in the wall, a crack in the ceramic, or a leak at the floor joint.", "מים זורמים בלי הפסקה": "Water runs nonstop", "מים שבורחים מסביב לידית מעידים על טבעת O בלויה. טבעת O ← מגש החלקים": "Water escaping around the handle means a worn O-ring. O-ring → parts tray", "מים שנשפכים לצינור הגלישה: מנגנון המילוי מכוון גבוה מדי.": "Water spilling into the overflow pipe: the fill valve is set too high.", "מכסה המיכל": "tank lid", "מנגנון ההדחה": "flush valve", "מנותק": "off", "מניחים את המדף רק אחרי ששני הזוויתנים מהודקים.": "Set the shelf down only after both brackets are tight.", "מסמנים בעיפרון לפני שקודחים. מדידה פעמיים, קידוח פעם אחת.": "Mark with a pencil before drilling. Measure twice, drill once.", "מסמרים לא מחזיקים מדף עמוס בספרים. לקיר כזה צריך דיבלים וברגים.": "Nails won't hold a shelf full of books. This wall needs anchors and screws.", "מעמיסים בהדרגה ובודקים שהמדף יציב.": "Load gradually and check that the shelf holds.", "מפתח מומנט": "Torque wrench", "מפתח שוודי": "Wrench", "מפתח שוודי ← ראש הברז": "Wrench → tap head", "מקדחה": "Drill", "מקדחה ← מקום המדף": "Drill → shelf spot", "מקום המדף": "shelf spot", "מקלף את הבידוד בלי לפגוע בנחושת.": "Strips insulation without nicking the copper.", "מקלף חוטים": "Wire stripper", "מקלף חוטים ← החוטים": "Wire stripper → the wires", "מרוקנים את המיכל אחרי שסוגרים את המים, כדי לעבוד יבש.": "Empty the tank after shutting the water, so you work dry.", "מרכיבים בסדר הפוך ומוודאים שהשקע לא זז.": "Reassemble in reverse order and make sure the socket doesn't move.", "מרכיבים בסדר הפוך לפירוק.": "Reassemble in reverse order.", "משחררים את המנגנון עם מפתח שוודי, נגד כיוון השעון.": "Loosen the stem with a wrench, counterclockwise.", "משימה ": "Task ", "מתלמד": "Trainee", "נבדק": "checked", "נועלים את המנגנון עד הסוף. מנגנון עקום לא יאטום גם עם אטם חדש.": "Lock the flush valve all the way. A crooked valve won't seal, even with a new seal.", "נכון.": "Right.", "נמצא: החוט החום (פאזה) רופף בהדק, והקצה שלו השחיר מחום.": "Found it: the brown (live) wire is loose in the terminal, and its end is blackened by heat.", "נקודה ראשונה מסומנת.": "First point marked.", "נקודה שנייה ״לפי העין״ תיתן מדף עקום. כאן צריך פלס.": "A second point “by eye” gives you a crooked shelf. This needs a level.", "נקנה.": "Bought.", "נתק את החשמל לשקע": "Cut the power to the socket", "סגור את אספקת המים לכיור": "Shut off the water to the sink", "סגור את ברז הניל של האסלה": "Close the toilet's shutoff valve", "סובב את בורג הכיוונון נגד כיוון השעון. במנגנון הזה זה מנמיך את המצוף.": "Turn the adjusting screw counterclockwise. On this valve that lowers the float.", "סובב את הידית רבע סיבוב נגד כיוון השעון כדי לפתוח.": "Turn the handle a quarter turn counterclockwise to open.", "סובב את הידית רבע סיבוב עם כיוון השעון כדי לסגור.": "Turn the handle a quarter turn clockwise to close.", "סובב את הפלס עם כיוון השעון עד שהבועה במרכז, והרם את האצבע.": "Turn the level clockwise until the bubble is centered, then lift your finger.", "סובב נגד כיוון השעון כדי לשחרר.": "Turn counterclockwise to loosen.", "סובב עם כיוון השעון כדי להדק. עצור כשהמחוג באזור הירוק.": "Turn clockwise to tighten. Stop when the needle is in the green zone.", "סוגרים את המכסה רק אחרי שרואים שהמילוי נעצר.": "Close the lid only after you see the fill stop.", "סוגרים את הניקוז לפני פירוק, כדי לא לאבד ברגים.": "Plug the drain before taking things apart, so you don't lose screws.", "סוגרים קודם את ברז הניל שמתחת לכיור.": "Shut the valve under the sink first.", "סורק…": "Scanning…", "סטייה: ": "Off level: ", "סיבוב אחד": "1 turn", "סכין": "Knife", "סכין חותכת גם את הנחושת ופוגעת בבידוד. לקילוף חוטים יש מקלף חוטים.": "A knife cuts the copper too and damages the insulation. Stripping wire takes a wire stripper.", "סכנת התחשמלות! לפני שנוגעים בשקע מנתקים את החשמל בלוח.": "Shock hazard! Cut the power at the panel before you touch the socket.", "סמן את נקודת הקידוח הראשונה": "Mark the first drilling point", "ספר הדרכה": "Manual", "סתום את הניקוז, כדי שבורג לא ייפול פנימה": "Plug the drain so a screw can't fall in", "עבודה טובה": "Good work", "עבודה נקייה": "Clean job", "עבודת ידיים · ": "Hands-on · ", "עברת את האיזון, עכשיו זה עקום לצד השני. נסה שוב בעדינות.": "You went past level, now it's crooked the other way. Try again gently.", "עדיין עקום. המשך לסובב עד שהבועה במרכז.": "Still crooked. Keep turning until the bubble is centered.", "עדיין רופף. המשך לסובב עד האזור הירוק.": "Still loose. Keep turning to the green zone.", "עובד במקום בודק מתח, ובודק פי שניים מהר.": "Replaces the voltage tester and tests twice as fast.", "עובד במקום מפתח שוודי, ואזור ההידוק הנכון רחב יותר.": "Replaces the wrench, with a wider right-torque zone.", "עובדת במקום מברג, בחצי מהסיבובים.": "Replaces the screwdriver, with half the turns.", "עוד ": "", "עוד לא. נסה שוב.": "Not yet. Try again.", "עוד קצת. גרור עד הסוף.": "A bit more. Drag all the way.", "עומק קידוח · שחרר באזור הירוק": "Drill depth · let go in the green zone", "עומק: ": "Depth: ", "עיפרון": "Pencil", "עיפרון ← מקום המדף": "Pencil → shelf spot", "על מה המדף יישען? קודם מרכיבים את הזוויתנים.": "What will the shelf rest on? Mount the brackets first.", "ענה לפחות על שאלה אחת.": "Answer at least one question.", "עצור. לא קודחים לפני שבודקים מה עובר בקיר. פגיעה בצינור פירושה הצפה.": "Stop. You don't drill before checking what's in the wall. Hitting a pipe means a flood.", "פותחים את ברז הניל לאט ובודקים שאין דליפה.": "Open the shutoff valve slowly and check for leaks.", "פותחים את הברז אחרי הסגירה כדי לרוקן את הלחץ.": "Open the tap after shutting off the water to release the pressure.", "פותחים את המים ומחכים: המילוי צריך להיעצר לבד.": "Turn the water on and wait: the fill should stop by itself.", "פטיש": "Hammer", "פטיש ומיכל חרס. אין לי מה להוסיף.": "A hammer and a ceramic tank. I have nothing to add.", "פטיש על ברז? ככה מגיעים לאינסטלטור בשתיים בלילה.": "A hammer on a tap? That's how you end up calling a plumber at 2 a.m.", "פלס": "Level", "פלס ← מקום המדף": "Level → shelf spot", "פנים המיכל": "inside the tank", "פנס": "Flashlight", "פנס ← החוטים": "Flashlight → the wires", "פנס ← פנים המיכל": "Flashlight → inside the tank", "פעיל": "on", "פקק": "Sink plug", "פקק ← חור הניקוז": "Sink plug → drain hole", "פרק את המסגרת ואת ברגי המנגנון": "Remove the cover plate and the mechanism screws", "פתח את ברז הניל ותן למיכל להתמלא": "Open the shutoff valve and let the tank fill", "פתח את הברז כדי לרוקן את המים שנשארו בצנרת": "Open the tap to drain the water left in the pipes", "צא לקריאה": "Take the job", "צבע מאכל": "Food coloring", "צבע מאכל במיכל: אם האסלה נצבעת בלי הדחה, האטם של מנגנון ההדחה דולף.": "Food coloring in the tank: if the bowl changes color without a flush, the flush valve seal is leaking.", "צבע מאכל ← פנים המיכל": "Food coloring → inside the tank", "צנרת וחשמל עוברים בדרך כלל בקו ישר מעל ומתחת לברזים, לשקעים ולמפסקים. לפני כל קידוח בודקים את הקיר, ועדיף עם גלאי.": "Pipes and wires usually run straight above and below taps, sockets and switches. Always check the wall before drilling, ideally with a detector.", "צפצוף! עובר כאן צינור": "Beep! There's a pipe here", "קדח שני חורים בעומק הדיבל": "Drill two holes to the depth of the anchor", "קדחת עמוק מדי! הדיבל ייבלע בקיר ולא יחזיק. נסה שוב.": "Too deep! The anchor will sink into the wall and won't hold. Try again.", "קודחים בעומק הדיבל ולא יותר. סרט דביק על המקדח מסמן את העומק.": "Drill to the depth of the anchor and no deeper. A piece of tape on the bit marks the depth.", "קודחת בבלוקים ובבטון.": "Drills into block and concrete.", "קודם בודקים את גובה המים: מתחת לצינור הגלישה זה תקין.": "Check the water level first: below the overflow pipe is fine.", "קודם כלי.": "Tool first.", "קיר": "Wall", "קיר גבס עם עומס כבד, או כשהגלאי מצפצף בכל מקום שמנסים.": "A drywall wall with a heavy load, or when the detector beeps wherever you try.", "קנה · ": "Buy · ", "קנית ": "Bought: ", "קפצת לרכב והבאת ": "Fetched from the van: ", "קצה שרוף חותכים, ומקלפים מחדש עם מקלף ולא עם סכין.": "Cut off a burnt end and strip again, with a stripper, not a knife.", "קרא את התלונה ובחר עד ": "Read the complaint and pick up to ", "קריאת היום כבר בוצעה היום": "Today's call is already done", "קריאת היום: בונוס 50 ₪ (בקופה ": "Daily call: 50 ₪ bonus (balance ", "קריאת היום: בלי סימון על התמונה ובלי רמזים.": "Daily call: no orange circle and no hints.", "ראש הברז": "tap head", "רגע. הורדת מפסק, אבל אתה בטוח שזה המפסק הנכון? בודקים קודם עם בודק מתח.": "Wait. You switched off a breaker, but are you sure it's the right one? Check with a voltage tester first.", "רמז אחד": "one hint", "רמז: ": "Hint: ", "רמזים": "hints", "רמזים כבר לא מורידים כוכבים.": "Hints no longer cost stars.", "רצף: ": "Streak: ", "שולח…": "Sending…", "שוליה": "Apprentice", "שולפים את המנגנון בעדינות ולא מושכים בחוטים.": "Pull the mechanism out gently, never by the wires.", "שחרר את הכלי על אחד העיגולים בתמונה.": "Drop the tool on one of the circles in the picture.", "שחרר את המנגנון של הברז": "Loosen the tap stem", "שחרר את מנגנון ההדחה והוצא את האטם הישן": "Release the flush valve and take out the old seal", "שכור לקריאה · ": "Rent for this job · ", "שכר הקריאה: ": "Pay for this call: ", "שכרת ": "Rented: ", "שלב 1 · אינסטלציה": "Job 1 · Plumbing", "שלב 2 · חשמל": "Job 2 · Electrical", "שלב 3 · נגרות": "Job 3 · Carpentry", "שלב 4 · אינסטלציה": "Job 4 · Plumbing", "שלוף בעדינות את המנגנון מהקיר": "Gently pull the mechanism out of the wall", "שלוש התקלות הנפוצות בברז: טפטוף מהפייה (אטם), דליפה ליד הידית (טבעת O) וידית רופפת (מחסנית). בצע את הקריאה שוב כדי לפגוש תקלה אחרת.": "The three common tap faults: a drip from the spout (washer), a leak by the handle (O-ring) and a loose handle (cartridge). Take the call again to meet a different fault.", "שני חורים נקיים, בדיוק בעומק של הדיבל.": "Two clean holes, exactly the depth of the anchor.", "שקע רופף": "Loose socket", "תולים מדף": "Hanging a shelf", "תולים מדף ספרים על הקיר. קודם בודקים מה מסתתר בתוכו.": "Hang a bookshelf on the wall. First, check what's hiding inside it.", "תוקן, עם קצת עזרה": "Fixed, with a little help", "תלונה": "Complaint", "תמיד בודקים עם בודק מתח. מפסקים בלוח לא תמיד מסומנים נכון.": "Always check with a voltage tester. Breakers in the panel aren't always labeled right.", "תמיד בחשמל. התפקיד שלך הוא לזהות סימן שחור, ריח שרוף או שקע חם, לנתק את המפסק ולהזמין חשמלאי מוסמך.": "Always, with electrics. Your job is to spot a black mark, a burning smell or a hot socket, switch off the breaker and call a licensed electrician.", "תקן את זה · משחק תיקונים": "Fix It · a repair game", "״האסלה לא מפסיקה להתמלא. זה נשמע כמו כסף שנשפך לביוב.״": "“The toilet won't stop filling. It sounds like money going down the drain.”", "״הברז במטבח מטפטף כבר שבוע, אי אפשר לישון!״": "“The kitchen tap has been dripping for a week. I can't sleep!”", "״הברז מטפטף מהפייה גם כשהוא סגור עד הסוף.״": "“The tap drips from the spout even when it's fully closed.”", "״הידית מסתובבת חופשי, והמים לא נסגרים עד הסוף.״": "“The handle spins freely, and the water won't shut off.”", "״השקע בסלון זז, ויש סביבו סימן שחור. זה מסוכן?״": "“The living room socket moves, and there's a black mark around it. Is that dangerous?”", "״יש רעש של מים זורמים באסלה כל הזמן, וחשבון המים קפץ.״": "“There's a sound of running water in the toilet all the time, and the water bill jumped.”", "״כל כמה דקות שומעים את המיכל מתמלא, גם כשאף אחד לא הדיח.״": "“Every few minutes you hear the tank refilling, even when nobody flushed.”", "״כשאני פותח את הברז, מים בורחים מסביב לידית.״": "“When I turn on the tap, water escapes around the handle.”", "״קניתי מדף לספרים. תוכל לתלות אותו ישר, בלי להרוס לי את הקיר?״": "“I bought a bookshelf. Can you hang it level without wrecking my wall?”", "רגע לפני שממשיכים: כמה נהנית עד עכשיו?": "Quick one before you move on: how much are you enjoying it so far?", "תודה! עוד כמה שאלות קצרות יעזרו לנו מאוד.": "Thanks! A few more short questions would help us a lot."}, "html": {"אולי": "Maybe", "איך זה עובד": "How it works", "איך משחקים": "How to play", "ארגז הכלים · גרור כלי אל החלק בתמונה": "Toolbox · drag a tool onto the part in the picture", "ארוז ארגז": "Pack your toolbox", "בחר כלי ומקום": "Pick a tool and a spot", "ביטול": "Cancel", "בכלל לא": "Not at all", "בצע שוב": "Do it again", "ברז הניל": "Shutoff valve", "ברז מטפטף, שקע רופף, מדף ואסלה שלא מפסיקה למלא. מתקנים בידיים ולומדים איך עושים את זה באמת.": "A dripping tap, a loose socket, a shelf and a toilet that won't stop running. Fix them hands-on and learn how it's really done.", "ברז ניל": "Shutoff valve", "בתקריב שנפתח מבצעים את הפעולה: מחזיקים כפתור סיבוב, גוררים מפסק או לוחצים ומחזיקים. שים לב לכיוון ולאזור הירוק.": "In the close-up you do the actual work: hold a turn button, drag a breaker, or press and hold. Watch the direction and the green zone.", "גיל": "Age", "גלישה": "Overflow", "גרסת ניסיון": "Beta", "הארגז שלך": "Your toolbox", "הבנתי, מתחילים": "Got it, let's go", "ההתקדמות בשלב הזה תימחק. הכסף שהרווחת נשמר.": "Your progress on this job will be lost. The money you earned stays.", "החוטים": "Wires", "החזק כפתור כדי לסובב, ושחרר כדי לעצור. אפשר גם לסובב על התמונה.": "Hold a button to turn, let go to stop. You can also turn on the picture.", "היית מוריד אפליקציה כזו לטלפון?": "Would you download an app like this?", "היית משלם 20 ₪ על חבילה של 10 תיקונים נוספים?": "Would you pay 20 ₪ for a pack of 10 more repairs?", "המדף": "Shelf", "המקום מסומן בתמונה בעיגול כתום. הקש על הכלי ואז על העיגול, או גרור את הכלי אליו.": "The spot is marked in the picture with an orange circle. Tap the tool and then the circle, or drag the tool onto it.", "המשוב התקבל. אם יש לך עוד חבר שאוהב לתקן דברים, שלח לו את הקישור.": "Feedback received. Know someone who likes fixing things? Send them the link.", "הספרים": "Books", "הקיר, מקום המדף": "The wall, where the shelf goes", "השקע": "Socket", "התקדמות": "Progress", "חדר שירותים: אסלה עם מיכל הדחה, וברז ניל בקיר": "Bathroom: a toilet with a cistern, and a shutoff valve on the wall", "חוטים": "Wires", "חור הניקוז": "Drain hole", "חזרה למשחק": "Back to the game", "חזרה לעבודה": "Back to work", "חזרה לתפריט הראשי": "Back to the main menu", "חסר כלי?": "Missing a tool?", "טעויות ורמזים מורידים כוכבים. נתקעת? לחץ על ״רמז״, והכלי הנכון יסומן בארגז.": "Mistakes and hints cost stars. Stuck? Tap “Hint” and the right tool is marked in the box.", "יוצאים לקריאה": "Head out", "כיור עם ברז מטפטף, ארון מתחת עם ברז ניל": "A sink with a dripping tap, and a shutoff valve in the cabinet below", "כלי שיש לך מחכה ברכב (10 ₪ זמן עבודה). כלי שאין לך אפשר לשכור לקריאה (25 ₪) או לקנות.": "A tool you own is waiting in the van (10 ₪ of work time). A tool you don't own can be rented for the job (25 ₪) or bought.", "כלי שקונים נשאר בארגז. בלי הכלי המתאים אפשר לשכור לקריאה, וזה יורד מהשכר.": "Tools you buy stay in your box. Without the right tool you can rent one for the job, and it comes off your pay.", "כמה נהנית מהמשחק?": "How much did you enjoy the game?", "כן": "Yes", "לא": "No", "להישאר ולסיים": "Stay and finish", "לוח החשמל": "Breaker panel", "לוח חשמל": "Breaker panel", "לומדים לתקן בבית, ויודעים מתי להזמין איש מקצוע": "Learn to fix things at home, and know when to call a pro", "לוקח בערך דקה. התשובות עוזרות להחליט אם להפוך את זה לאפליקציה.": "Takes about a minute. Your answers help us decide whether to turn this into an app.", "לילדים": "For kids", "לכל גיל": "For any age", "למבוגרים": "For adults", "למדת משהו שלא ידעת קודם?": "Did you learn something you didn't know?", "למי המשחק מרגיש מתאים?": "Who does the game feel right for?", "למשל: אסלה שלא מפסיקה למלא": "For example: a toilet that won't stop running", "לפני כל קריאה קוראים את התלונה ולוקחים עד 5 כלים. חסר כלי באמצע? מביאים מהרכב או שוכרים, וזה יורד מהשכר.": "Before each call, read the complaint and pack up to 5 tools. Missing one mid-job? Fetch it from the van or rent it, and it comes off your pay.", "לצאת לתפריט": "Leave to menu", "לצאת מהקריאה?": "Leave this call?", "לתפריט הראשי": "Main menu", "מאוד": "Very much", "מגש החלקים": "Parts tray", "מגש חלקים": "Parts tray", "מה הכי היית רוצה ללמוד לתקן?": "What would you most like to learn to fix?", "מה לוקחים לקריאה?": "What are you taking to this call?", "מה למדת": "What you learned", "מוטי, שלושים שנה בתחום. יש קריאות פתוחות. בחר אחת, ואני אגיד לך כשאתה עומד לעשות שטות.": "Moti, thirty years in the trade. There are open calls. Pick one, and I'll tell you when you're about to do something stupid.", "מומנט הידוק · עצור באזור הירוק": "Torque · stop in the green zone", "מכסה המיכל": "Tank lid", "מנגנון ההדחה": "Flush valve", "מקום המדף": "Shelf spot", "משחק תיקונים: מתקנים ברז מטפטף ושקע רופף, ולומדים איך עושים את זה באמת.": "A repair game: fix a dripping tap and a loose socket, and learn how it's really done.", "נגד השעון": "Counterclockwise", "ניקוז": "Drain", "סובב נגד כיוון השעון": "Turn counterclockwise", "סובב עם כיוון השעון": "Turn clockwise", "סיימתי לשחק · תן משוב קצר": "Done playing · give quick feedback", "ספרים": "Books", "עבוד בידיים": "Work with your hands", "עבודת ידיים": "Hands-on", "עד 17": "Up to 17", "עוד משהו? מה היה מבלבל או מה חסר": "Anything else? What was confusing or missing?", "עזור לנו לשפר": "Help us improve", "עם השעון": "Clockwise", "פנים המיכל": "Inside the tank", "צינור": "Pipe", "צליל": "Sound", "קופה": "Balance", "קיר בחדר, מדף וערימת ספרים על הרצפה": "A room wall, a shelf and a pile of books on the floor", "קיר בסלון עם שקע רופף ומוחשך, לוח חשמל ותנור מנותק": "A living room wall with a loose, scorched socket, a breaker panel and an unplugged heater", "קצת": "A little", "קריאות נוספות בדרך": "More calls on the way", "קריאות שירות": "Service calls", "קריאת היום": "Today's call", "ראש הברז": "Tap head", "רמז": "Hint", "שיחקת? תן משוב קצר": "Played? Give quick feedback", "שלח משוב": "Send feedback", "שם (לא חובה)": "Name (optional)", "שמור על הכוכבים": "Keep your stars", "שקע": "Socket", "תודה רבה!": "Thank you!", "תן משוב קצר (דקה)": "Give quick feedback (1 min)", "תקן את זה": "Fix It", "תקן את זה · משחק תיקונים": "Fix It · a repair game", "תקריב של החלק. גרור באצבע לביצוע הפעולה": "Close-up of the part. Drag with your finger to do the work.", "רגע לפני שממשיכים: כמה נהנית עד עכשיו?": "Quick one before you move on: how much are you enjoying it so far?", "לשאלון הקצר (דקה)": "Take the short survey (1 min)", "יש לך דקה בשבילנו?": "Got a minute for us?", "שיחקת כבר קריאה. כמה שאלות קצרות יעזרו לנו להחליט אם להפוך את זה לאפליקציה.": "You've played a call. A few short questions will help us decide whether to turn this into an app.", "למשוב (דקה)": "Give feedback (1 min)", "סגור": "Close"}};
+function tr(s){if(LANG!=='en')return s;const v=I18N.js[s];return v===undefined?s:v;}
+if(LANG==='en'){
+  const HT=I18N.html,attrs=['aria-label','placeholder','title'];
+  const walk=root=>{
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;
+    while((n=w.nextNode())){
+      if(n.nodeType===3){const k=n.nodeValue.trim();if(k&&HT[k]!==undefined)n.nodeValue=n.nodeValue.replace(k,HT[k]);continue;}
+      attrs.forEach(a=>{const v=n.getAttribute(a);if(v&&HT[v.trim()]!==undefined)n.setAttribute(a,HT[v.trim()]);});
+      if(n.getAttribute('dir')==='rtl')n.setAttribute('dir','ltr');
+      if(n.tagName==='TEMPLATE')walk(n.content);
+    }
+  };
+  walk(document.body);document.documentElement.lang='en';document.documentElement.dir='ltr';
+}
+
 const ICONS={
   hand:'<path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.6-2.2L4.2 15.3a1.6 1.6 0 0 1 2.5-2L7 14"/>',
   screwdriver:'<path d="M15 3l6 6-2.5 2.5-6-6zM13.5 8.5L5 17l-1.5 3.5L7 19l8.5-8.5"/>',
@@ -849,34 +1050,34 @@ const ICONS={
   stripper:'<path d="M8 3l3.2 8M16 3l-3.2 8M11.2 11l-3.7 10M12.8 11l3.7 10"/><circle cx="12" cy="11" r="1.4"/><path d="M9.6 6.5h4.8"/>',
   knife:'<path d="M13 4c4 0 7 3 7 3l-9 9-3-3zM8 13l-5 5 2 2 5-5"/>'
 };
-const TOOLNAMES={hand:'יד',screwdriver:'מברג',wrench:'מפתח שוודי',plug:'פקק',washer:'אטם חדש',hammer:'פטיש',tester:'בודק מתח',flashlight:'פנס',stripper:'מקלף חוטים',knife:'סכין'};
+const TOOLNAMES={hand:tr('יד'),screwdriver:tr('מברג'),wrench:tr('מפתח שוודי'),plug:tr('פקק'),washer:tr('אטם חדש'),hammer:tr('פטיש'),tester:tr('בודק מתח'),flashlight:tr('פנס'),stripper:tr('מקלף חוטים'),knife:tr('סכין')};
 const $=id=>document.getElementById(id);
 const cls=(id,c,on)=>{const e=$(id);if(e)e.classList.toggle(c,!!on);};
 function replay(id,c){const el=$(id);if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
 
 const LEVELS=[
-{key:'faucet',short:'ברז מטפטף',eyebrow:'שלב 1 · אינסטלציה',title:'הברז המטפטף',tpl:'lv1',
+{key:'faucet',short:tr('ברז מטפטף'),eyebrow:tr('שלב 1 · אינסטלציה'),title:tr('הברז המטפטף'),tpl:'lv1',
  tools:['hand','screwdriver','wrench','plug','washer','oring','cartridge','hammer'],
- names:{top:'ראש הברז',drain:'הניקוז',tray:'מגש החלקים',valve:'ברז הניל'},
- intro:'הברז מטפטף כבר שבוע. גרור כלי מהארגז אל החלק הנכון בתמונה. אפשר גם להקיש על כלי ואז על החלק.',
- fact:'ברז שמטפטף טיפה בשנייה מבזבז אלפי ליטרים בשנה. החלפת אטם עולה כמה שקלים.',
+ names:{top:tr('ראש הברז'),drain:tr('הניקוז'),tray:tr('מגש החלקים'),valve:tr('ברז הניל')},
+ intro:tr('הברז מטפטף כבר שבוע. גרור כלי מהארגז אל החלק הנכון בתמונה. אפשר גם להקיש על כלי ואז על החלק.'),
+ fact:tr('ברז שמטפטף טיפה בשנייה מבזבז אלפי ליטרים בשנה. החלפת אטם עולה כמה שקלים.'),
  doneFx:'shine',
  steps:[
- {tool:'hand',target:'valve',goal:'סגור את אספקת המים לכיור',hint:'יד ← ברז הניל בארון שמתחת לכיור',ok:'ברז הניל סגור. עכשיו אפשר לעבוד בלי הצפה.',lesson:'סוגרים קודם את ברז הניל שמתחת לכיור.',
+ {tool:'hand',target:'valve',goal:tr('סגור את אספקת המים לכיור'),hint:tr('יד ← ברז הניל בארון שמתחת לכיור'),ok:tr('ברז הניל סגור. עכשיו אפשר לעבוד בלי הצפה.'),lesson:tr('סוגרים קודם את ברז הניל שמתחת לכיור.'),
   g:{type:'rotate',part:'valve',dir:'cw',turns:.25}},
- {tool:'hand',target:'top',goal:'פתח את הברז כדי לרוקן את המים שנשארו בצנרת',hint:'יד ← פתח את ידית הברז',ok:'יצאו עוד כמה טיפות ונגמר. אין יותר לחץ בצנרת.',lesson:'פותחים את הברז אחרי הסגירה כדי לרוקן את הלחץ.'},
- {tool:'plug',target:'drain',goal:'סתום את הניקוז, שברגים לא ייפלו פנימה',hint:'פקק ← חור הניקוז',ok:'הניקוז סגור. בורג שייפול לא ייעלם בסיפון.',lesson:'סוגרים את הניקוז לפני פירוק, כדי לא לאבד ברגים.'},
- {tool:'screwdriver',target:'top',goal:'הורד את ידית הברז',hint:'מברג ← ראש הברז',ok:'הידית ירדה ומחכה במגש החלקים.',lesson:'הידית מחוברת בבורג, לרוב מתחת לכיסוי קטן.',
+ {tool:'hand',target:'top',goal:tr('פתח את הברז כדי לרוקן את המים שנשארו בצנרת'),hint:tr('יד ← פתח את ידית הברז'),ok:tr('יצאו עוד כמה טיפות, וזהו. אין יותר לחץ בצנרת.'),lesson:tr('פותחים את הברז אחרי הסגירה כדי לרוקן את הלחץ.')},
+ {tool:'plug',target:'drain',goal:tr('סתום את הניקוז, כדי שבורג לא ייפול פנימה'),hint:tr('פקק ← חור הניקוז'),ok:tr('הניקוז סגור. בורג שייפול לא ייעלם בסיפון.'),lesson:tr('סוגרים את הניקוז לפני פירוק, כדי לא לאבד ברגים.')},
+ {tool:'screwdriver',target:'top',goal:tr('הורד את ידית הברז'),hint:tr('מברג ← ראש הברז'),ok:tr('הידית ירדה ומחכה במגש החלקים.'),lesson:tr('הידית מחוברת בבורג, לרוב מתחת לכיסוי קטן.'),
   g:{type:'rotate',part:'screw',dir:'ccw',turns:2}},
- {tool:'wrench',target:'top',goal:'שחרר את המנגנון של הברז',hint:'מפתח שוודי ← ראש הברז',ok:'המנגנון בחוץ. בתחתית שלו רואים אטם גומי שחוק.',lesson:'משחררים את המנגנון עם מפתח שוודי, נגד כיוון השעון.',
+ {tool:'wrench',target:'top',goal:tr('שחרר את המנגנון של הברז'),hint:tr('מפתח שוודי ← ראש הברז'),ok:tr('המנגנון בחוץ. בתחתית שלו רואים אטם גומי שחוק.'),lesson:tr('משחררים את המנגנון עם מפתח שוודי, נגד כיוון השעון.'),
   g:{type:'rotate',part:'nut',dir:'ccw',turns:1.5}},
- {tool:'washer',target:'tray',goal:'החלף את האטם השחוק באטם חדש',hint:'אטם חדש ← המנגנון שבמגש',ok:'אטם חדש במקום. זו הסיבה הנפוצה ביותר לטפטוף.',lesson:'ברוב המקרים הטפטוף נגרם מאטם גומי שחוק.'},
- {tool:'wrench',target:'top',goal:'החזר את המנגנון למקומו',hint:'מפתח שוודי ← ראש הברז',ok:'המנגנון מוברג. מהדקים עד שהוא יושב, לא בכוח.',lesson:'לא מהדקים בכוח, זה הורס את האטם וההברגה.',
+ {tool:'washer',target:'tray',goal:tr('החלף את האטם השחוק באטם חדש'),hint:tr('אטם חדש ← המנגנון שבמגש'),ok:tr('אטם חדש במקום. זו הסיבה הנפוצה ביותר לטפטוף.'),lesson:tr('ברוב המקרים הטפטוף נגרם מאטם גומי שחוק.')},
+ {tool:'wrench',target:'top',goal:tr('החזר את המנגנון למקומו'),hint:tr('מפתח שוודי ← ראש הברז'),ok:tr('המנגנון מוברג. מהדקים עד שהוא יושב, לא בכוח.'),lesson:tr('לא מהדקים בכוח, זה הורס את האטם וההברגה.'),
   g:{type:'rotate',part:'nut',dir:'cw',turns:1.5,torque:true}},
- {tool:'screwdriver',target:'top',goal:'הרכב את הידית בחזרה',hint:'מברג ← ראש הברז',ok:'הידית במקום.',lesson:'מרכיבים בסדר הפוך לפירוק.',
+ {tool:'screwdriver',target:'top',goal:tr('הרכב את הידית בחזרה'),hint:tr('מברג ← ראש הברז'),ok:tr('הידית במקום.'),lesson:tr('מרכיבים בסדר הפוך לפירוק.'),
   g:{type:'rotate',part:'screw',dir:'cw',turns:2,torque:true}},
- {tool:'hand',target:'valve',goal:'החזר את המים ובדוק שהתיקון עבד',hint:'יד ← ברז הניל',ok:'המים חזרו, והברז יבש. העבודה גמורה.',lesson:'פותחים את ברז הניל לאט ובודקים שאין דליפה.',
+ {tool:'hand',target:'valve',goal:tr('החזר את המים ובדוק שהתיקון עבד'),hint:tr('יד ← ברז הניל'),ok:tr('המים חזרו, והברז יבש. העבודה גמורה.'),lesson:tr('פותחים את ברז הניל לאט ובודקים שאין דליפה.'),
   g:{type:'rotate',part:'valve',dir:'ccw',turns:.25}}],
  fresh:()=>({drops:0,valveClosed:false,faucetOpen:false,plugged:false,handleOff:false,stemOff:false,washerNew:false}),
  apply(i,S){
@@ -898,40 +1099,40 @@ const LEVELS=[
   cls('drain','plugged',S.plugged);
  },
  special(tool,t,S,i){
-  if(tool==='hammer')return{msg:'פטיש על ברז? ככה מגיעים לאינסטלטור בשתיים בלילה.'};
+  if(tool==='hammer')return{msg:tr('פטיש על ברז? ככה מגיעים לאינסטלטור בשתיים בלילה.')};
   if(!S.valveClosed&&t==='top'&&(tool==='wrench'||tool==='screwdriver'))
-   return{msg:'המים עדיין פתוחים! פירוק עכשיו יהפוך את המטבח למזרקה. מתחילים תמיד בסגירת המים.',fx:tool==='wrench'?'spray':null};
+   return{msg:tr('המים עדיין פתוחים. פירוק עכשיו יהפוך את המטבח למזרקה. מתחילים תמיד בסגירת המים.'),fx:tool==='wrench'?'spray':null};
   if(S.valveClosed&&t==='valve'&&tool==='hand'&&i>0&&i<8)
-   return{msg:'לא פותחים את המים באמצע הפירוק! קודם מרכיבים הכל בחזרה.',fx:S.stemOff?'spray':null};
+   return{msg:tr('לא פותחים את המים באמצע הפירוק. קודם מרכיבים הכול בחזרה.'),fx:S.stemOff?'spray':null};
   return null;
  },
- chip:S=>({label:'תלונה',value:(FAULTS[S.fault]||FAULTS.washer).complaint,color:'var(--water)'}),
+ chip:S=>({label:tr('תלונה'),value:(FAULTS[S.fault]||FAULTS.washer).complaint,color:'var(--water)'}),
  tick(S){if(!S.valveClosed&&!S.washerNew){dropOnce();S.drops++;return true;}return false;},
- endStat:S=>' · '+(S.drops===0?'בלי טיפה מבוזבזת':(S.drops===1?'טיפה אחת בוזבזה':S.drops+' טיפות בוזבזו'))
+ endStat:S=>' · '+(S.drops===0?tr('בלי טיפה מבוזבזת'):(S.drops===1?tr('טיפה אחת בוזבזה'):S.drops+tr(' טיפות בוזבזו')))
 },
-{key:'socket',short:'שקע רופף',eyebrow:'שלב 2 · חשמל',title:'השקע הרופף',tpl:'lv2',
+{key:'socket',short:tr('שקע רופף'),eyebrow:tr('שלב 2 · חשמל'),title:tr('השקע הרופף'),tpl:'lv2',
  tools:['hand','screwdriver','tester','flashlight','stripper','knife'],
- names:{panel:'לוח החשמל',socket:'השקע',wires:'החוטים'},
- intro:'השקע מתנדנד ויש סביבו סימן שחור. מצא את הבעיה, בלי להתחשמל.',
- note:'המשחק נועד להכיר את התהליך ואת כללי הבטיחות. בישראל עבודות חשמל בבית מבוצעות לרוב בידי חשמלאי מוסמך.',
- fact:'חיבור רופף שמתחמם עלול לגרום לשריפה. בישראל עבודות חשמל בבית מבוצעות לרוב בידי חשמלאי מוסמך, אבל כדאי לדעת לזהות סימני אזהרה.',
+ names:{panel:tr('לוח החשמל'),socket:tr('השקע'),wires:tr('החוטים')},
+ intro:tr('השקע מתנדנד ויש סביבו סימן שחור. מצא את הבעיה, בלי להתחשמל.'),
+ note:tr('המשחק נועד להכיר את התהליך ואת כללי הבטיחות. בישראל עבודות חשמל בבית מבוצעות לרוב בידי חשמלאי מוסמך.'),
+ fact:tr('חיבור רופף שמתחמם עלול לגרום לשריפה. בישראל עבודות חשמל בבית מבוצעות לרוב בידי חשמלאי מוסמך, אבל כדאי לדעת לזהות סימני אזהרה.'),
  doneFx:'okRing',
  steps:[
- {tool:'hand',target:'panel',goal:'נתק את החשמל לשקע',hint:'יד ← המפסק של הסלון בלוח החשמל',ok:'המפסק של שקעי הסלון למטה.',lesson:'לפני כל עבודה בחשמל מורידים את המפסק בלוח.',
+ {tool:'hand',target:'panel',goal:tr('נתק את החשמל לשקע'),hint:tr('יד ← המפסק של הסלון בלוח החשמל'),ok:tr('המפסק של שקעי הסלון למטה.'),lesson:tr('לפני כל עבודה בחשמל מורידים את המפסק בלוח.'),
   g:{type:'swipe',part:'breaker',axis:'y',sign:1,dist:52}},
- {tool:'tester',target:'socket',goal:'ודא שבאמת אין חשמל בשקע',hint:'בודק מתח ← השקע',ok:'הבודק לא נדלק. אין מתח בשקע, אפשר להתחיל.',lesson:'תמיד בודקים עם בודק מתח. מפסקים בלוח לא תמיד מסומנים נכון.',
+ {tool:'tester',target:'socket',goal:tr('ודא שבאמת אין חשמל בשקע'),hint:tr('בודק מתח ← השקע'),ok:tr('הבודק לא נדלק. אין מתח בשקע, אפשר להתחיל.'),lesson:tr('תמיד בודקים עם בודק מתח. מפסקים בלוח לא תמיד מסומנים נכון.'),
   g:{type:'hold',part:'tester',ms:1400}},
- {tool:'screwdriver',target:'socket',goal:'פרק את המסגרת ואת ברגי המנגנון',hint:'מברג ← השקע',ok:'המסגרת ירדה והברגים משוחררים.',lesson:'המסגרת והמנגנון מחוברים בברגים קטנים.',
+ {tool:'screwdriver',target:'socket',goal:tr('פרק את המסגרת ואת ברגי המנגנון'),hint:tr('מברג ← השקע'),ok:tr('המסגרת ירדה והברגים משוחררים.'),lesson:tr('המסגרת והמנגנון מחוברים בברגים קטנים.'),
   g:{type:'rotate',part:'screw',dir:'ccw',turns:1.5}},
- {tool:'hand',target:'socket',goal:'שלוף בעדינות את המנגנון מהקיר',hint:'יד ← השקע',ok:'המנגנון בחוץ והחוטים גלויים. שולפים בעדינות, בלי למשוך בחוטים.',lesson:'שולפים את המנגנון בעדינות ולא מושכים בחוטים.'},
- {tool:'flashlight',target:'wires',goal:'האר על החוטים ומצא מה לא תקין',hint:'פנס ← החוטים',ok:'נמצא: החוט החום (פאזה) רופף בהדק, והקצה שלו השחיר מחום.',lesson:'חום וסימנים שחורים בשקע מעידים לרוב על חוט רופף.'},
- {tool:'stripper',target:'wires',goal:'הסר את הקצה השרוף וקלף קצה חוט נקי',hint:'מקלף חוטים ← החוטים',ok:'חתכת את הקצה השרוף וקילפת כסנטימטר של נחושת נקייה.',lesson:'קצה שרוף חותכים, ומקלפים מחדש עם מקלף ולא עם סכין.',
+ {tool:'hand',target:'socket',goal:tr('שלוף בעדינות את המנגנון מהקיר'),hint:tr('יד ← השקע'),ok:tr('המנגנון בחוץ והחוטים גלויים. שולפים בעדינות, בלי למשוך בחוטים.'),lesson:tr('שולפים את המנגנון בעדינות ולא מושכים בחוטים.')},
+ {tool:'flashlight',target:'wires',goal:tr('האר על החוטים ומצא את התקלה'),hint:tr('פנס ← החוטים'),ok:tr('נמצא: החוט החום (פאזה) רופף בהדק, והקצה שלו השחיר מחום.'),lesson:tr('חום וסימנים שחורים בשקע מעידים לרוב על חוט רופף.')},
+ {tool:'stripper',target:'wires',goal:tr('הסר את הקצה השרוף וקלף קצה חוט נקי'),hint:tr('מקלף חוטים ← החוטים'),ok:tr('חתכת את הקצה השרוף וקילפת כסנטימטר של נחושת נקייה.'),lesson:tr('קצה שרוף חותכים, ומקלפים מחדש עם מקלף ולא עם סכין.'),
   g:{type:'swipe',part:'wire',axis:'x',sign:-1,dist:70}},
- {tool:'screwdriver',target:'wires',goal:'חבר את החוט בחוזקה להדק',hint:'מברג ← החוטים',ok:'החוט מהודק. משיכה קלה מוודאת שהוא לא זז.',lesson:'אחרי ההידוק מושכים קלות בחוט ובודקים שהוא תפוס.',
+ {tool:'screwdriver',target:'wires',goal:tr('חבר את החוט בחוזקה להדק'),hint:tr('מברג ← החוטים'),ok:tr('החוט מהודק. משיכה קלה מוודאת שהוא לא זז.'),lesson:tr('אחרי ההידוק מושכים קלות בחוט ובודקים שהוא תפוס.'),
   g:{type:'rotate',part:'screw',dir:'cw',turns:1.5,torque:true}},
- {tool:'screwdriver',target:'socket',goal:'החזר את המנגנון והמסגרת',hint:'מברג ← השקע',ok:'השקע יושב יציב בקיר, בלי שום תזוזה.',lesson:'מרכיבים בסדר הפוך ומוודאים שהשקע לא זז.',
+ {tool:'screwdriver',target:'socket',goal:tr('החזר את המנגנון והמסגרת'),hint:tr('מברג ← השקע'),ok:tr('השקע יושב יציב בקיר, בלי שום תזוזה.'),lesson:tr('מרכיבים בסדר הפוך ומוודאים שהשקע לא זז.'),
   g:{type:'rotate',part:'screw',dir:'cw',turns:1.5,torque:true}},
- {tool:'hand',target:'panel',goal:'החזר את החשמל',hint:'יד ← המפסק בלוח',ok:'החשמל חזר, השקע יציב ועובד. העבודה גמורה.',lesson:'מחזירים חשמל רק אחרי שהכל סגור ומורכב.',
+ {tool:'hand',target:'panel',goal:tr('החזר את החשמל'),hint:tr('יד ← המפסק בלוח'),ok:tr('החשמל חזר, השקע יציב ועובד. העבודה גמורה.'),lesson:tr('מחזירים חשמל רק אחרי שהכול סגור ומורכב.'),
   g:{type:'swipe',part:'breaker',axis:'y',sign:-1,dist:52}}],
  fresh:()=>({powerOff:false,tested:false,coverOff:false,pulled:false,inspected:false,stripped:false,tightened:false,fixed:false}),
  apply(i,S){
@@ -958,16 +1159,16 @@ const LEVELS=[
   cls('hsWires','gone',!S.pulled);
  },
  special(tool,t,S,i){
-  if(tool==='knife')return{msg:'סכין חותכת גם את הנחושת ופוגעת בבידוד. לקילוף חוטים יש מקלף חוטים.'};
-  if(t==='panel'&&tool==='hand'&&S.powerOff&&i>0&&i<8)return{msg:'לא מחזירים חשמל באמצע עבודה! קודם מסיימים ומרכיבים הכל.'};
+  if(tool==='knife')return{msg:tr('סכין חותכת גם את הנחושת ופוגעת בבידוד. לקילוף חוטים יש מקלף חוטים.')};
+  if(t==='panel'&&tool==='hand'&&S.powerOff&&i>0&&i<8)return{msg:tr('לא מחזירים חשמל באמצע עבודה. קודם מסיימים ומרכיבים הכול.')};
   if(!S.powerOff&&(t==='socket'||t==='wires')){
-   if(tool==='tester')return{msg:'הבודק נדלק: יש מתח בשקע. קודם מורידים את המפסק בלוח.'};
-   if(tool==='screwdriver'||tool==='hand'||tool==='stripper')return{msg:'סכנת התחשמלות! לפני שנוגעים בשקע מנתקים את החשמל בלוח.',fx:'spark'};
+   if(tool==='tester')return{msg:tr('הבודק נדלק: יש מתח בשקע. קודם מורידים את המפסק בלוח.')};
+   if(tool==='screwdriver'||tool==='hand'||tool==='stripper')return{msg:tr('סכנת התחשמלות! לפני שנוגעים בשקע מנתקים את החשמל בלוח.'),fx:'spark'};
   }
-  if(S.powerOff&&!S.tested&&t==='socket'&&tool!=='tester')return{msg:'רגע. הורדת מפסק, אבל בטוח שזה המפסק הנכון? בודקים קודם עם בודק מתח.'};
+  if(S.powerOff&&!S.tested&&t==='socket'&&tool!=='tester')return{msg:tr('רגע. הורדת מפסק, אבל אתה בטוח שזה המפסק הנכון? בודקים קודם עם בודק מתח.')};
   return null;
  },
- chip:S=>({label:'חשמל',value:S.powerOff?'מנותק':'פעיל',color:S.powerOff?'var(--ok)':'var(--bad)'}),
+ chip:S=>({label:tr('חשמל'),value:S.powerOff?tr('מנותק'):tr('פעיל'),color:S.powerOff?'var(--ok)':'var(--bad)'}),
  endStat:()=>''
 }
 ];
@@ -1005,13 +1206,13 @@ function renderLevels(){
     const b=document.createElement('button');b.type='button';b.className='job';
     b.innerHTML='<span class="job-ic" style="--tc:'+lv.color+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[lv.icon]+'</svg></span>'+
       '<span class="job-txt"><span class="job-tag">'+lv.eyebrow+'</span><span class="job-title">'+lv.title+'</span><span class="job-msg">'+lv.call+'</span></span>'+
-      '<span class="job-side"><span class="job-stars" role="img" aria-label="'+best+' כוכבים מתוך 3">'+[0,1,2].map(k=>'<i class="'+(k<best?'on':'')+'">★</i>').join('')+'</span><span class="job-go">'+(best?'בצע שוב':'צא לקריאה')+'</span></span>';
+      '<span class="job-side"><span class="job-stars" role="img" aria-label="'+best+tr(' כוכבים מתוך 3">')+[0,1,2].map(k=>'<i class="'+(k<best?'on':'')+'">★</i>').join('')+'</span><span class="job-go">'+(best?tr('בצע שוב'):tr('צא לקריאה'))+'</span></span>';
     b.addEventListener('click',()=>load(i));
     box.appendChild(b);
   });
-  const lk=document.createElement('div');lk.className='job locked';lk.textContent='בדרך: סיפון סתום, תריס תקוע, מנורה מהבהבת.';
+  const lk=document.createElement('div');lk.className='job locked';lk.textContent=tr('בדרך: סיפון סתום, תריס תקוע, מנורה מהבהבת.');
   box.appendChild(lk);
-  renderHud();renderShop();renderRank();
+  renderHud();renderShop();renderRank();renderDaily();fbCard();
 }
 
 /* drag from toolbox */
@@ -1042,7 +1243,7 @@ function bindTool(b,id){
     if(cancel)return;
     const h=hsAt(e.clientX,e.clientY-34);
     if(h)act(h.dataset.t,h);
-    else fb('','','שחרר את הכלי על אחד החלקים המסומנים בתמונה.');
+    else fb('','',tr('שחרר את הכלי על אחד העיגולים בתמונה.'));
   };
   b.addEventListener('pointerup',e=>end(e,false));
   b.addEventListener('pointercancel',e=>end(e,true));
@@ -1054,26 +1255,21 @@ function load(i,data){
   $('home').hidden=true;$('game').hidden=false;window.scrollTo(0,0);streak=0;
   li=i;L=LEVELS[i];
   S=Object.assign(base(),L.fresh(),data||{});
-  track.levelStart(L.key,S.fault);
+  track.levelStart(L.key,S.fault,S.daily);
   if(L.setup)L.setup(S);
   const holder=$('sceneHolder');holder.innerHTML='';holder.appendChild($(L.tpl).content.cloneNode(true));
   holder.querySelectorAll('.hs').forEach(g=>{
     g.addEventListener('click',()=>act(g.dataset.t,g));
     g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(g.dataset.t,g);}});
   });
-  const tools=$('tools');tools.innerHTML='';
-  L.tools.forEach(id=>{
-    const b=document.createElement('button');b.type='button';b.className='tool';b.dataset.tool=id;b.setAttribute('aria-pressed','false');
-    b.innerHTML='<span class="ic" style="--tc:'+(TOOLCOL[id]||'#51607A')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[id]+'</svg></span><span>'+TOOLNAMES[id]+'</span>';
-    bindTool(b,id);tools.appendChild(b);
-  });
-  tools.classList.toggle('many',L.tools.length>6);
+  renderTools();
   const prog=$('progress');prog.innerHTML='';L.steps.forEach(()=>{const d=document.createElement('div');d.className='seg';prog.appendChild(d);});
-  $('eyebrow').textContent=L.eyebrow;$('title').textContent=L.title;document.title=L.title+' · תקן את זה';
+  $('eyebrow').textContent=L.eyebrow;$('title').textContent=L.title;document.title=L.title+tr(' · תקן את זה');
   $('note').hidden=!L.note;$('note').textContent=L.note||'';
   $('end').hidden=true;
   fb('','',L.intro);
   render();renderLevels();
+  if(!S.box)openPack();
   maybeTutorial();
 }
 function render(){
@@ -1081,14 +1277,16 @@ function render(){
   L.view(S);
   [...$('progress').children].forEach((d,i)=>{d.className='seg'+(i<S.step?' done':(i===S.step&&!S.done?' cur':''));});
   const st=L.steps[Math.min(S.step,L.steps.length-1)];
-  $('stepLabel').textContent=S.done?'כל המשימות הושלמו':'משימה '+(S.step+1)+' מתוך '+L.steps.length;
-  $('goal').textContent=S.done?'התיקון הושלם':st.goal;
-  $('where').textContent=S.done?'':'איפה: '+L.names[st.target]+' (בעיגול הכתום). בחר כלי.';
-  $('hint').hidden=!S.hintShown||S.done;$('hint').textContent='רמז: '+st.hint;
-  $('hintBtn').disabled=S.hintShown||S.done;
-  document.querySelectorAll('#scene .hs').forEach(h=>h.classList.toggle('target',!S.done&&h.dataset.t===st.target));
+  $('stepLabel').textContent=S.done?tr('כל המשימות הושלמו'):tr('משימה ')+(S.step+1)+tr(' מתוך ')+L.steps.length;
+  $('goal').textContent=S.done?tr('התיקון הושלם'):st.goal;
+  $('where').textContent=S.done?'':(S.daily?tr('קריאת היום: בלי סימון על התמונה ובלי רמזים.'):tr('איפה: ')+L.names[st.target]+tr(' (בעיגול הכתום). בחר כלי.'));
+  const have=(S.box||[]).some(id=>id===st.tool||BASE[id]===st.tool);
+  $('hint').hidden=!S.hintShown||S.done;$('hint').textContent=tr('רמז: ')+st.hint+(have?'':tr('. הכלי לא בארגז: לחץ על ״חסר כלי?״'));
+  $('hintBtn').disabled=S.hintShown||S.done||!!S.daily;$('hintBtn').hidden=!!S.daily;
+  document.querySelectorAll('#scene .hs').forEach(h=>h.classList.toggle('target',!S.done&&!S.daily&&h.dataset.t===st.target));
   renderChips();
-  $('tools').querySelectorAll('.tool').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.tool===S.tool));b.classList.toggle('suggest',!!S.hintShown&&!S.done&&b.dataset.tool===st.tool);});
+  $('tools').querySelectorAll('.tool').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.tool===S.tool));b.classList.toggle('suggest',!!S.hintShown&&!S.done&&!!b.dataset.tool&&(b.dataset.tool===st.tool||BASE[b.dataset.tool]===st.tool));});
+  const stt=$('storeTile');if(stt)stt.classList.toggle('suggest',!!S.hintShown&&!S.done&&!have);
 }
 function renderChips(){
   renderHud();
@@ -1109,21 +1307,21 @@ function mistake(){track.miss(L.key,S.step);S.mistakes++;streak=0;sBad();buzz([3
 
 function act(t,g){
   if(S.done||G)return;
-  if(!S.tool){fb('','קודם כלי.','גרור כלי מהארגז אל '+L.names[t]+', או הקש על כלי ואז על החלק.');return;}
-  const i=S.step,st=L.steps[i],tool=S.tool;
+  if(!S.tool){fb('',tr('קודם כלי.'),tr('גרור כלי מהארגז אל ')+L.names[t]+tr(', או הקש על כלי ואז על החלק.'));return;}
+  const i=S.step,st=L.steps[i],used=S.tool,tool=BASE[used]||used;S.usedTool=used;
   if(tool===st.tool&&t===st.target){
     if(st.g){openGesture(st,g);return;}
     completeStep(g);return;
   }
   track.next=tool+'>'+t;mistake();
-  S.miss=(S.miss||0)+1;if(S.miss>=2&&!S.hintShown){S.hintShown=true;}
+  S.miss=(S.miss||0)+1;if(S.miss>=2&&!S.hintShown&&!S.daily){S.hintShown=true;}
   g.classList.remove('shake');void g.getBoundingClientRect();g.classList.add('shake');
   const sp=L.special(tool,t,S,i);let msg;
   if(sp){msg=sp.msg;if(sp.fx)replay(sp.fx,'on');}
-  else if(t===st.target)msg='המקום נכון, הכלי לא. נסה כלי אחר.';
-  else if(tool===st.tool)msg='הכלי נכון, אבל לא כאן.';
-  else msg='זה לא מה שצריך עכשיו. קרא שוב את המשימה.';
-  S.tool=null;fb('bad','לא ככה.',msg);render();
+  else if(t===st.target)msg=tr('המקום נכון, הכלי לא. נסה כלי אחר.');
+  else if(tool===st.tool)msg=tr('הכלי נכון, אבל לא כאן.');
+  else msg=tr('זה לא מה שצריך עכשיו. קרא שוב את המשימה.');
+  S.tool=null;fb('bad',tr('לא ככה.'),msg);render();
 }
 function completeStep(g){
   const i=S.step,st=L.steps[i];
@@ -1132,7 +1330,7 @@ function completeStep(g){
   track.progress(L.key,S.step);
   if(S.step>=L.steps.length){S.done=true;setTimeout(()=>{replay(L.doneFx,'on');sWin();},300);setTimeout(showEnd,1700);}
   else sOk();
-  fb('ok','נכון.',st.ok);render();
+  fb('ok',tr('נכון.'),st.ok);render();
 }
 
 /* ===== hands-on close-up ===== */
@@ -1157,7 +1355,7 @@ function dialMarkup(g){
     body='<rect class="copperF" x="6" y="88" width="188" height="24" rx="6"/><circle cx="100" cy="100" r="34" fill="url(#dG)"/>'+
       '<g id="rotG"><rect class="blueF" x="96" y="88" width="94" height="24" rx="12"/><circle cx="100" cy="100" r="14" fill="url(#dG2)"/></g>';
   }else if(g.part==='breaker'){
-    body='<rect class="breakerF" x="58" y="18" width="84" height="164" rx="8"/><text class="dtxt" x="100" y="40" text-anchor="middle">מופעל</text><text class="dtxt" x="100" y="170" text-anchor="middle">מנותק</text>'+
+    body=tr('<rect class="breakerF" x="58" y="18" width="84" height="164" rx="8"/><text class="dtxt" x="100" y="40" text-anchor="middle">מופעל</text><text class="dtxt" x="100" y="170" text-anchor="middle">מנותק</text>')+
       '<rect class="panelInF" x="86" y="50" width="28" height="100" rx="5"/><rect id="tog" class="toggleF" x="88" y="54" width="24" height="40" rx="5"/>';
     arrow=g.sign>0?'<path class="arrow" d="M162 60V140" marker-end="url(#ah)"/>':'<path class="arrow" d="M162 140V60" marker-end="url(#ah)"/>';
   }else if(g.part==='wire'){
@@ -1178,7 +1376,7 @@ function dialMarkup(g){
       '<g id="det"><rect class="testerF" x="18" y="66" width="44" height="68" rx="9" stroke="#15191E" stroke-width="2"/><rect x="26" y="74" width="28" height="16" rx="3" fill="#15191E"/><circle id="lamp" class="lampOff" cx="40" cy="112" r="8" stroke="#15191E" stroke-width="2"/></g>';
     arrow='<path class="arrow" d="M50 162H150" marker-end="url(#ah)"/>';
   }else if(g.part==='drill'){
-    body='<rect class="plateInF" x="118" y="14" width="68" height="172" rx="4"/><path d="M118 14V186" stroke="#15191E" stroke-width="2"/><text class="dtxt" x="152" y="34" text-anchor="middle">קיר</text><rect x="118" y="93" width="44" height="14" fill="#15191E" opacity=".12"/><path d="M162 86v28" stroke="#178A52" stroke-width="3" stroke-dasharray="3 3"/>'+
+    body=tr('<rect class="plateInF" x="118" y="14" width="68" height="172" rx="4"/><path d="M118 14V186" stroke="#15191E" stroke-width="2"/><text class="dtxt" x="152" y="34" text-anchor="middle">קיר</text><rect x="118" y="93" width="44" height="14" fill="#15191E" opacity=".12"/><path d="M162 86v28" stroke="#178A52" stroke-width="3" stroke-dasharray="3 3"/>')+
       '<g id="bit"><rect x="2" y="78" width="60" height="44" rx="8" class="blueF" stroke="#15191E" stroke-width="2"/><rect x="62" y="92" width="14" height="16" fill="url(#dG)" stroke="#15191E" stroke-width="1.5"/><path d="M76 96h40l4 4-4 4H76z" fill="url(#dG)" stroke="#15191E" stroke-width="1.2"/></g>';
   }
   if(g.type==='rotate'){
@@ -1189,24 +1387,24 @@ function dialMarkup(g){
 function instrFor(g){
   if(g.instr)return g.instr;
   if(g.type==='rotate'){
-    if(g.part==='valve')return g.dir==='cw'?'סובב את הידית רבע סיבוב עם כיוון השעון כדי לסגור.':'סובב את הידית רבע סיבוב נגד כיוון השעון כדי לפתוח.';
-    return g.dir==='cw'?'סובב עם כיוון השעון כדי להדק. עצור כשהמחוג באזור הירוק.':'סובב נגד כיוון השעון כדי לשחרר.';
+    if(g.part==='valve')return g.dir==='cw'?tr('סובב את הידית רבע סיבוב עם כיוון השעון כדי לסגור.'):tr('סובב את הידית רבע סיבוב נגד כיוון השעון כדי לפתוח.');
+    return g.dir==='cw'?tr('סובב עם כיוון השעון כדי להדק. עצור כשהמחוג באזור הירוק.'):tr('סובב נגד כיוון השעון כדי לשחרר.');
   }
   if(g.type==='swipe'){
-    if(g.part==='breaker')return g.sign>0?'גרור את המפסק למטה כדי לנתק.':'גרור את המפסק למעלה כדי להחזיר חשמל.';
-    return 'גרור את הבידוד שמאלה, לכיוון החץ, כדי לקלף אותו.';
+    if(g.part==='breaker')return g.sign>0?tr('גרור את המפסק למטה כדי לנתק.'):tr('גרור את המפסק למעלה כדי להחזיר חשמל.');
+    return tr('גרור את הבידוד שמאלה, בכיוון החץ, כדי לקלף אותו.');
   }
-  return 'לחץ על התקריב והחזק עד שהבודק מסיים לבדוק.';
+  return tr('לחץ על התמונה והחזק עד שהבדיקה מסתיימת.');
 }
 function openGesture(st,hs){
-  const g=effG(st.g);
+  const g=effG(st.g,S.usedTool);
   G={st,g,hs,acc:0,p:0,warned:false,dragging:false,done:false,lastTick:0,pid:null};
   $('dial').innerHTML=dialMarkup(g);
   $('gTitle').textContent=st.goal;
-  $('gTag').textContent='עבודת ידיים · '+TOOLNAMES[st.tool];
+  $('gTag').textContent=tr('עבודת ידיים · ')+TOOLNAMES[S.usedTool||st.tool];
   $('gInstr').textContent=instrFor(g);
   $('rotBtns').hidden=$('rotCap').hidden=g.type!=='rotate';
-  $('gMeterBox').hidden=!(g.torque||g.zone);$('gMeterLbl').textContent=g.meterLabel||'מומנט הידוק · עצור באזור הירוק';$('gFill').style.width='0';
+  $('gMeterBox').hidden=!(g.torque||g.zone);$('gMeterLbl').textContent=g.meterLabel||tr('מומנט הידוק · עצור באזור הירוק');$('gFill').style.width='0';
   $('gZone').style.left=(g.lo/1.4*100)+'%';$('gZone').style.width=((g.hi-g.lo)/1.4*100)+'%';
   $('gMsg').textContent='';$('gMsg').className='gmsg';
   $('gest').hidden=false;
@@ -1227,29 +1425,29 @@ function updateVisual(){
     if(g.part==='level'){deg=-18+Math.min(G.p,1.4)*18;const bb=$('bub');if(bb)bb.setAttribute('cx',String(100-(1-Math.min(G.p,1.4))*9));}
     if(g.part==='valve'){const lim=g.turns*360;deg=Math.max(-lim,Math.min(lim,deg));deg+=(g.dir==='cw'?0:90);}
     const r=$('rotG');if(r)r.setAttribute('transform','rotate('+deg.toFixed(1)+' 100 100)');
-    if(g.part==='level')$('gStat').textContent='סטייה: '+Math.abs(Math.round((1-G.p)*18))+'°';
-    else if(g.part==='valve')$('gStat').textContent=Math.round(Math.min(G.p,1)*90)+'° מתוך 90°';
-    else $('gStat').textContent=(Math.min(G.p,g.torque?1.4:1)*g.turns).toFixed(1)+' מתוך '+(g.turns===1?'סיבוב אחד':g.turns+' סיבובים');
+    if(g.part==='level')$('gStat').textContent=tr('סטייה: ')+Math.abs(Math.round((1-G.p)*18))+'°';
+    else if(g.part==='valve')$('gStat').textContent=Math.round(Math.min(G.p,1)*90)+tr('° מתוך 90°');
+    else $('gStat').textContent=(Math.min(G.p,g.torque?1.4:1)*g.turns).toFixed(1)+tr(' מתוך ')+(g.turns===1?tr('סיבוב אחד'):g.turns+tr(' סיבובים'));
     if(g.torque){
       const f=$('gFill');f.style.width=(Math.min(G.p/1.4,1)*100)+'%';
       f.className='fill'+(G.p>g.hi?' over':(G.p>=g.lo?' inzone':''));
     }
   }else if(g.type==='swipe'){
     if(g.part==='breaker'){const off=g.sign>0?G.p*52:52-G.p*52;const t=$('tog');if(t)t.setAttribute('transform','translate(0 '+off.toFixed(1)+')');
-      $('gStat').textContent=G.p>=1?(g.sign>0?'מנותק':'מופעל'):'';}
-    else if(g.part==='scan'){const d=$('det');if(d)d.setAttribute('transform','translate('+(G.p*112).toFixed(1)+' 0)');const hit=G.p>.5;const pp=$('pipe');if(pp)pp.setAttribute('opacity',hit?'.9':'0');const lm=$('lamp');if(lm)lm.setAttribute('class',hit&&G.p<.85?'lampOn':'lampOff');if(hit&&!G.beeped){G.beeped=true;tone(1500,.25,'square',0,.06);buzz(60);}$('gStat').textContent=hit?'צפצוף! עובר כאן צינור':'סורק…';}
+      $('gStat').textContent=G.p>=1?(g.sign>0?tr('מנותק'):tr('מופעל')):'';}
+    else if(g.part==='scan'){const d=$('det');if(d)d.setAttribute('transform','translate('+(G.p*112).toFixed(1)+' 0)');const hit=G.p>.5;const pp=$('pipe');if(pp)pp.setAttribute('opacity',hit?'.9':'0');const lm=$('lamp');if(lm)lm.setAttribute('class',hit&&G.p<.85?'lampOn':'lampOff');if(hit&&!G.beeped){G.beeped=true;tone(1500,.25,'square',0,.06);buzz(60);}$('gStat').textContent=hit?tr('צפצוף! עובר כאן צינור'):tr('סורק…');}
     else{const ins=$('ins');if(ins){ins.setAttribute('transform','translate('+(-G.p*70).toFixed(1)+' 0)');ins.setAttribute('opacity',String(1-G.p*.85));}
-      $('gStat').textContent=Math.round(G.p*10)+' מ״מ מתוך 10 מ״מ';}
+      $('gStat').textContent=Math.round(G.p*10)+tr(' מ״מ מתוך 10 מ״מ');}
   }else if(g.type==='hold'){
-    if(g.part==='drill'){const q=Math.min(G.p,1.4);const b=$('bit');if(b)b.setAttribute('transform','translate('+(q*42).toFixed(1)+' 0)');$('gStat').textContent='עומק: '+Math.round(q*40)+' מ״מ · היעד 40';const f=$('gFill');f.style.width=(q/1.4*100)+'%';f.className='fill'+(G.p>g.hi?' over':(G.p>=g.lo?' inzone':''));}
-    else $('gStat').textContent=G.p>=1?'0V · אין מתח':(G.p>0?'בודק…':'');
+    if(g.part==='drill'){const q=Math.min(G.p,1.4);const b=$('bit');if(b)b.setAttribute('transform','translate('+(q*42).toFixed(1)+' 0)');$('gStat').textContent=tr('עומק: ')+Math.round(q*40)+tr(' מ״מ · היעד 40');const f=$('gFill');f.style.width=(q/1.4*100)+'%';f.className='fill'+(G.p>g.hi?' over':(G.p>=g.lo?' inzone':''));}
+    else $('gStat').textContent=G.p>=1?tr('0V · אין מתח'):(G.p>0?tr('בודק…'):'');
   }
 }
 function gSuccess(){
   if(!G||G.done)return;
   G.done=true;G.p=Math.max(G.p,1);updateVisual();
   sClack();buzz(25);
-  gMsg(G.g.type==='hold'&&!G.g.zone?'הבודק לא נדלק. אין מתח.':'בוצע.','ok');
+  gMsg(G.g.type==='hold'&&!G.g.zone?tr('הבודק לא נדלק. אין מתח.'):tr('בוצע.'),'ok');
   const hs=G.hs;
   setTimeout(()=>{closeGesture(true);completeStep(hs);},G.g.type==='hold'?900:550);
 }
@@ -1258,8 +1456,8 @@ function rotateUpdate(){
   if(s<-Math.min(Math.PI/2,target*.35)){
     if(!G.warned){G.warned=true;mistake();}
     const tight=g.dir==='cw';
-    gMsg(g.msgWrong?g.msgWrong:g.part==='valve'?(tight?'זה הכיוון שפותח. כדי לסגור מסובבים עם כיוון השעון.':'זה הכיוון שסוגר. כדי לפתוח מסובבים נגד כיוון השעון.')
-      :(tight?'זה הכיוון שמשחרר. כדי להדק מסובבים עם כיוון השעון.':'זה הכיוון שמהדק. כדי לשחרר מסובבים נגד כיוון השעון.'),'bad');
+    gMsg(g.msgWrong?g.msgWrong:g.part==='valve'?(tight?tr('זה הכיוון שפותח. כדי לסגור מסובבים עם כיוון השעון.'):tr('זה הכיוון שסוגר. כדי לפתוח מסובבים נגד כיוון השעון.'))
+      :(tight?tr('זה הכיוון שמשחרר. כדי להדק מסובבים עם כיוון השעון.'):tr('זה הכיוון שמהדק. כדי לשחרר מסובבים נגד כיוון השעון.')),'bad');
     G.acc=0;G.lastTick=0;
   }
   G.p=Math.max(0,signedAcc())/target;
@@ -1268,17 +1466,17 @@ function rotateUpdate(){
   if(!g.torque){if(G.p>=1)gSuccess();}
   else if(G.p>g.max){
     mistake();buzz(180);
-    gMsg(g.msgOver||'הידקת יותר מדי! ככה נהרסת ההברגה או נקרע האטם. שחרר מעט ונסה לעצור באזור הירוק.','bad');
+    gMsg(g.msgOver||tr('הידקת יותר מדי. ככה נהרסת ההברגה או נקרע האטם. שחרר מעט ונסה לעצור באזור הירוק.'),'bad');
     G.acc=(g.dir==='cw'?1:-1)*target*.7;G.p=.7;G.lastTick=Math.floor(target*.7/(Math.PI/6));
   }
-  else if(G.p>=g.lo&&G.p<=g.hi&&G.dragging){gMsg('באזור הירוק. הרם את האצבע כדי לסיים.','ok');}
+  else if(G.p>=g.lo&&G.p<=g.hi&&G.dragging){gMsg(tr('באזור הירוק. הרם את האצבע כדי לסיים.'),'ok');}
   updateVisual();
 }
 function holdLoop(){
   if(!G||G.done||!G.dragging||G.g.type!=='hold')return;
   const raw=(performance.now()-G.t0)/G.g.ms;
   if(G.g.zone){G.p=raw;updateVisual();const tk=Math.floor(raw*14);if(tk>G.lastTick){G.lastTick=tk;tone(180+Math.random()*40,.05,'sawtooth',0,.04);buzz(6);}
-    if(G.p>G.g.max){G.dragging=false;mistake();gMsg(G.g.msgOver||'יותר מדי!','bad');G.p=0;G.lastTick=0;updateVisual();return;}
+    if(G.p>G.g.max){G.dragging=false;mistake();gMsg(G.g.msgOver||tr('יותר מדי!'),'bad');G.p=0;G.lastTick=0;updateVisual();return;}
     requestAnimationFrame(holdLoop);return;}
   G.p=Math.min(1,raw);
   updateVisual();
@@ -1318,17 +1516,17 @@ function dialUp(e){
   const g=G.g;
   if(g.type==='rotate'&&g.torque){
     if(G.p>=g.lo&&G.p<=g.hi)gSuccess();
-    else if(G.p>.6)gMsg(g.msgUnder||'עדיין רופף. המשך לסובב עד האזור הירוק.','');
+    else if(G.p>.6)gMsg(g.msgUnder||tr('עדיין רופף. המשך לסובב עד האזור הירוק.'),'');
   }else if(g.type==='hold'){
-    if(g.zone){if(G.p>=g.lo&&G.p<=g.hi){gSuccess();return;}if(G.p>0){G.p=0;G.lastTick=0;updateVisual();gMsg(g.msgUnder||'עוד לא. נסה שוב.','');}return;}
-    G.p=0;updateVisual();gMsg('החזק את הבודק עד סוף הבדיקה.','bad');
+    if(g.zone){if(G.p>=g.lo&&G.p<=g.hi){gSuccess();return;}if(G.p>0){G.p=0;G.lastTick=0;updateVisual();gMsg(g.msgUnder||tr('עוד לא. נסה שוב.'),'');}return;}
+    G.p=0;updateVisual();gMsg(tr('החזק את הבודק עד סוף הבדיקה.'),'bad');
   }else if(g.type==='swipe'&&G.p<1){
-    gMsg('עוד קצת. גרור עד הסוף.','');
+    gMsg(tr('עוד קצת. גרור עד הסוף.'),'');
   }
 }
 dial.addEventListener('pointerup',dialUp);
 dial.addEventListener('pointercancel',dialUp);
-$('gCancel').addEventListener('click',()=>{closeGesture(false);fb('','','בוטל. אפשר לבחור שוב כלי.');});
+$('gCancel').addEventListener('click',()=>{closeGesture(false);fb('','',tr('בוטל. בחר כלי מחדש.'));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&G&&!G.done){closeGesture(false);}});
 
 $('hintBtn').addEventListener('click',()=>{if(!S.hintShown){S.hintShown=true;if(!owned.manual)S.hints++;render();}});
@@ -1339,18 +1537,18 @@ function showEnd(){
   const n=(S.mistakes<=1&&S.hints===0)?3:(S.mistakes<=3?2:1);
   setBest(L.key,n);renderLevels();
   track.levelDone(L.key,n,S.mistakes,S.hints);
-  $('endSurvey').hidden=!!LEVELS[li+1]||track.sent;
+  fbJustRated=false;fbPrompt();
   $('stars').innerHTML=[0,1,2].map(i=>'<svg style="--i:'+i+'" viewBox="0 0 42 42" class="'+(i<n?'star-on':'star-off')+'" aria-hidden="true">'+STAR+'</svg>').join('');
-  $('stars').setAttribute('aria-label',n+' כוכבים מתוך 3');
-    $('endTitle').textContent=n===3?'עבודה נקייה':(n===2?'עבודה טובה':'תוקן, עם קצת עזרה');
-  $('endSub').textContent=(S.mistakes===0?'בלי טעויות':cnt(S.mistakes,'טעות אחת','טעויות'))+' · '+(S.hints===0?'בלי רמזים':cnt(S.hints,'רמז אחד','רמזים'))+L.endStat(S);
-  $('endFact').textContent=L.fact;endReward(n);
+  $('stars').setAttribute('aria-label',n+tr(' כוכבים מתוך 3'));
+    $('endTitle').textContent=n===3?tr('עבודה נקייה'):(n===2?tr('עבודה טובה'):tr('תוקן, עם קצת עזרה'));
+  $('endSub').textContent=(S.mistakes===0?tr('בלי טעויות'):cnt(S.mistakes,tr('טעות אחת'),tr('טעויות')))+' · '+(S.hints===0?tr('בלי רמזים'):cnt(S.hints,tr('רמז אחד'),tr('רמזים')))+L.endStat(S);
+  $('endFact').textContent=L.fact;endReward(n);if(S.daily)completeDaily(n);
   $('lessons').innerHTML=L.steps.map(s=>'<li>'+s.lesson+'</li>').join('');
   const nx=LEVELS[li+1];
-  $('next').hidden=!nx;if(nx)$('next').textContent='לשלב הבא: '+nx.title;
+  $('next').hidden=!nx;if(nx)$('next').textContent=tr('לשלב הבא: ')+nx.title;
   $('again').className=nx?'outline':'primary';
   $('soon').hidden=!!nx;
-  $('end').hidden=false;(nx?$('next'):$('again')).focus();
+  $('end').hidden=false;(nx?$('next'):$('again')).focus({preventScroll:true});const ec=$('end').querySelector('.card');if(ec)ec.scrollTop=0;
 }
 $('next').addEventListener('click',()=>{if(LEVELS[li+1])load(li+1);});
 $('again').addEventListener('click',()=>load(li));
@@ -1358,18 +1556,18 @@ $('again').addEventListener('click',()=>load(li));
 
 /* ===== game feel: coins, streaks, particles, home ===== */
 const TOOLCOL={hand:'#E5863A',screwdriver:'#D6453D',wrench:'#2F7FD6',plug:'#7A4CC2',washer:'#1E9E8A',hammer:'#6B4A2E',tester:'#C28A00',flashlight:'#3A8F3A',stripper:'#C2478B',knife:'#51607A'};
-Object.assign(LEVELS[0],{color:'#2F7FD6',icon:'wrench',call:'״הברז במטבח מטפטף כבר שבוע, אי אפשר לישון!״'});
-Object.assign(LEVELS[1],{color:'#C28A00',icon:'tester',call:'״השקע בסלון זז, ויש סביבו סימן שחור. זה מסוכן?״'});
+Object.assign(LEVELS[0],{color:'#2F7FD6',icon:'wrench',call:tr('״הברז במטבח מטפטף כבר שבוע, אי אפשר לישון!״')});
+Object.assign(LEVELS[1],{color:'#C28A00',icon:'tester',call:tr('״השקע בסלון זז, ויש סביבו סימן שחור. זה מסוכן?״')});
 let streak=0,coins=0;
 try{coins=+localStorage.getItem('fixit-coins')||0;}catch(e){}
 function saveCoins(){try{localStorage.setItem('fixit-coins',String(coins));}catch(e){}}
 function potentialStars(){return (S.mistakes<=1&&!S.hints)?3:(S.mistakes<=3?2:1);}
 function renderHud(){
-  const hc=$('hudCoins'),mc=$('homeCoins');if(hc)hc.textContent=coins;if(mc)mc.textContent=coins;
+  const hc=$('hudCoins'),mc=$('homeCoins');if(hc)hc.textContent=$('game').hidden?coins:coins-((S&&S.spent)||0);if(mc)mc.textContent=coins;
   const hs=$('hudStars');
   if(hs&&S&&typeof S.mistakes==='number'){
     const n=potentialStars();
-    hs.setAttribute('role','img');hs.setAttribute('aria-label','בדרך ל-'+n+' כוכבים');
+    hs.setAttribute('role','img');hs.setAttribute('aria-label',tr('בדרך ל-')+n+tr(' כוכבים'));
     hs.innerHTML=[0,1,2].map(k=>'<svg viewBox="0 0 42 42" class="'+(k<n?'star-on':'star-off')+'" aria-hidden="true">'+STAR+'</svg>').join('');
   }
 }
@@ -1395,7 +1593,7 @@ function confetti(){for(let k=0;k<6;k++)setTimeout(()=>burst(innerWidth*(.15+.7*
 function floatText(t,x,y){const d=document.createElement('div');d.className='float';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),950);}
 function showCombo(t){const c=$('combo');c.textContent=t;c.hidden=false;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');clearTimeout(showCombo.t);showCombo.t=setTimeout(()=>{c.hidden=true;},1300);}
 function reward(g){S.miss=0;streak++;coins+=10;S.earned=(S.earned||0)+10;saveCoins();renderHud();}
-const RANKS=[[0,'מתלמד'],[3,'שוליה'],[6,'טכנאי'],[9,'בעל מקצוע'],[12,'מאסטר']];
+const RANKS=[[0,tr('מתלמד')],[3,tr('שוליה')],[6,tr('טכנאי')],[9,tr('בעל מקצוע')],[12,tr('מאסטר')]];
 function rankInfo(){
   const t=LEVELS.reduce((a,l)=>a+getBest(l.key),0);let k=0;
   RANKS.forEach((r,i)=>{if(t>=r[0])k=i;});
@@ -1403,15 +1601,15 @@ function rankInfo(){
 }
 function renderRank(){
   const r=rankInfo(),a=$('rank'),b=$('rankNext');
-  if(a)a.textContent='דרגה: '+r.name;
-  if(b)b.textContent=r.next?'עוד '+cnt(r.next[0]-r.total,'כוכב אחד','כוכבים')+' לדרגת '+r.next[1]:'הגעת לדרגה הגבוהה ביותר';
+  if(a)a.textContent=tr('דרגה: ')+r.name;
+  if(b)b.textContent=r.next?tr('עוד ')+cnt(r.next[0]-r.total,tr('כוכב אחד'),tr('כוכבים'))+tr(' לדרגת ')+r.next[1]:tr('הגעת לדרגה הגבוהה ביותר');
 }
 function endReward(n){
-  const bonus=n*20;coins+=bonus;S.earned=(S.earned||0)+bonus;saveCoins();renderHud();
+  const bonus=n*20;coins=Math.max(0,coins+bonus-(S.spent||0));S.earned=(S.earned||0)+bonus;saveCoins();S.spentPaid=S.spent;S.spent=0;renderHud();
   const r=rankInfo();
-  $('endReward').textContent='שכר הקריאה: '+S.earned+' ₪ · בקופה '+coins+' ₪ · דרגה: '+r.name;
+  $('endReward').textContent=tr('שכר הקריאה: ')+S.earned+' ₪'+(S.spentPaid?tr(' · הוצאות על כלים: ')+S.spentPaid+' ₪':'')+tr(' · בקופה ')+coins+tr(' ₪ · דרגה: ')+r.name;
   const c=L.pro,box=$('endCost'),ltr=t=>t.replace(/\d+–\d+/,m=>'<bdi dir="ltr">'+m+'</bdi>');box.hidden=!c;
-  if(c)box.innerHTML='<div class="row"><b>איש מקצוע</b><span>'+ltr(c.cost)+'</span></div><div class="row"><b>לבד</b><span>'+ltr(c.diy)+'</span></div><div class="est">הערכה בלבד, המחירים משתנים לפי אזור ודחיפות.</div><div class="when"><b>מתי להזמין איש מקצוע:</b> '+c.when+'</div>';
+  if(c)box.innerHTML=tr('<div class="row"><b>איש מקצוע</b><span>')+ltr(c.cost)+tr('</span></div><div class="row"><b>לבד</b><span>')+ltr(c.diy)+tr('</span></div><div class="est">הערכה בלבד, המחירים משתנים לפי אזור ודחיפות.</div><div class="when"><b>מתי להזמין איש מקצוע:</b> ')+c.when+'</div>';
   for(let k=0;k<n;k++)setTimeout(()=>tone(700+k*180,.16,'triangle',0,.09),250+k*250);
 }
 const COINSVG='<span class="cur">₪</span>';
@@ -1427,17 +1625,17 @@ Object.assign(ICONS,{
   drill:'<path d="M3 7h9l2 2h4v4h-4l-2 2H9v5H6v-5H3zM18 11h3.5"/>',
   dowel:'<path d="M4 9h16l-2.5 6h-11zM8.5 9v6M12 9v6M15.5 9v6"/>'
 });
-Object.assign(TOOLNAMES,{oring:'טבעת O',cartridge:'מנגנון חדש',pencil:'עיפרון',detector:'גלאי צנרת',level:'פלס',drill:'מקדחה',dowel:'דיבלים'});
+Object.assign(TOOLNAMES,{oring:tr('טבעת O'),cartridge:tr('מחסנית חדשה'),pencil:tr('עיפרון'),detector:tr('גלאי צנרת'),level:tr('פלס'),drill:tr('מקדחה'),dowel:tr('דיבלים')});
 const FAULTS={
- washer:{complaint:'טפטוף מהפייה',call:'״הברז מטפטף מהפייה גם כשהוא סגור עד הסוף.״',
-  hint:'טפטוף מהפייה כשהברז סגור מעיד על אטם שחוק. אטם חדש ← מגש החלקים',
-  ok:'אבחנת נכון. האטם בתחתית המנגנון היה שחוק, ולכן הברז לא נסגר עד הסוף.',lesson:'טפטוף מהפייה כשהברז סגור: אטם גומי שחוק.'},
- oring:{complaint:'דליפה ליד הידית',call:'״כשאני פותח את הברז, מים בורחים מסביב לידית.״',
-  hint:'מים שבורחים מסביב לידית מעידים על טבעת O בלויה. טבעת O ← מגש החלקים',
-  ok:'אבחנת נכון. טבעת ה-O שאוטמת את ציר המנגנון הייתה בלויה, ולכן המים ברחו ליד הידית.',lesson:'דליפה מסביב לידית: טבעת O בלויה על ציר המנגנון.'},
- cartridge:{complaint:'ידית רופפת',call:'״הידית מסתובבת חופשי, והמים לא נסגרים עד הסוף.״',
-  hint:'ידית שמסתובבת חופשי מעידה על מנגנון שבור. מנגנון חדש ← מגש החלקים',
-  ok:'אבחנת נכון. המנגנון עצמו היה שבור, ולכן הידית לא תפסה. במקרה כזה מחליפים את כולו.',lesson:'ידית שמסתובבת חופשי ולא סוגרת: מנגנון שבור, מחליפים את כולו.'}
+ washer:{complaint:tr('טפטוף מהפייה'),call:tr('״הברז מטפטף מהפייה גם כשהוא סגור עד הסוף.״'),
+  hint:tr('טפטוף מהפייה כשהברז סגור מעיד על אטם שחוק. אטם חדש ← מגש החלקים'),
+  ok:tr('אבחנת נכון. האטם בתחתית המנגנון היה שחוק, ולכן הברז לא נסגר עד הסוף.'),lesson:tr('טפטוף מהפייה כשהברז סגור: אטם גומי שחוק.')},
+ oring:{complaint:tr('דליפה ליד הידית'),call:tr('״כשאני פותח את הברז, מים בורחים מסביב לידית.״'),
+  hint:tr('מים שבורחים מסביב לידית מעידים על טבעת O בלויה. טבעת O ← מגש החלקים'),
+  ok:tr('אבחנת נכון. טבעת ה-O שאוטמת את ציר המנגנון הייתה בלויה, ולכן המים ברחו ליד הידית.'),lesson:tr('דליפה מסביב לידית: טבעת O בלויה על ציר המנגנון.')},
+ cartridge:{complaint:tr('ידית רופפת'),call:tr('״הידית מסתובבת חופשי, והמים לא נסגרים עד הסוף.״'),
+  hint:tr('ידית שמסתובבת חופשי מעידה על מחסנית שבורה. מחסנית חדשה ← מגש החלקים'),
+  ok:tr('אבחנת נכון. המחסנית, הלב של הברז, הייתה שבורה, ולכן הידית לא תפסה. במקרה כזה מחליפים את כולה.'),lesson:tr('ידית שמסתובבת חופשי ולא סוגרת: מחסנית שבורה, מחליפים את כולה.')}
 };
 const PARTS=['washer','oring','cartridge'];let lastFault=null;
 (function(){
@@ -1446,41 +1644,41 @@ const PARTS=['washer','oring','cartridge'];let lastFault=null;
   F.setup=S=>{
     if(!FAULTS[S.fault])S.fault='washer';
     const f=FAULTS[S.fault];
-    F.intro='הלקוח: '+f.call+' מצא מה פגום ותקן.';
-    F.steps[4].ok='המנגנון בחוץ. עכשיו חשוב: איזה חלק מתאים לתלונה של הלקוח?';
-    Object.assign(F.steps[5],{tool:S.fault,goal:'אבחן מה פגום, והחלף אותו בחלק המתאים',hint:f.hint,ok:f.ok,lesson:f.lesson});
+    F.intro=tr('הלקוח: ')+f.call+tr(' מצא מה פגום ותקן.');
+    F.steps[4].ok=tr('המנגנון בחוץ. עכשיו חשוב: איזה חלק מתאים לתלונה של הלקוח?');
+    Object.assign(F.steps[5],{tool:S.fault,goal:tr('אבחן מה פגום, והחלף אותו בחלק המתאים'),hint:f.hint,ok:f.ok,lesson:f.lesson});
   };
   F.special=(tool,t,S,i)=>{
-    if(i===5&&t==='tray'&&PARTS.indexOf(tool)>=0&&tool!==S.fault)return{msg:'החלק הזה תקין, ולהחליף אותו לא יפתור כלום. חשוב שוב על התלונה: '+FAULTS[S.fault].complaint+'.'};
-    if(PARTS.indexOf(tool)>=0&&i<5)return{msg:'מוקדם מדי. קודם מפרקים את הברז ורואים מה פגום.'};
+    if(i===5&&t==='tray'&&PARTS.indexOf(tool)>=0&&tool!==S.fault)return{msg:tr('החלק הזה תקין, והחלפה שלו לא תפתור כלום. חשוב שוב על התלונה: ')+FAULTS[S.fault].complaint+'.'};
+    if(PARTS.indexOf(tool)>=0&&i<5)return{msg:tr('מוקדם מדי. קודם מפרקים את הברז ורואים מה פגום.')};
     return special0(tool,t,S,i);
   };
   F.view=S=>{view0(S);cls('handle','wobble',S.fault==='cartridge'&&!S.washerNew&&!S.handleOff);};
-  F.fact='שלוש התקלות הנפוצות בברז: טפטוף מהפייה (אטם), דליפה ליד הידית (טבעת O) וידית רופפת (מנגנון). בצע את הקריאה שוב כדי לפגוש תקלה אחרת.';
+  F.fact=tr('שלוש התקלות הנפוצות בברז: טפטוף מהפייה (אטם), דליפה ליד הידית (טבעת O) וידית רופפת (מחסנית). בצע את הקריאה שוב כדי לפגוש תקלה אחרת.');
 })();
 Object.assign(TOOLCOL,{oring:'#0E8F6E',cartridge:'#5B6CC9',pencil:'#C28A00',detector:'#D6453D',level:'#3A8F3A',drill:'#2F7FD6',dowel:'#E5863A'});
 
-LEVELS.push({key:'shelf',short:'מדף',eyebrow:'שלב 3 · נגרות',title:'תולים מדף',tpl:'lv3',
- color:'#8A5A2B',icon:'drill',call:'״קניתי מדף לספרים. תוכל לתלות אותו ישר, בלי להרוס לי את הקיר?״',
+LEVELS.push({key:'shelf',short:tr('מדף'),eyebrow:tr('שלב 3 · נגרות'),title:tr('תולים מדף'),tpl:'lv3',
+ color:'#8A5A2B',icon:'drill',call:tr('״קניתי מדף לספרים. תוכל לתלות אותו ישר, בלי להרוס לי את הקיר?״'),
  tools:['hand','pencil','detector','level','drill','dowel','screwdriver','hammer'],
- names:{wall:'מקום המדף',board:'המדף',books:'הספרים'},
- intro:'תולים מדף ספרים על הקיר. קודם בודקים מה מסתתר בתוכו.',
- fact:'צנרת וחשמל עוברים בדרך כלל בקו ישר מעל ומתחת לברזים, לשקעים ולמפסקים. לפני כל קידוח בודקים את הקיר, ועדיף עם גלאי.',
+ names:{wall:tr('מקום המדף'),board:tr('המדף'),books:tr('הספרים')},
+ intro:tr('תולים מדף ספרים על הקיר. קודם בודקים מה מסתתר בתוכו.'),
+ fact:tr('צנרת וחשמל עוברים בדרך כלל בקו ישר מעל ומתחת לברזים, לשקעים ולמפסקים. לפני כל קידוח בודקים את הקיר, ועדיף עם גלאי.'),
  doneFx:'okRing3',
  steps:[
- {tool:'detector',target:'wall',goal:'בדוק שאין צנרת או חשמל במקום הקידוח',hint:'גלאי צנרת ← מקום המדף',ok:'הגלאי צפצף מימין: עובר שם צינור, בקו ישר מעל השקע. במקום המדף הקיר נקי.',lesson:'לפני קידוח סורקים את הקיר. צנרת וחשמל עוברים בקו ישר מעל שקעים וברזים.',
-  g:{type:'swipe',part:'scan',axis:'x',sign:1,dist:112,instr:'גרור את הגלאי לאורך הקיר, לכיוון החץ. הקשב לצפצוף.'}},
- {tool:'pencil',target:'wall',goal:'סמן את נקודת הקידוח הראשונה',hint:'עיפרון ← מקום המדף',ok:'נקודה ראשונה מסומנת.',lesson:'מסמנים בעיפרון לפני שקודחים. מדידה פעמיים, קידוח פעם אחת.'},
- {tool:'level',target:'wall',goal:'יישר עם פלס וסמן את הנקודה השנייה',hint:'פלס ← מקום המדף',ok:'הבועה במרכז. שתי הנקודות באותו גובה בדיוק.',lesson:'את הנקודה השנייה מסמנים רק עם פלס. העין מטעה.',
-  g:{type:'rotate',part:'level',dir:'cw',turns:.16,torque:true,instr:'סובב את הפלס עם כיוון השעון עד שהבועה במרכז, והרם את האצבע.',meterLabel:'יישור · עצור כשהבועה במרכז',msgOver:'עברת את האיזון, עכשיו זה עקום לצד השני. נסה שוב בעדינות.',msgUnder:'עדיין עקום. המשך לסובב עד שהבועה במרכז.',msgWrong:'זה הכיוון ההפוך, ככה זה רק נהיה עקום יותר.'}},
- {tool:'drill',target:'wall',goal:'קדח שני חורים בעומק הדיבל',hint:'מקדחה ← מקום המדף',ok:'שני חורים נקיים, בדיוק בעומק של הדיבל.',lesson:'קודחים בעומק הדיבל ולא יותר. סרט דביק על המקדח מסמן את העומק.',
-  g:{type:'hold',part:'drill',ms:1900,zone:true,instr:'לחץ והחזק כדי לקדוח. שחרר כשהמקדח מגיע לקו הירוק.',meterLabel:'עומק קידוח · שחרר באזור הירוק',msgOver:'קדחת עמוק מדי! הדיבל ייבלע בקיר ולא יחזיק. נסה שוב.',msgUnder:'החור רדוד מדי, הדיבל יבלוט החוצה. קדח שוב עד האזור הירוק.'}},
- {tool:'dowel',target:'wall',goal:'הכנס דיבלים לחורים',hint:'דיבלים ← מקום המדף',ok:'הדיבלים בפנים, בגובה פני הקיר.',lesson:'הדיבל הוא מה שמחזיק את הבורג בקיר. בלעדיו הבורג נשלף.'},
- {tool:'screwdriver',target:'wall',goal:'הברג את הזוויתנים לקיר',hint:'מברג ← מקום המדף',ok:'הזוויתנים צמודים לקיר ולא זזים.',lesson:'מהדקים עד שהזוויתן צמוד. הידוק יתר מסובב את הדיבל בתוך הקיר.',
+ {tool:'detector',target:'wall',goal:tr('בדוק שאין צנרת או חשמל במקום הקידוח'),hint:tr('גלאי צנרת ← מקום המדף'),ok:tr('הגלאי צפצף מימין: עובר שם צינור, בקו ישר מעל השקע. במקום המדף הקיר נקי.'),lesson:tr('לפני קידוח סורקים את הקיר. צנרת וחשמל עוברים בקו ישר מעל שקעים וברזים.'),
+  g:{type:'swipe',part:'scan',axis:'x',sign:1,dist:112,instr:tr('גרור את הגלאי לאורך הקיר, בכיוון החץ, והקשב לצפצוף.')}},
+ {tool:'pencil',target:'wall',goal:tr('סמן את נקודת הקידוח הראשונה'),hint:tr('עיפרון ← מקום המדף'),ok:tr('נקודה ראשונה מסומנת.'),lesson:tr('מסמנים בעיפרון לפני שקודחים. מדידה פעמיים, קידוח פעם אחת.')},
+ {tool:'level',target:'wall',goal:tr('יישר עם פלס וסמן את הנקודה השנייה'),hint:tr('פלס ← מקום המדף'),ok:tr('הבועה במרכז. שתי הנקודות באותו גובה בדיוק.'),lesson:tr('את הנקודה השנייה מסמנים רק עם פלס. העין מטעה.'),
+  g:{type:'rotate',part:'level',dir:'cw',turns:.16,torque:true,instr:tr('סובב את הפלס עם כיוון השעון עד שהבועה במרכז, והרם את האצבע.'),meterLabel:tr('יישור · עצור כשהבועה במרכז'),msgOver:tr('עברת את האיזון, עכשיו זה עקום לצד השני. נסה שוב בעדינות.'),msgUnder:tr('עדיין עקום. המשך לסובב עד שהבועה במרכז.'),msgWrong:tr('זה הכיוון ההפוך, ככה זה רק נהיה עקום יותר.')}},
+ {tool:'drill',target:'wall',goal:tr('קדח שני חורים בעומק הדיבל'),hint:tr('מקדחה ← מקום המדף'),ok:tr('שני חורים נקיים, בדיוק בעומק של הדיבל.'),lesson:tr('קודחים בעומק הדיבל ולא יותר. סרט דביק על המקדח מסמן את העומק.'),
+  g:{type:'hold',part:'drill',ms:1900,zone:true,instr:tr('לחץ והחזק כדי לקדוח. שחרר כשהמקדח מגיע לקו הירוק.'),meterLabel:tr('עומק קידוח · שחרר באזור הירוק'),msgOver:tr('קדחת עמוק מדי! הדיבל ייבלע בקיר ולא יחזיק. נסה שוב.'),msgUnder:tr('החור רדוד מדי, הדיבל יבלוט החוצה. קדח שוב עד האזור הירוק.')}},
+ {tool:'dowel',target:'wall',goal:tr('הכנס דיבלים לחורים'),hint:tr('דיבלים ← מקום המדף'),ok:tr('הדיבלים בפנים, בגובה פני הקיר.'),lesson:tr('הדיבל הוא מה שמחזיק את הבורג בקיר. בלעדיו הבורג נשלף.')},
+ {tool:'screwdriver',target:'wall',goal:tr('הברג את הזוויתנים לקיר'),hint:tr('מברג ← מקום המדף'),ok:tr('הזוויתנים צמודים לקיר ולא זזים.'),lesson:tr('מהדקים עד שהזוויתן צמוד. הידוק יתר מסובב את הדיבל בתוך הקיר.'),
   g:{type:'rotate',part:'screw',dir:'cw',turns:2,torque:true}},
- {tool:'hand',target:'board',goal:'הנח את המדף על הזוויתנים',hint:'יד ← המדף',ok:'המדף במקום.',lesson:'מניחים את המדף רק אחרי ששני הזוויתנים מהודקים.'},
- {tool:'level',target:'wall',goal:'בדוק שהמדף יצא ישר',hint:'פלס ← מקום המדף',ok:'הבועה בדיוק במרכז. המדף ישר.',lesson:'בודקים שוב עם פלס לפני שמעמיסים.'},
- {tool:'hand',target:'books',goal:'העמס את הספרים ובדוק שהמדף יציב',hint:'יד ← הספרים',ok:'הספרים על המדף, והוא לא זז. עבודה נקייה.',lesson:'מעמיסים בהדרגה ובודקים שהמדף יציב.'}],
+ {tool:'hand',target:'board',goal:tr('הנח את המדף על הזוויתנים'),hint:tr('יד ← המדף'),ok:tr('המדף במקום.'),lesson:tr('מניחים את המדף רק אחרי ששני הזוויתנים מהודקים.')},
+ {tool:'level',target:'wall',goal:tr('בדוק שהמדף יצא ישר'),hint:tr('פלס ← מקום המדף'),ok:tr('הבועה בדיוק במרכז. המדף ישר.'),lesson:tr('בודקים שוב עם פלס לפני שמעמיסים.')},
+ {tool:'hand',target:'books',goal:tr('העמס את הספרים ובדוק שהמדף יציב'),hint:tr('יד ← הספרים'),ok:tr('הספרים על המדף, והוא לא זז. עבודה נקייה.'),lesson:tr('מעמיסים בהדרגה ובודקים שהמדף יציב.')}],
  fresh:()=>({scanned:false,mk1:false,mk2:false,drilled:false,dowels:false,brackets:false,mounted:false,checked:false,loaded:false}),
  apply(i,S){['scanned','mk1','mk2','drilled','dowels','brackets','mounted','checked','loaded'].forEach((k,n)=>{if(n===i)S[k]=true;});},
  view(S){
@@ -1491,16 +1689,16 @@ LEVELS.push({key:'shelf',short:'מדף',eyebrow:'שלב 3 · נגרות',title:'
   cls('booksUp','gone',!S.loaded);cls('booksFloor','gone',S.loaded);
  },
  special(tool,t,S,i){
-  if(tool==='hammer')return{msg:'מסמרים לא מחזיקים מדף עמוס בספרים. לקיר כזה צריך דיבלים וברגים.'};
-  if(tool==='drill'&&!S.scanned)return{msg:'עצור! לא קודחים לפני שבודקים מה עובר בקיר. פגיעה בצינור פירושה הצפה.'};
-  if(tool==='drill'&&!S.mk2)return{msg:'איפה בדיוק לקדוח? קודם מסמנים את שתי הנקודות.'};
-  if(tool==='pencil'&&i===2)return{msg:'נקודה שנייה ״לפי העין״ תיתן מדף עקום. כאן צריך פלס.'};
-  if(tool==='screwdriver'&&S.drilled&&!S.dowels)return{msg:'בורג בלי דיבל לא יחזיק בקיר. קודם דיבלים.'};
-  if(tool==='hand'&&t==='books'&&!S.checked)return{msg:'לא מעמיסים לפני שהמדף תלוי ובדוק.'};
-  if(tool==='hand'&&t==='board'&&!S.brackets)return{msg:'על מה המדף יישען? קודם מרכיבים את הזוויתנים.'};
+  if(tool==='hammer')return{msg:tr('מסמרים לא מחזיקים מדף עמוס בספרים. לקיר כזה צריך דיבלים וברגים.')};
+  if(tool==='drill'&&!S.scanned)return{msg:tr('עצור. לא קודחים לפני שבודקים מה עובר בקיר. פגיעה בצינור פירושה הצפה.')};
+  if(tool==='drill'&&!S.mk2)return{msg:tr('איפה בדיוק לקדוח? קודם מסמנים את שתי הנקודות.')};
+  if(tool==='pencil'&&i===2)return{msg:tr('נקודה שנייה ״לפי העין״ תיתן מדף עקום. כאן צריך פלס.')};
+  if(tool==='screwdriver'&&S.drilled&&!S.dowels)return{msg:tr('בורג בלי דיבל לא יחזיק בקיר. קודם דיבלים.')};
+  if(tool==='hand'&&t==='books'&&!S.checked)return{msg:tr('לא מעמיסים לפני שהמדף תלוי ובדוק.')};
+  if(tool==='hand'&&t==='board'&&!S.brackets)return{msg:tr('על מה המדף יישען? קודם מרכיבים את הזוויתנים.')};
   return null;
  },
- chip:S=>({label:'קיר',value:S.scanned?'נבדק':'לא נבדק',color:S.scanned?'var(--ok)':'var(--bad)'}),
+ chip:S=>({label:tr('קיר'),value:S.scanned?tr('נבדק'):tr('לא נבדק'),color:S.scanned?'var(--ok)':'var(--bad)'}),
  endStat:()=>''
 });
 
@@ -1508,48 +1706,48 @@ LEVELS.push({key:'shelf',short:'מדף',eyebrow:'שלב 3 · נגרות',title:'
 /* ===== level 4: running toilet (two possible faults) ===== */
 Object.assign(ICONS,{
   dye:'<path d="M9 3h6v4l2 3v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9l2-3zM9 7h6"/><path d="M12 12.5c1.4 1.6 2 2.5 2 3.4a2 2 0 0 1-4 0c0-.9.6-1.8 2-3.4z"/>',
-  flapper:'<ellipse cx="12" cy="15" rx="8" ry="4.5"/><path d="M12 10.5V5M9 5h6"/>',
+  flapper:'<ellipse cx="12" cy="15" rx="8" ry="4.5"/><ellipse cx="12" cy="15" rx="3.5" ry="1.8"/>',
   toilet:'<path d="M7 3h10v8H7zM4 12h16c0 4-3 6-8 6s-8-2-8-6zM9 18v3h6v-3"/>'
 });
-Object.assign(TOOLNAMES,{dye:'צבע מאכל',flapper:'גומיית אטימה'});
+Object.assign(TOOLNAMES,{dye:tr('צבע מאכל'),flapper:tr('אטם הדחה')});
 const TFAULTS={
- flapper:{complaint:'המיכל מתמלא לבד כל כמה דקות',call:'״כל כמה דקות שומעים את המיכל מתמלא, גם כשאף אחד לא הדיח.״'},
- float:{complaint:'מים זורמים בלי הפסקה',call:'״יש רעש של מים זורמים באסלה כל הזמן, וחשבון המים קפץ.״'}
+ flapper:{complaint:tr('המיכל מתמלא לבד כל כמה דקות'),call:tr('״כל כמה דקות שומעים את המיכל מתמלא, גם כשאף אחד לא הדיח.״')},
+ float:{complaint:tr('מים זורמים בלי הפסקה'),call:tr('״יש רעש של מים זורמים באסלה כל הזמן, וחשבון המים קפץ.״')}
 };
 let lastT=null;
 const VCLOSE={type:'rotate',part:'valve',dir:'cw',turns:.25},VOPEN={type:'rotate',part:'valve',dir:'ccw',turns:.25};
 const TSTEPS={
  flapper:[
-  {tool:'hand',target:'lid',goal:'הסר את מכסה המיכל',hint:'יד ← מכסה המיכל',ok:'המכסה על הרצפה, בצד. הוא מחרס, אז מניחים ולא זורקים.',lesson:'מכסה המיכל מחרס. מורידים בשתי ידיים ומניחים במקום בטוח.',do:S=>{S.lidOff=true;}},
-  {tool:'flashlight',target:'tank',goal:'בדוק את גובה המים במיכל',hint:'פנס ← פנים המיכל',ok:'המים כשני סנטימטרים מתחת לצינור הגלישה. הגובה תקין, אז המים בורחים ממקום אחר.',lesson:'קודם מסתכלים על גובה המים: מתחת לצינור הגלישה זה תקין.',do:S=>{S.looked=true;}},
-  {tool:'dye',target:'tank',goal:'טפטף צבע מאכל למיכל, ואל תדיח',hint:'צבע מאכל ← פנים המיכל',ok:'אחרי עשר דקות המים באסלה נצבעו, בלי שהדחת. המים דולפים דרך גומיית האטימה שבתחתית המיכל.',lesson:'צבע מאכל במיכל: אם האסלה נצבעת בלי הדחה, גומיית האטימה דולפת.',do:S=>{S.dyed=true;}},
-  {tool:'hand',target:'valve',goal:'סגור את ברז הניל של האסלה',hint:'יד ← ברז הניל בקיר',ok:'ברז הניל סגור. המיכל לא יתמלא מחדש.',lesson:'לפני שמפרקים משהו במיכל סוגרים את ברז הניל.',g:VCLOSE,do:S=>{S.valveClosed=true;}},
-  {tool:'hand',target:'handle',goal:'הדח כדי לרוקן את המיכל',hint:'יד ← ידית ההדחה',ok:'המיכל ריק. עכשיו אפשר להגיע לגומייה.',lesson:'מדיחים אחרי הסגירה כדי לעבוד במיכל ריק.',do:S=>{S.drained=true;}},
-  {tool:'hand',target:'tank',goal:'שחרר את הגומייה הישנה והוצא אותה',hint:'יד ← פנים המיכל',ok:'הגומייה הישנה קשה ומעוותת. לוקחים אותה לחנות, כי יש כמה מידות.',lesson:'לוקחים את הגומייה הישנה לחנות כדי לקנות אותה מידה בדיוק.',do:S=>{S.oldOut=true;}},
-  {tool:'flapper',target:'tank',goal:'הרכב גומיית אטימה חדשה',hint:'גומיית אטימה ← פנים המיכל',ok:'הגומייה החדשה יושבת על הפתח, והשרשרת מחוברת עם מעט רפיון.',lesson:'משאירים לשרשרת מעט רפיון. שרשרת מתוחה לא נותנת לגומייה לאטום.',do:S=>{S.newIn=true;}},
-  {tool:'hand',target:'valve',goal:'פתח את ברז הניל ותן למיכל להתמלא',hint:'יד ← ברז הניל',ok:'המיכל התמלא ונעצר. המים באסלה שקטים.',lesson:'פותחים את המים ומחכים: המילוי צריך להיעצר לבד.',g:VOPEN,do:S=>{S.valveClosed=false;S.drained=false;S.dyed=false;}},
-  {tool:'hand',target:'lid',goal:'החזר את המכסה למקום',hint:'יד ← מכסה המיכל',ok:'המכסה במקום, והאסלה שקטה. העבודה גמורה.',lesson:'מחזירים את המכסה רק אחרי שרואים שהמילוי נעצר.',do:S=>{S.lidOff=false;}}],
+  {tool:'hand',target:'lid',goal:tr('הברג החוצה את כפתור ההדחה והרם את המכסה'),hint:tr('יד ← מכסה המיכל'),ok:tr('הכפתור בחוץ והמכסה בצד. ברוב המיכלים בארץ הכפתור הוא שמחזיק את המכסה, אז מתחילים ממנו.'),lesson:tr('מוציאים קודם את כפתור ההדחה בהברגה, ורק אז מרימים את מכסה החרס בשתי ידיים.'),do:S=>{S.lidOff=true;}},
+  {tool:'flashlight',target:'tank',goal:tr('בדוק את גובה המים במיכל'),hint:tr('פנס ← פנים המיכל'),ok:tr('המים כשני סנטימטרים מתחת לצינור הגלישה. הגובה תקין, אז המים בורחים ממקום אחר.'),lesson:tr('קודם בודקים את גובה המים: מתחת לצינור הגלישה זה תקין.'),do:S=>{S.looked=true;}},
+  {tool:'dye',target:'tank',goal:tr('טפטף צבע מאכל למיכל, ואל תדיח'),hint:tr('צבע מאכל ← פנים המיכל'),ok:tr('אחרי עשר דקות המים באסלה נצבעו, בלי שהדחת. המים דולפים דרך האטם שבתחתית מנגנון ההדחה.'),lesson:tr('צבע מאכל במיכל: אם האסלה נצבעת בלי הדחה, האטם של מנגנון ההדחה דולף.'),do:S=>{S.dyed=true;}},
+  {tool:'hand',target:'valve',goal:tr('סגור את ברז הניל של האסלה'),hint:tr('יד ← ברז הניל בקיר'),ok:tr('ברז הניל סגור. המיכל לא יתמלא מחדש.'),lesson:tr('לפני שמפרקים משהו במיכל סוגרים את ברז הניל.'),g:VCLOSE,do:S=>{S.valveClosed=true;}},
+  {tool:'hand',target:'mech',goal:tr('הרם את מנגנון ההדחה ביד כדי לרוקן את המיכל'),hint:tr('יד ← מנגנון ההדחה'),ok:tr('המיכל ריק. עכשיו אפשר להגיע לאטם.'),lesson:tr('מרוקנים את המיכל אחרי שסוגרים את המים, כדי לעבוד יבש.'),do:S=>{S.drained=true;}},
+  {tool:'hand',target:'mech',goal:tr('שחרר את מנגנון ההדחה והוצא את האטם הישן'),hint:tr('יד ← מנגנון ההדחה'),ok:tr('המנגנון יצא ברבע סיבוב. האטם בתחתית שלו קשה ומעוות. לוקחים אותו לחנות כדי לקנות אטם באותה מידה.'),lesson:tr('לוקחים את האטם הישן לחנות. יש כמה מידות, ולכל יצרן משלו.'),do:S=>{S.oldOut=true;}},
+  {tool:'flapper',target:'mech',goal:tr('הרכב אטם חדש והחזר את המנגנון'),hint:tr('אטם הדחה ← מנגנון ההדחה'),ok:tr('אטם חדש במקום, והמנגנון נעול חזרה ברבע סיבוב.'),lesson:tr('נועלים את המנגנון עד הסוף. מנגנון עקום לא יאטום גם עם אטם חדש.'),do:S=>{S.newIn=true;}},
+  {tool:'hand',target:'valve',goal:tr('פתח את ברז הניל ותן למיכל להתמלא'),hint:tr('יד ← ברז הניל'),ok:tr('המיכל התמלא ונעצר. המים באסלה שקטים.'),lesson:tr('פותחים את המים ומחכים: המילוי צריך להיעצר לבד.'),g:VOPEN,do:S=>{S.valveClosed=false;S.drained=false;S.dyed=false;}},
+  {tool:'hand',target:'lid',goal:tr('החזר את המכסה והברג את הכפתור'),hint:tr('יד ← מכסה המיכל'),ok:tr('המכסה והכפתור במקום, והאסלה שקטה. העבודה גמורה.'),lesson:tr('סוגרים את המכסה רק אחרי שרואים שהמילוי נעצר.'),do:S=>{S.lidOff=false;}}],
  float:[
-  {tool:'hand',target:'lid',goal:'הסר את מכסה המיכל',hint:'יד ← מכסה המיכל',ok:'המכסה על הרצפה, בצד. הוא מחרס, אז מניחים ולא זורקים.',lesson:'מכסה המיכל מחרס. מורידים בשתי ידיים ומניחים במקום בטוח.',do:S=>{S.lidOff=true;}},
-  {tool:'flashlight',target:'tank',goal:'בדוק את גובה המים במיכל',hint:'פנס ← פנים המיכל',ok:'המים מגיעים עד שפת צינור הגלישה ונשפכים לתוכו. המצוף מכוון גבוה מדי, ולכן המילוי לא נעצר.',lesson:'מים שנשפכים לצינור הגלישה: המצוף מכוון גבוה מדי.',do:S=>{S.looked=true;}},
-  {tool:'screwdriver',target:'tank',goal:'הנמך את המצוף בבורג הכיוונון',hint:'מברג ← פנים המיכל',ok:'המצוף ירד. עכשיו בודקים איפה המים נעצרים.',lesson:'גובה המים נקבע בבורג הכיוונון של המצוף, בלי להחליף שום חלק.',
-   g:{type:'rotate',part:'screw',dir:'ccw',turns:1.5,instr:'סובב את בורג הכיוונון נגד כיוון השעון. במנגנון הזה זה מנמיך את המצוף.',msgWrong:'בכיוון הזה המצוף עולה, והמים יגלשו עוד יותר.'},do:S=>{S.adjusted=true;}},
-  {tool:'hand',target:'handle',goal:'הדח ובדוק איפה המילוי נעצר',hint:'יד ← ידית ההדחה',ok:'המילוי נעצר כשני סנטימטרים מתחת לצינור הגלישה. שם הוא צריך להיות.',lesson:'אחרי כיוונון מדיחים ובודקים: המים נעצרים כשני סנטימטרים מתחת לגלישה.',do:S=>{S.flushed=true;}},
-  {tool:'dye',target:'tank',goal:'ודא עם צבע מאכל שאין גם דליפה לאסלה',hint:'צבע מאכל ← פנים המיכל',ok:'אחרי עשר דקות המים באסלה נשארו נקיים. הגומייה אוטמת.',lesson:'בדיקת צבע מאכל שוללת דליפה נוספת דרך גומיית האטימה.',do:S=>{S.dyed=true;}},
-  {tool:'hand',target:'lid',goal:'החזר את המכסה למקום',hint:'יד ← מכסה המיכל',ok:'המכסה במקום, והאסלה שקטה. העבודה גמורה.',lesson:'מחזירים את המכסה רק אחרי שרואים שהמילוי נעצר.',do:S=>{S.lidOff=false;}}]
+  {tool:'hand',target:'lid',goal:tr('הברג החוצה את כפתור ההדחה והרם את המכסה'),hint:tr('יד ← מכסה המיכל'),ok:tr('הכפתור בחוץ והמכסה בצד. ברוב המיכלים בארץ הכפתור הוא שמחזיק את המכסה, אז מתחילים ממנו.'),lesson:tr('מוציאים קודם את כפתור ההדחה בהברגה, ורק אז מרימים את מכסה החרס בשתי ידיים.'),do:S=>{S.lidOff=true;}},
+  {tool:'flashlight',target:'tank',goal:tr('בדוק את גובה המים במיכל'),hint:tr('פנס ← פנים המיכל'),ok:tr('המים מגיעים עד שפת צינור הגלישה ונשפכים לתוכו. מנגנון המילוי מכוון גבוה מדי, ולכן הוא לא נסגר.'),lesson:tr('מים שנשפכים לצינור הגלישה: מנגנון המילוי מכוון גבוה מדי.'),do:S=>{S.looked=true;}},
+  {tool:'screwdriver',target:'tank',goal:tr('הנמך את המצוף של מנגנון המילוי'),hint:tr('מברג ← פנים המיכל'),ok:tr('המצוף ירד. עכשיו בודקים איפה המים נעצרים.'),lesson:tr('גובה המים נקבע בכיוונון המצוף שבמנגנון המילוי, בלי להחליף שום חלק.'),
+   g:{type:'rotate',part:'screw',dir:'ccw',turns:1.5,instr:tr('סובב את בורג הכיוונון נגד כיוון השעון. במנגנון הזה זה מנמיך את המצוף.'),msgWrong:tr('בכיוון הזה המצוף עולה, והמים יגלשו עוד יותר.')},do:S=>{S.adjusted=true;}},
+  {tool:'hand',target:'mech',goal:tr('הדח ובדוק איפה המילוי נעצר'),hint:tr('יד ← מנגנון ההדחה'),ok:tr('המילוי נעצר כשני סנטימטרים מתחת לצינור הגלישה. שם הוא צריך להיות.'),lesson:tr('אחרי כיוונון מדיחים ובודקים: המים נעצרים כשני סנטימטרים מתחת לגלישה.'),do:S=>{S.flushed=true;}},
+  {tool:'dye',target:'tank',goal:tr('ודא עם צבע מאכל שאין גם דליפה לאסלה'),hint:tr('צבע מאכל ← פנים המיכל'),ok:tr('אחרי עשר דקות המים באסלה נשארו נקיים. האטם של מנגנון ההדחה אוטם.'),lesson:tr('בדיקת צבע מאכל שוללת דליפה נוספת דרך האטם של מנגנון ההדחה.'),do:S=>{S.dyed=true;}},
+  {tool:'hand',target:'lid',goal:tr('החזר את המכסה והברג את הכפתור'),hint:tr('יד ← מכסה המיכל'),ok:tr('המכסה והכפתור במקום, והאסלה שקטה. העבודה גמורה.'),lesson:tr('סוגרים את המכסה רק אחרי שרואים שהמילוי נעצר.'),do:S=>{S.lidOff=false;}}]
 };
-LEVELS.push({key:'toilet',short:'אסלה',eyebrow:'שלב 4 · אינסטלציה',title:'האסלה שלא מפסיקה למלא',tpl:'lv4',
- color:'#2F7FD6',icon:'toilet',call:'״האסלה לא מפסיקה להתמלא. זה נשמע כמו כסף שנשפך לביוב.״',
+LEVELS.push({key:'toilet',short:tr('אסלה'),eyebrow:tr('שלב 4 · אינסטלציה'),title:tr('האסלה שלא מפסיקה למלא'),tpl:'lv4',
+ color:'#2F7FD6',icon:'toilet',call:tr('״האסלה לא מפסיקה להתמלא. זה נשמע כמו כסף שנשפך לביוב.״'),
  tools:['hand','flashlight','dye','flapper','screwdriver','wrench','hammer'],
- names:{lid:'מכסה המיכל',tank:'פנים המיכל',handle:'ידית ההדחה',valve:'ברז הניל'},
- intro:'',fact:'אסלה דולפת יכולה לבזבז מאות ליטרים ביום, ולרוב בשקט. בדיקת צבע מאכל לוקחת עשר דקות ומגלה את זה. בצע את הקריאה שוב כדי לפגוש תקלה אחרת.',
+ names:{lid:tr('מכסה המיכל'),tank:tr('פנים המיכל'),mech:tr('מנגנון ההדחה'),valve:tr('ברז הניל')},
+ intro:'',fact:tr('אסלה דולפת יכולה לבזבז מאות ליטרים ביום, ולרוב בשקט. בדיקת צבע מאכל לוקחת עשר דקות ומגלה את זה. בצע את הקריאה שוב כדי לפגוש תקלה אחרת.'),
  doneFx:'okRing4',steps:TSTEPS.flapper,
  fresh:()=>{let k;do{k=Math.random()<.5?'flapper':'float';}while(k===lastT&&Math.random()<.85);lastT=k;
   return {fault:k,lidOff:false,looked:false,dyed:false,valveClosed:false,drained:false,oldOut:false,newIn:false,adjusted:false,flushed:false};},
- setup(S){if(!TFAULTS[S.fault])S.fault='flapper';this.steps=TSTEPS[S.fault];this.intro='הלקוח: '+TFAULTS[S.fault].call+' מצא למה, ותקן.';},
+ setup(S){if(!TFAULTS[S.fault])S.fault='flapper';this.steps=TSTEPS[S.fault];this.intro=tr('הלקוח: ')+TFAULTS[S.fault].call+tr(' מצא למה, ותקן.');},
  apply(i,S){this.steps[i].do(S);},
  view(S){
-  cls('lid4','gone',S.lidOff);cls('lidFloor','gone',!S.lidOff);cls('inside','gone',!S.lidOff);cls('hsTank','gone',!S.lidOff);
+  cls('lid4','gone',S.lidOff);cls('lidFloor','gone',!S.lidOff);cls('inside','gone',!S.lidOff);cls('hsTank','gone',!S.lidOff);cls('hsMech','gone',!S.lidOff);
   cls('tValve','closed',S.valveClosed);
   const high=S.fault==='float'&&!S.flushed,y=S.drained?156:(high?82:94);
   const w=$('tankWater'),d=$('tankDye'),f=$('float4');
@@ -1562,30 +1760,167 @@ LEVELS.push({key:'toilet',short:'אסלה',eyebrow:'שלב 4 · אינסטלצי
   cls('run4','gone',!running);
  },
  special(tool,t,S,i){
-  if(tool==='hammer')return{msg:'פטיש ומיכל חרס. אין לי מה להוסיף.'};
-  if(tool==='wrench')return{msg:'אין כאן מה לפתוח במפתח. החלקים במיכל נפתחים ביד, ופלסטיק נשבר מכוח.'};
-  if(t==='tank'&&!S.lidOff)return{msg:'המכסה עדיין במקום. קודם מורידים אותו.'};
-  if(!S.looked&&S.lidOff&&(tool==='flapper'||tool==='screwdriver'||tool==='dye'))return{msg:'מה בדיוק אתה מתקן? קודם מסתכלים על גובה המים.'};
+  if(tool==='hammer')return{msg:tr('פטיש ומיכל חרס. אין לי מה להוסיף.')};
+  if(tool==='wrench')return{msg:tr('אין כאן מה לפתוח במפתח. החלקים במיכל נפתחים ביד, ופלסטיק נשבר מכוח.')};
+  if(t==='tank'&&!S.lidOff)return{msg:tr('המכסה עדיין במקום. קודם מורידים אותו.')};
+  if(!S.looked&&S.lidOff&&(tool==='flapper'||tool==='screwdriver'||tool==='dye'))return{msg:tr('מה בדיוק אתה מתקן? קודם מסתכלים על גובה המים.')};
   if(S.fault==='flapper'){
-   if(tool==='screwdriver'&&t==='tank')return{msg:'גובה המים תקין, אז המצוף בסדר. הבעיה במקום אחר.'};
-   if(tool==='flapper'&&!S.dyed)return{msg:'להחליף חלק בלי לבדוק? קודם מוודאים עם צבע מאכל שהגומייה באמת דולפת.'};
-   if((tool==='flapper'||(tool==='hand'&&t==='tank'))&&!S.drained)return{msg:'לעבוד במיכל מלא? קודם סוגרים את ברז הניל ומדיחים.'};
-   if(tool==='hand'&&t==='handle'&&S.dyed&&!S.valveClosed)return{msg:'אם תדיח עכשיו המיכל פשוט יתמלא שוב. קודם סוגרים את ברז הניל.'};
-   if(tool==='hand'&&t==='valve'&&S.valveClosed&&!S.newIn)return{msg:'לא פותחים את המים לפני שהגומייה החדשה במקום.'};
+   if(tool==='screwdriver'&&t==='tank')return{msg:tr('גובה המים תקין, אז המצוף בסדר. הבעיה במקום אחר.')};
+   if(tool==='flapper'&&!S.dyed)return{msg:tr('להחליף חלק בלי לבדוק? קודם מוודאים עם צבע מאכל שהאטם באמת דולף.')};
+   if(tool==='flapper'&&!S.drained)return{msg:tr('לעבוד במיכל מלא? קודם סוגרים את ברז הניל ומרוקנים.')};
+   if(tool==='hand'&&t==='mech'&&S.dyed&&!S.valveClosed)return{msg:tr('אם תדיח עכשיו, המיכל פשוט יתמלא שוב. קודם סוגרים את ברז הניל.')};
+   if(tool==='hand'&&t==='valve'&&S.valveClosed&&!S.newIn)return{msg:tr('לא פותחים את המים לפני שהאטם החדש במקום.')};
   }else{
-   if(tool==='flapper')return{msg:'הגומייה לא הבעיה כאן. המים נשפכים לגלישה מלמעלה, אז מטפלים בגובה המים.'};
-   if(tool==='hand'&&t==='valve')return{msg:'אין צורך לסגור מים בשביל לכוון מצוף. צריך דווקא לראות את המים.'};
+   if(tool==='flapper')return{msg:tr('האטם לא הבעיה כאן. המים נשפכים לגלישה מלמעלה, אז מטפלים בגובה המים.')};
+   if(tool==='hand'&&t==='valve')return{msg:tr('אין צורך לסגור מים בשביל לכוון מצוף. צריך דווקא לראות את המים.')};
   }
   return null;
  },
- pro:{cost:'250–450 ₪',diy:'0–60 ₪ (כיוונון או גומייה)',when:'מיכל סמוי בתוך הקיר, סדק בחרס, או דליפה מהחיבור לרצפה.'},
- chip:S=>({label:'תלונה',value:(TFAULTS[S.fault]||TFAULTS.flapper).complaint,color:'var(--water)'}),
+ pro:{cost:'250–450 ₪',diy:tr('0–60 ₪ (כיוונון או אטם)'),when:tr('מיכל סמוי בתוך הקיר, סדק בחרס, או דליפה מהחיבור לרצפה.')},
+ chip:S=>({label:tr('תלונה'),value:(TFAULTS[S.fault]||TFAULTS.flapper).complaint,color:'var(--water)'}),
  endStat:()=>''
 });
-LEVELS[0].pro={cost:'250–400 ₪',diy:'5–80 ₪ (אטם, טבעת או מנגנון)',when:'ברז הניל עצמו דולף או תקוע, או רטיבות בתוך הקיר.'};
-LEVELS[1].pro={cost:'200–350 ₪',diy:'לא מומלץ',when:'תמיד בחשמל. התפקיד שלך הוא לזהות סימן שחור, ריח שרוף או שקע חם, לנתק את המפסק ולהזמין חשמלאי מוסמך.'};
-LEVELS[2].pro={cost:'150–250 ₪',diy:'20–40 ₪ (דיבלים וברגים)',when:'קיר גבס עם עומס כבד, או כשהגלאי מצפצף בכל מקום שמנסים.'};
+LEVELS[0].pro={cost:'250–400 ₪',diy:tr('5–80 ₪ (אטם, טבעת או מחסנית)'),when:tr('ברז הניל עצמו דולף או תקוע, או רטיבות בתוך הקיר.')};
+LEVELS[1].pro={cost:'200–350 ₪',diy:tr('לא מומלץ'),when:tr('תמיד בחשמל. התפקיד שלך הוא לזהות סימן שחור, ריח שרוף או שקע חם, לנתק את המפסק ולהזמין חשמלאי מוסמך.')};
+LEVELS[2].pro={cost:'150–250 ₪',diy:tr('20–40 ₪ (דיבלים וברגים)'),when:tr('קיר גבס עם עומס כבד, או כשהגלאי מצפצף בכל מקום שמנסים.')};
 Object.assign(TOOLCOL,{dye:'#7A4CC2',flapper:'#B5452F'});
+
+/* ===== daily call: one job a day, no target ring, no hints ===== */
+function lsGet(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v==null?def:v;}catch(e){return def;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function dayNum(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);}
+function dailySpec(){
+  const n=dayNum(),i=n%LEVELS.length,f={faucet:PARTS,toilet:['flapper','float']}[LEVELS[i].key];
+  return {li:i,fault:f?f[Math.floor(n/LEVELS.length)%f.length]:null};
+}
+function dailyState(){const s=lsGet('fixit-daily',{});return s.day===dayNum()?s:{day:dayNum(),done:false,stars:0};}
+function streakNow(){const s=lsGet('fixit-streak',{last:0,n:0}),t=dayNum();return (s.last===t||s.last===t-1)?s.n:0;}
+function completeDaily(n){
+  const st=dailyState();let msg;
+  if(!st.done){
+    const sk={last:dayNum(),n:streakNow()+1};lsSet('fixit-streak',sk);
+    lsSet('fixit-daily',{day:dayNum(),done:true,stars:n});
+    coins+=50;saveCoins();renderHud();
+    msg=tr('קריאת היום: בונוס 50 ₪ (בקופה ')+coins+tr(' ₪) · רצף של ')+cnt(sk.n,tr('יום אחד'),tr('ימים'));
+  }else{if(n>st.stars)lsSet('fixit-daily',{day:dayNum(),done:true,stars:n});msg=tr('קריאת היום כבר בוצעה היום');}
+  const r=$('endReward');r.appendChild(document.createElement('br'));r.appendChild(document.createTextNode(msg));
+  renderLevels();
+}
+function renderDaily(){
+  const box=$('daily');if(!box)return;box.innerHTML='';
+  const sp=dailySpec(),lv=LEVELS[sp.li],st=dailyState(),sk=streakNow(),d=new Date();
+  const b=document.createElement(st.done?'div':'button');if(!st.done)b.type='button';b.className='job daily'+(st.done?' done':'');
+  b.innerHTML='<span class="job-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[lv.icon]+'</svg></span>'+
+    '<span class="job-txt"><span class="job-tag">'+d.getDate()+'.'+(d.getMonth()+1)+tr(' · מצב מקצוען</span><span class="job-title">')+lv.title+'</span><span class="job-msg">'+
+    (st.done?tr('בוצע. קריאה חדשה מחכה מחר.'):tr('בלי סימון על התמונה ובלי רמזים. בונוס 50 ₪.'))+'</span></span>'+
+    '<span class="job-side"><span class="streak">'+(sk?tr('רצף: ')+cnt(sk,tr('יום אחד'),tr('ימים')):tr('התחל רצף ימים'))+'</span>'+
+    (st.done?tr('<span class="done-tag">בוצע · ')+st.stars+tr(' מתוך 3 כוכבים</span>'):tr('<span class="job-go">צא לקריאה</span>'))+'</span>';
+  if(!st.done)b.addEventListener('click',()=>load(sp.li,sp.fault?{daily:true,fault:sp.fault}:{daily:true}));
+  box.appendChild(b);
+}
+
+/* ===== toolbox: pack before the call, fetch or rent what is missing ===== */
+Object.assign(ICONS,{
+  driver:'<path d="M4 6h10v6H9.5v8h-3v-8H4zM14 8h2.5l1 1H21"/><path d="M9 3l-1.5 2.5H10L8.5 8"/>',
+  torquew:'<path d="M4 20l8.5-8.5"/><circle cx="15.5" cy="8.5" r="5"/><path d="M15.5 8.5l2.3-2.3M15.5 5v1M19 8.5h-1"/>',
+  dtester:'<rect x="7" y="2.5" width="10" height="13.5" rx="2"/><rect x="9" y="4.5" width="6" height="4" rx="1"/><path d="M12 16v5.5M10 12h4"/>',
+  cart:'<path d="M3 4h2.2l2.4 11h10.2L20 8H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>'
+});
+Object.assign(TOOLNAMES,{driver:tr('מברגה'),torquew:tr('מפתח מומנט'),dtester:tr('בודק דיגיטלי')});
+Object.assign(TOOLCOL,{driver:'#D6453D',torquew:'#2F7FD6',dtester:'#C28A00'});
+const PART_IDS=['washer','oring','cartridge','dowel','dye','flapper'];
+const STARTER=['screwdriver','wrench','plug','hammer','flashlight','pencil','knife'];
+const BASE={driver:'screwdriver',torquew:'wrench',dtester:'tester'};
+const CAP=5,FETCH=10,RENT=25;
+let box={};
+let hook=()=>{};
+function toolBtn(id){
+  const b=document.createElement('button');b.type='button';b.className='tool';b.dataset.tool=id;b.setAttribute('aria-pressed','false');
+  b.innerHTML='<span class="ic" style="--tc:'+(TOOLCOL[id]||'#51607A')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[id]+'</svg></span><span>'+TOOLNAMES[id]+'</span>';
+  return b;
+}
+function renderTools(){
+  const tools=$('tools');tools.innerHTML='';
+  if(!S.box)return;
+  S.box.forEach(id=>{const b=toolBtn(id);bindTool(b,id);tools.appendChild(b);});
+  const st=document.createElement('button');st.type='button';st.className='tool store-tile';st.id='storeTile';
+  st.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS.cart+tr('</svg></span><span>חסר כלי?</span>');
+  st.addEventListener('click',openStore);tools.appendChild(st);
+  tools.classList.toggle('many5',tools.children.length>8);
+}
+function levelParts(){return L.tools.filter(id=>PART_IDS.indexOf(id)>=0);}
+function openPack(){
+  const sel=new Set((lsGet('fixit-pack-'+L.key,[])||[]).filter(id=>box[id]).slice(0,CAP));
+  const parts=levelParts(),grid=$('packGrid'),pk=$('pack');
+  $('packCall').textContent=L.intro;
+  $('packParts').textContent=parts.length?tr('חלקים וחומרים כבר בארגז: ')+parts.map(id=>TOOLNAMES[id]).join(', ')+'.':'';
+  function draw(full){
+    grid.innerHTML='';
+    ALLTOOLS.filter(id=>box[id]).forEach(id=>{
+      const b=toolBtn(id);b.setAttribute('aria-pressed',String(sel.has(id)));
+      b.addEventListener('click',()=>{
+        if(sel.has(id)){sel.delete(id);draw();}
+        else if(sel.size<CAP){sel.add(id);draw();}
+        else draw(true);
+      });
+      grid.appendChild(b);
+    });
+    pk.classList.toggle('full',!!full);
+    $('packSub').textContent=full?tr('הארגז מלא. הוצא כלי כדי להכניס אחר.'):tr('קרא את התלונה ובחר עד ')+CAP+tr(' כלים. היד תמיד איתך.');
+    $('packGo').textContent=tr('יוצאים לקריאה · ')+sel.size+tr(' מתוך ')+CAP;
+  }
+  draw();
+  $('packGo').onclick=()=>{
+    const arr=ALLTOOLS.filter(id=>sel.has(id));
+    lsSet('fixit-pack-'+L.key,arr);
+    S.box=['hand'].concat(arr,parts);
+    pk.hidden=true;hook('pack',L.key,arr);
+    renderTools();render();
+  };
+  pk.hidden=false;
+}
+function openStore(){
+  if(S.done||G||!S.box)return;
+  const list=$('storeList');list.innerHTML='';
+  const inBox=new Set(S.box);
+  ALLTOOLS.filter(id=>!inBox.has(id)&&(box[id]||!BASE[id])).forEach(id=>{
+    const has=!!box[id],it=CATALOG.find(c=>c.id===id);
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML='<span class="job-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[id]+'</svg></span>'+
+      '<span class="job-txt"><span class="item-name">'+TOOLNAMES[id]+'</span><span class="job-msg">'+(has?tr('יש לך. מחכה ברכב.'):(it?it.desc:''))+'</span></span>';
+    const acts=document.createElement('div');acts.className='acts';
+    const mk=(txt,fn,alt)=>{const b=document.createElement('button');b.type='button';b.className='buy'+(alt?' alt':'');b.textContent=txt;b.addEventListener('click',fn);acts.appendChild(b);};
+    if(has)mk(tr('הבא מהרכב · ')+FETCH+' ₪',()=>addTool(id,FETCH,'van'));
+    else{
+      const free=coins-(S.spent||0),canBuy=!!(it&&free>=it.price);
+      mk(tr('שכור לקריאה · ')+RENT+' ₪',()=>addTool(id,RENT,'rent'),canBuy);
+      if(canBuy)mk(tr('קנה · ')+it.price+' ₪',()=>{coins-=it.price;box[id]=1;saveBox();saveCoins();addTool(id,0,'buy');});
+    }
+    d.appendChild(acts);list.appendChild(d);
+  });
+  $('store').hidden=false;
+}
+function addTool(id,fee,how){
+  if(fee)S.spent=(S.spent||0)+fee;
+  S.box.push(id);$('store').hidden=true;hook('fetch',L.key,id,how);
+  renderTools();render();renderHud();
+  const n=TOOLNAMES[id];
+  fb('',how==='buy'?tr('נקנה.'):'',how==='van'?tr('קפצת לרכב והבאת ')+n+tr('. עשר דקות עבודה הלכו.'):how==='rent'?tr('שכרת ')+n+tr(' בחנות הקרובה. ')+RENT+tr(' ₪ יורדים מהשכר.'):tr('קנית ')+n+tr('. מעכשיו זה בארגז שלך.'));
+}
+$('storeClose').addEventListener('click',()=>{$('store').hidden=true;});
+(function(){
+  const sw=$('langSw');if(!sw)return;
+  const cur=(typeof LANG!=='undefined'&&LANG==='en')?'en':'he';
+  sw.querySelectorAll('button').forEach(b=>{
+    const on=b.dataset.l===cur;b.setAttribute('aria-pressed',String(on));
+    b.addEventListener('click',()=>{
+      if(b.dataset.l===cur)return;const next=b.dataset.l;
+      try{localStorage.setItem('fixit-lang',next);}catch(e){}
+      try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',next);location.href=u.toString();return;}}catch(e){}
+      location.reload();
+    });
+  });
+})();
 
 /* ===== hold-to-rotate buttons ===== */
 (function(){
@@ -1617,41 +1952,55 @@ Object.assign(TOOLCOL,{dye:'#7A4CC2',flapper:'#B5452F'});
 /* ===== shop, tutorial, helpers ===== */
 function cnt(n,one,many){return n===1?one:n+' '+many;}
 ICONS.book='<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>';
-const SHOP=[
- {id:'dtester',name:'בודק מתח דיגיטלי',desc:'בדיקת המתח בשקע מהירה פי שניים.',price:60,icon:'tester',col:'#C28A00'},
- {id:'drill',name:'מברגה חשמלית',desc:'ברגים נפתחים ונסגרים בחצי מהסיבובים.',price:80,icon:'screwdriver',col:'#D6453D'},
- {id:'torque',name:'מפתח מומנט',desc:'האזור הירוק בהידוק רחב יותר, וקשה יותר להרוס הברגה.',price:100,icon:'wrench',col:'#2F7FD6'},
- {id:'manual',name:'ספר הדרכה',desc:'רמזים כבר לא מורידים כוכבים.',price:150,icon:'book',col:'#3A8F3A'}
+const CATALOG=[
+ {id:'tester',price:60,kind:'tool',desc:tr('בודק אם יש מתח לפני שנוגעים. חובה בכל עבודת חשמל.')},
+ {id:'stripper',price:40,kind:'tool',desc:tr('מקלף את הבידוד בלי לפגוע בנחושת.')},
+ {id:'level',price:50,kind:'tool',desc:tr('מדף, תמונה או ארון: בלי פלס זה יוצא עקום.')},
+ {id:'detector',price:80,kind:'tool',desc:tr('מאתר צנרת וחשמל בקיר לפני שקודחים.')},
+ {id:'drill',price:120,kind:'tool',desc:tr('קודחת בבלוקים ובבטון.')},
+ {id:'driver',price:80,kind:'up',desc:tr('עובדת במקום מברג, בחצי מהסיבובים.')},
+ {id:'torquew',price:100,kind:'up',desc:tr('עובד במקום מפתח שוודי, ואזור ההידוק הנכון רחב יותר.')},
+ {id:'dtester',price:90,kind:'up',desc:tr('עובד במקום בודק מתח, ובודק פי שניים מהר.')},
+ {id:'manual',price:150,kind:'perk',desc:tr('רמזים כבר לא מורידים כוכבים.')}
 ];
+const ALLTOOLS=STARTER.concat(CATALOG.filter(c=>c.kind!=='perk').map(c=>c.id));
 let owned={};
 try{owned=JSON.parse(localStorage.getItem('fixit-owned')||'{}')||{};}catch(e){owned={};}
 function saveOwned(){try{localStorage.setItem('fixit-owned',JSON.stringify(owned));}catch(e){}}
-function effG(g){
+function saveBox(){try{localStorage.setItem('fixit-box',JSON.stringify(box));}catch(e){}}
+try{box=JSON.parse(localStorage.getItem('fixit-box')||'{}')||{};}catch(e){box={};}
+if(owned.drill)box.driver=1;if(owned.torque)box.torquew=1;if(owned.dtester)box.dtester=1;
+STARTER.forEach(id=>{box[id]=1;});saveBox();
+function effG(g,used){
   const e=Object.assign({},g);
-  if(owned.drill&&g.part==='screw')e.turns=g.turns/2;
-  if(owned.dtester&&g.type==='hold'&&!g.zone)e.ms=g.ms/2;
-  e.lo=.95;e.hi=owned.torque?1.24:1.12;e.max=owned.torque?1.34:1.2;
+  if(used==='driver'&&g.part==='screw')e.turns=g.turns/2;
+  if(used==='dtester'&&g.type==='hold'&&!g.zone)e.ms=g.ms/2;
+  const tq=used==='torquew';
+  e.lo=.95;e.hi=tq?1.24:1.12;e.max=tq?1.34:1.2;
   if(g.zone){e.lo=.86;e.hi=1.14;e.max=1.3;}
   return e;
 }
+function itemName(it){return it.kind==='perk'?tr('ספר הדרכה'):TOOLNAMES[it.id];}
+function itemIcon(it){return it.kind==='perk'?'book':it.id;}
+function isOwned(it){return it.kind==='perk'?!!owned[it.id]:!!box[it.id];}
 function renderShop(){
-  const box=$('shop');if(!box)return;box.innerHTML='';
-  SHOP.forEach(it=>{
-    const d=document.createElement('div');d.className='item'+(owned[it.id]?' owned':'');
-    const has=!!owned[it.id],can=coins>=it.price;
-    d.innerHTML='<span class="job-ic" style="--tc:'+it.col+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[it.icon]+'</svg></span>'+
-      '<span class="job-txt"><span class="item-name">'+it.name+'</span><span class="job-msg">'+it.desc+'</span></span>';
+  const bl=$('boxList');if(bl)bl.innerHTML='<b>'+ALLTOOLS.filter(id=>box[id]).map(id=>TOOLNAMES[id]).join(' · ')+(owned.manual?tr(' · ספר הדרכה'):'')+'</b>';
+  const host=$('shop');if(!host)return;host.innerHTML='';
+  CATALOG.forEach(it=>{
+    const has=isOwned(it),can=coins>=it.price;
+    const d=document.createElement('div');d.className='item'+(has?' owned':'');
+    d.innerHTML='<span class="job-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[itemIcon(it)]+'</svg></span>'+
+      '<span class="job-txt">'+(it.kind==='up'?tr('<span class="job-tag up">שדרוג</span>'):'')+'<span class="item-name">'+itemName(it)+'</span><span class="job-msg">'+it.desc+'</span></span>';
     const b=document.createElement('button');b.type='button';b.className='buy';
-    if(has){b.disabled=true;b.textContent='בארגז שלך ✓';b.classList.add('got');}
-    else if(can){b.innerHTML='קנה · '+COINSVG+'<b>'+it.price+'</b>';}
-    else{b.disabled=true;b.innerHTML=COINSVG+'<b>'+it.price+'</b> · חסרים '+(it.price-coins);}
-    b.addEventListener('click',e=>{
-      if(owned[it.id]||coins<it.price)return;
-      coins-=it.price;owned[it.id]=1;saveCoins();saveOwned();
-      const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,26,6,3);sWin();buzz(30);
-      renderShop();renderHud();
+    if(has){b.disabled=true;b.textContent=tr('בארגז שלך ✓');b.classList.add('got');}
+    else if(can){b.textContent=tr('קנה · ')+it.price+' ₪';}
+    else{b.disabled=true;b.textContent=it.price+tr(' ₪ · חסרים ')+(it.price-coins)+' ₪';}
+    b.addEventListener('click',()=>{
+      if(isOwned(it)||coins<it.price)return;
+      coins-=it.price;if(it.kind==='perk'){owned[it.id]=1;saveOwned();}else{box[it.id]=1;saveBox();}
+      saveCoins();sWin();buzz(30);renderShop();renderHud();
     });
-    d.appendChild(b);box.appendChild(d);
+    d.appendChild(b);host.appendChild(d);
   });
 }
 function openTutorial(){$('tut').hidden=false;$('tutOk').focus();}
@@ -1661,8 +2010,9 @@ $('helpBtn').addEventListener('click',openTutorial);
 
 function showHome(){
   closeGesture(true);
+  if(S&&S.spent){coins=Math.max(0,coins-S.spent);S.spent=0;saveCoins();}
   $('end').hidden=true;$('leave').hidden=true;$('tut').hidden=true;$('game').hidden=true;$('home').hidden=false;window.scrollTo(0,0);
-  document.title='תקן את זה · משחק תיקונים';
+  document.title=tr('תקן את זה · משחק תיקונים');
   renderLevels();
 }
 $('homeBtn').addEventListener('click',()=>{if(S.step>0&&!S.done)$('leave').hidden=false;else showHome();});
@@ -1676,7 +2026,13 @@ const ONLINE=/netlify\.app$|^fixit/i.test(location.hostname)||location.search.in
 const track={
   session:(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
   t0:{},res:{},furthest:{},errs:{},fault:{},plays:{},first:0,next:'',lastLeave:'',sent:false,
-  levelStart(k,f){this.t0[k]=Date.now();if(!this.first)this.first=Date.now();this.plays[k]=(this.plays[k]||0)+1;if(f&&!this.res[k])this.fault[k]=f;},
+  uid:(()=>{try{let u=localStorage.getItem('fixit-uid');if(!u){u=Math.random().toString(36).slice(2,10);localStorage.setItem('fixit-uid',u);}return u;}catch(e){return '';}})(),
+  days:(()=>{try{const d=new Date(),k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();let a=JSON.parse(localStorage.getItem('fixit-days')||'[]');if(a.indexOf(k)<0){a.push(k);localStorage.setItem('fixit-days',JSON.stringify(a));}return a.length;}catch(e){return 1;}})(),
+  dailyPlayed:false,
+  levelStart(k,f,daily){if(daily)this.dailyPlayed=true;this.t0[k]=Date.now();if(!this.first)this.first=Date.now();this.plays[k]=(this.plays[k]||0)+1;if(f&&!this.res[k])this.fault[k]=f;},
+  packs:{},fetches:{},
+  pack(k,list){if(!this.res[k]&&!this.packs[k])this.packs[k]=list.join(' ')||'-';},
+  fetch(k,id,how){if(!this.res[k])(this.fetches[k]=this.fetches[k]||[]).push(how+':'+id);},
   miss(k,step){const d=this.next||'gesture';this.next='';if(this.res[k])return;(this.errs[k]=this.errs[k]||[]).push((step+1)+':'+d);},
   progress(k,step){this.furthest[k]=Math.max(this.furthest[k]||0,step);},
   levelDone(k,stars,m,h){if(this.res[k])return;this.res[k]={stars,m,h,secs:Math.round((Date.now()-(this.t0[k]||Date.now()))/1000)};},
@@ -1686,9 +2042,12 @@ const track={
     p.set('form-name','playtest');p.set('trigger',trigger);p.set('session',this.session);p.set('device',this.device());
     p.set('levels_done',String(Object.keys(this.res).length));
     p.set('furthest',LEVELS.map(l=>l.key+':'+(this.furthest[l.key]||0)+'/'+l.steps.length).join(' '));
+    p.set('uid',this.uid);p.set('lang',typeof LANG!=='undefined'?LANG:'he');p.set('days',String(this.days));
+    try{const ds=dailyState();p.set('daily',ds.done?'done:'+ds.stars:(this.dailyPlayed?'started':''));p.set('streak',String(streakNow()));}catch(e){}
     p.set('total_secs',String(this.first?Math.round((Date.now()-this.first)/1000):0));
     p.set('plays',Object.keys(this.plays).map(k=>k+':'+this.plays[k]).join(' '));
     ['faucet','toilet'].forEach(k=>{if(this.fault[k])p.set(k+'_fault',this.fault[k]);});
+    LEVELS.forEach(l=>{if(this.packs[l.key])p.set(l.key+'_pack',this.packs[l.key]);const f=this.fetches[l.key];if(f&&f.length)p.set(l.key+'_fetch',f.join(' '));});
     LEVELS.forEach(l=>{const e=this.errs[l.key];if(e&&e.length)p.set(l.key+'_errs',e.slice(0,40).join(' '));});
     LEVELS.forEach(l=>{const r=this.res[l.key];if(r){p.set(l.key+'_stars',r.stars);p.set(l.key+'_mistakes',r.m);p.set(l.key+'_hints',r.h);p.set(l.key+'_secs',r.secs);}});
     if(extra)extra.forEach((v,k)=>{if(k!=='form-name')p.set(k,v);});
@@ -1697,17 +2056,48 @@ const track={
   played(){return this.first>0;},
   leave(){
     if(!ONLINE||this.sent||!this.played())return;
-    const snap=JSON.stringify([this.furthest,this.res,this.plays,this.errs]);
+    const snap=JSON.stringify([this.furthest,this.res,this.plays,this.errs,this.fetches]);
     if(snap===this.lastLeave)return;this.lastLeave=snap;
     try{navigator.sendBeacon('/',new Blob([this.params('leave').toString()],{type:'application/x-www-form-urlencoded'}));}catch(e){}
   }
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')track.leave();});
+hook=(t,...a)=>{try{track[t]&&track[t](...a);}catch(e){}};
 window.addEventListener('pagehide',()=>track.leave());
 
+/* feedback prompts: quick 1-5 rating on the end screen, a card on the home screen */
+const fbs={get(k){try{return localStorage.getItem('fixit-'+k);}catch(e){return null;}},set(k,v){try{localStorage.setItem('fixit-'+k,v);}catch(e){}}};
+let fbDismissed=false;
+function fbSent(){return track.sent||fbs.get('sent')==='1';}
+let fbJustRated=false;
+function fbPrompt(){
+  const qr=$('qr'),es=$('endSurvey');
+  const r=fbs.get('rated'),shown=+(fbs.get('qrShown')||0);
+  /* ask at most twice, never again once answered (except right after rating, to offer the survey) */
+  if(fbSent()||(r&&!fbJustRated)||(!r&&shown>=2)){qr.hidden=true;es.hidden=true;return;}
+  if(!r)fbs.set('qrShown',String(shown+1));
+  qr.hidden=false;qr.classList.toggle('done',!!r);
+  $('qrQ').textContent=r?tr('תודה! עוד כמה שאלות קצרות יעזרו לנו מאוד.'):tr('רגע לפני שממשיכים: כמה נהנית עד עכשיו?');
+  es.hidden=!r;
+}
+$('qrOpts').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.v;fbs.set('rated',v);fbJustRated=true;
+  $('qrOpts').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  if(ONLINE){try{const p=track.params('rating');p.set('fun',v);fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()});}catch(e){}}
+  fbPrompt();$('endSurvey').focus({preventScroll:true});
+}));
+function fbCard(){
+  const c=$('fbCard');if(!c)return;
+  const want=!(fbSent()||fbDismissed||fbs.get('cardX')==='1'||+(fbs.get('cardShown')||0)>=3||!LEVELS.some(l=>getBest(l.key)>0));
+  if(want&&!fbCard.counted&&!$('home').hidden){fbCard.counted=true;fbs.set('cardShown',String(+(fbs.get('cardShown')||0)+1));}
+  c.hidden=!want;
+}
+$('fbCardGo').addEventListener('click',()=>openSurvey());
+$('fbCardX').addEventListener('click',()=>{fbDismissed=true;fbs.set('cardX','1');fbCard();});
 function openSurvey(){
   $('end').hidden=true;$('survey').hidden=false;
   $('svBody').hidden=false;$('svThanks').hidden=true;$('svStatus').textContent='';
+  const r=fbs.get('rated'),pre=r&&$('fun'+r);if(pre&&!document.querySelector('input[name=fun]:checked'))pre.checked=true;
   const f=$('fun3');f&&f.focus();
 }
 function closeSurvey(){$('survey').hidden=true;}
@@ -1720,16 +2110,16 @@ $('svForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const fd=new FormData($('svForm'));
   if(!fd.get('fun')&&!fd.get('download')&&!fd.get('pay')&&!String(fd.get('wish')||'').trim()&&!String(fd.get('comment')||'').trim()){
-    $('svStatus').className='sv-status bad';$('svStatus').textContent='ענה לפחות על שאלה אחת.';return;
+    $('svStatus').className='sv-status bad';$('svStatus').textContent=tr('ענה לפחות על שאלה אחת.');return;
   }
-  const st=$('svStatus');st.className='sv-status';st.textContent='שולח…';$('svSend').disabled=true;
+  const st=$('svStatus');st.className='sv-status';st.textContent=tr('שולח…');$('svSend').disabled=true;
   try{
     if(!ONLINE)throw new Error('offline');
     const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:track.params('survey',fd).toString()});
     if(!res.ok)throw new Error('http '+res.status);
-    track.sent=true;$('svBody').hidden=true;$('svThanks').hidden=false;$('openSurvey').hidden=true;$('openSurveyHome').hidden=true;
+    track.sent=true;fbs.set('sent','1');fbCard();$('svBody').hidden=true;$('svThanks').hidden=false;$('openSurvey').hidden=true;$('openSurveyHome').hidden=true;
   }catch(err){
-    st.className='sv-status bad';st.textContent='המשוב לא נשלח. בדוק שיש אינטרנט ונסה שוב.';
+    st.className='sv-status bad';st.textContent=tr('המשוב לא נשלח. בדוק שיש אינטרנט ונסה שוב.');
   }finally{$('svSend').disabled=false;}
 });
 
