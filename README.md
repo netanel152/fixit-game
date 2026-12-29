@@ -5,7 +5,7 @@
 - משחק חי: https://fixit-game-il.netlify.app
 - גרסה: 2.0.0
 - `index.html` (HTML, CSS ו-JavaScript, בלי תלויות ובלי שלב build) ו-`img/` (תמונות תלת-ממד מרונדרות)
-- אירוח: Netlify. טופס `playtest` אוסף תוצאות ומשוב מבודקים (Netlify Forms). השדה `ver` מבדיל בין הגרסאות
+- אירוח: Netlify, מחובר ל-GitHub. כל דחיפה לענף `main` מעלה את האתר. טופס `playtest` אוסף תוצאות ומשוב מבודקים (Netlify Forms). השדה `ver` מבדיל בין הגרסאות
 
 ## הרצה מקומית
 פותחים את `index.html` בדפדפן. שליחת המשוב פועלת רק באתר החי.
