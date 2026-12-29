@@ -3,6 +3,6 @@
   command = ""
 
 [[headers]]
-  for = "/img/*"
+  for = "/img4/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
