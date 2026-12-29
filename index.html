@@ -1413,7 +1413,7 @@ function renderLevels(){
   const box=$('homeLevels');if(!box)return;box.innerHTML='';
   let any=false;
   LEVELS.forEach((lv,i)=>{
-    const best=getBest(lv.key);if(!best)return;any=true;
+    const best=getBest(lv.key);if(!best||i>=storyN())return;any=true;
     const b=document.createElement('button');b.type='button';b.className='job slim';
     b.innerHTML='<span class="job-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[lv.icon]+'</svg></span>'+
       '<span class="job-txt"><span class="job-title">'+CH[i].title+'</span><span class="job-stars" role="img" aria-label="'+best+tr(' כוכבים מתוך 3')+'">'+[0,1,2].map(k=>'<i class="'+(k<best?'on':'')+'">★</i>').join('')+'</span></span><span class="job-go">'+tr('שוב')+'</span>';
@@ -2226,7 +2226,7 @@ function housePic(n,fresh){
 const METER={"star":[144.4,113.6],"rx":9.8,"ry":9.1,"box":"44 26 214 137"};
 function meterPic(n){
   const s=METER,t=[2.2,4.4,4.4,4.4,0][Math.min(n,4)],P=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,q=i%2?.52:1;return (Math.sin(a)*q).toFixed(3)+','+(-Math.cos(a)*q).toFixed(3);}).join(' ');
-  return '<svg viewBox="'+s.box+'" class="meter" role="img" aria-label="'+(n>=4?tr('שעון המים עומד'):tr('שעון המים מסתובב'))+'">'+im('meter',0,0,360,230)+
+  return '<svg viewBox="'+s.box+'" class="meter" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+(n>=4?tr('שעון המים עומד'):tr('שעון המים מסתובב'))+'">'+im('meter',0,0,360,230)+
    '<g transform="translate('+s.star[0]+' '+s.star[1]+') scale('+s.rx+' '+s.ry+')"><g class="wheel'+(t?'':' stop')+'"'+(t?' style="animation-duration:'+t+'s"':'')+'><polygon points="'+P+'" fill="#B3261A"/><circle r=".2" fill="#5E130C"/></g></g></svg>';
 }
 /* close-ups: a still picture and the part that moves, inside the progress ring */
@@ -2514,7 +2514,7 @@ $('qrOpts').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=
 }));
 function fbCard(){
   const c=$('fbCard');if(!c)return;
-  const want=!(fbSent()||fbDismissed||fbs.get('cardX')==='1'||+(fbs.get('cardShown')||0)>=3||!LEVELS.some(l=>getBest(l.key)>0));
+  const want=!(fbSent()||fbDismissed||fbs.get('cardX')==='1'||+(fbs.get('cardShown')||0)>=3||!storyN());
   if(want&&!fbCard.counted&&!$('home').hidden){fbCard.counted=true;fbs.set('cardShown',String(+(fbs.get('cardShown')||0)+1));}
   c.hidden=!want;
 }
